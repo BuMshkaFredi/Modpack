@@ -403,7 +403,7 @@ flowchart TD
 
 | Риск | Вероятность | Где всплывёт | Как предотвратить / План Б |
 | :--- | :---: | :---: | :--- |
-| Конфликт *VS2* + *Turret Simple* на 1.20.1 | Высокая *(не тест.)* | Этап 1 / 2 | На стресс-тесте `2026-12-17` не проверялось; **План Б активен по умолчанию**: *Turret Simple* остаётся в паке, но только для крепости до отдельного живого теста на борту VS2 |
+| Конфликт *VS2* + турели (*TACZ Turrets*) на 1.20.1 | Средняя *(не тест.)* | Этап 1 / 2 | `Turret Simple` заменён на **`TACZ Turrets 4.7.0`** (`2026-12-18`); **План Б активен по умолчанию**: блоки `tacz_turrets:*` запрещены в `#vs_eureka:assemble_blacklist` до отдельного живого теста на борту VS2 |
 | Визуальные баги *Oculus* + *VS2* + *TaCZ* + *Alex's Caves* | Высокая | Этап 7 | Фиксировать проверенную пару *Embeddium* + *Oculus*, использовать *Complementary* вместо *Insanity*, отключить кастомное небо *Alex's Caves* |
 | *KubeJS* не меняет рецепты верстака *TaCZ* | Гарантировано | Этап 4 | Править рецепты *TaCZ* через кастомный оверлей-ганпак в `config/tacz/custom/kovcheg_balance/` |
 | Просадка TPS от *Sculk Horde* + *VS2* (высокий `sculk_node_chunkload_radius` до 15 чанков) | Средняя | Этапы 2, 7 | Снизить `sculk_node_chunkload_radius` до **3–5 чанков**, ограничить лимиты спавна/конвертации в `config/sculkhorde_config.toml`, сервер **8–9 ГБ RAM** с флагами Aikar + профилирование *Spark* |
@@ -417,5 +417,5 @@ flowchart TD
 
 - **Этап 0** и **Этап 1** (`0.1.0-slice`, стресс-тест `2026-12-17` в `Kovcheg-Test-Arena`) **завершены с вердиктом `GO`** ([отчёт](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stress-test-report-2026-12-17.md), [чек-лист](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stress-test-checklist.md)).
 - **Этапы 2–5 (`0.5.0-stage5-wip`)** реализованы технически (индустрия, баланс А1/Б1, боссы *Aquamirae*/*Alex's Caves*/*Deeper & Darker*, 4-тировый радар, главы 0–5 *FTB Quests*, Медблок **D6=А** и формальный аудит лута Этапа 4). Живая приёмка с игроками запланирована пакетом на новом мире.
-- **Автономная авто-приёмка (`2026-12-18`, мир `Kovcheg-Playtest-Auto`):** пройдена, полные замеры (Сценарии A–E, 264 TTK-замера, все 13 дропов боссов, байткод турелей и TPS-профиль) и **6 предложений по правкам (без применения)** оформлены в [playtest-report.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/playtest-report.md).
-- **Следующий шаг:** согласование владельцем предложений P0–P2 из [playtest-report.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/playtest-report.md), затем пакетная живая приёмка Этапов 2–5 и переход к Этапу 7 (атмосфера/шейдеры) и Этапу 8 (D7).
+- **Автономная авто-приёмка (`2026-12-18`, Раунд 1 `Kovcheg-Playtest-Auto` + Раунд 2 `Kovcheg-Playtest` после 5 правок `0.5.1-stage5-tuning`):** пройдена успешно (`TACZ Turrets 4.7.0`, бафф `m95`/`ai_awp`, `Luxtructosaurus` без изменений, fallback-узел ровно в `200` бл, бафф `Angel of Reaping`, `0` ошибок KubeJS, `20.0 TPS`). Полный отчёт: [playtest-report.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/playtest-report.md).
+- **Следующий шаг:** пакетная живая приёмка Этапов 2–5 на новом мире (кооп-проверка `TACZ Turrets` + `FTB Teams`, Медблок, бой с боссами) и переход к Этапу 7 (атмосфера/шейдеры) и Этапу 8 (D7).

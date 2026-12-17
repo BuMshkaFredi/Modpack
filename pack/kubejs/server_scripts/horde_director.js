@@ -7,6 +7,16 @@ const PHASE_SCOUTING = 1; // Этап 1 -> 2: Фаза 1 (ACTIVE, Undeveloped, �
 const PHASE_BREACH = 2;   // Этап 2 -> 3+: Фаза 2 (Immature -> Mature, Прорыв карантина)
 
 // Утверждённые параметры (2026-12-17): Вариант Б1 + окно тишины 3-4 игровых дня
+const HD_ModSavedData = Java.loadClass('com.github.sculkhorde.core.ModSavedData');
+const HD_SculkNodeBlock = Java.loadClass('com.github.sculkhorde.common.block.SculkNodeBlock');
+const HD_BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
+const HD_HeightmapTypes = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types');
+const EXACT_200_OFFSETS = [
+  [200, 0], [-200, 0], [0, 200], [0, -200],
+  [120, 160], [-120, 160], [120, -160], [-120, -160],
+  [160, 120], [-160, 120], [160, -120], [-160, -120]
+];
+
 const BALANCE_DEFAULTS = {
   stage1FailsafeDays: 10,
   stage2FailsafeDays: 20,
@@ -111,6 +121,17 @@ function activatePhaseTwo(server, reason) {
   server.runCommandSilent(`sculkhorde mass add ${BALANCE_DEFAULTS.phase2PulseMass}`);
   server.runCommandSilent('shd node activate_all');
 
+  // Fallback (2026-12-18): если в мире ещё 0 узлов, сразу разворачиваем узел ровно в 200 блоках от базы
+  try {
+    var sd = HD_ModSavedData.getSaveData();
+    if (sd && sd.getNodeEntries().size() === 0) {
+      var fallbackAnchor = updateBaseAnchor(server, state) || getStoredBaseAnchor(state) || { x: 0, y: 65, z: 0 };
+      deployForwardNode(server, fallbackAnchor);
+    }
+  } catch (err) {
+    console.error('[KovchegDirector] phase2 node fallback error: ' + err);
+  }
+
   server.tell(Text.darkRed(`[ПРОРЫВ КАРАНТИНА] Фаза 2 (${reason || 'триггер'}): Гравеминд перешёл в режим активного преследования!`));
   return true;
 }
@@ -147,6 +168,24 @@ function triggerHordeRaid(server, anchor) {
 }
 
 function deployForwardNode(server, basePos) {
+  try {
+    var sd = HD_ModSavedData.getSaveData();
+    if (sd && sd.getNodeEntries().size() === 0) {
+      var off = EXACT_200_OFFSETS[Math.floor(Math.random() * EXACT_200_OFFSETS.length)];
+      var nx = Math.floor(basePos.x) + off[0];
+      var nz = Math.floor(basePos.z) + off[1];
+      var ow = server.overworld();
+      ow.getChunk(nx >> 4, nz >> 4);
+      var ny = Math.max(64, Number(ow.getHeight(HD_HeightmapTypes.MOTION_BLOCKING_NO_LEAVES, nx, nz)));
+      HD_SculkNodeBlock.PlaceNode(ow, new HD_BlockPos(nx, ny, nz), false);
+      server.runCommandSilent('shd node activate_all');
+      server.tell(Text.red(`[Внимание] Передовой Sculk Node (fallback) развёрнут ровно в 200 блоках от крепости (${nx}, ${ny}, ${nz})!`));
+      return;
+    }
+  } catch (err) {
+    console.error('[KovchegDirector] deployForwardNode fallback error: ' + err);
+  }
+
   const pos = pickOffsetPos(basePos, BALANCE_DEFAULTS.forwardNodeMinDist, BALANCE_DEFAULTS.forwardNodeMaxDist);
   server.runCommandSilent(`execute in minecraft:overworld positioned ${pos.x} ${pos.y} ${pos.z} run shd node move_most_inactive_node_to_me`);
   server.runCommandSilent('shd node activate_most_idle_node');

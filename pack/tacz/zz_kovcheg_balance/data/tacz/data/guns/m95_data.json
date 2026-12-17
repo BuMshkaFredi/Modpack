@@ -19,7 +19,7 @@
   "bullet": {
     "life": 1.1,
     "bullet_amount": 1,
-    "damage": 50.0,
+    "damage": 62.0,
     "tracer_count_interval": 0,
     "extra_damage": {
       "armor_ignore": 0.75,
@@ -27,15 +27,15 @@
       "damage_adjust": [
         {
           "distance": 75,
-          "damage": 50
+          "damage": 62
         },
         {
           "distance": 150,
-          "damage": 43.5
+          "damage": 54
         },
         {
           "distance": "infinite",
-          "damage": 33.5
+          "damage": 42
         }
       ]
     },
@@ -56,12 +56,12 @@
   "reload": {
     "type": "magazine",
     "feed": {
-      "empty": 4.93,
-      "tactical": 2.8
+      "empty": 3.5,
+      "tactical": 2.3
     },
     "cooldown": {
-      "empty": 5.23,
-      "tactical": 4.07
+      "empty": 3.7,
+      "tactical": 2.9
     }
   },
   "draw_time": 1.03,

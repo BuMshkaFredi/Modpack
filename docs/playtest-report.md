@@ -130,3 +130,44 @@
 4. **[P1 — Орда / Передовой узел `deployForwardNode`]** Пока игроки не сгенерировали чанк с *Sculk Tomb*, в мире `0` узлов (`Sculk Nodes Present: 0`), и переброска передового узла в Фазе 2 ничего не делает. Предлагается в `horde_director.js` добавить fallback: если после `shd node move_most_inactive_node_to_me` активных узлов по-прежнему `0`, ставить/спавнить новый `sculkhorde:sculk_node` в `150–250` блоках от базы (или предварительно вызывать `shd raid` + `sculkhorde infest_chunk`).
 5. **[P2 — Элита / Angel of Reaping]** На Дне 100 (`520 HP / 5 Armor`) *Angel of Reaping* умирает от *PKM* за `3.60 с` (`40` патронов без перезарядки). Предлагается при желании добавить ему `10–12` базовой брони или оставить как есть с учётом его высокой мобильности в воздухе (проверить в живом бою).
 6. **[P2 — Волны IM / Поздний пролом стен]** К Дню 100–250 при `Breaking Speed Base = 0.2 + 0.004 × D` каменные стены (`stone_bricks`) расчётным путём ломаются за `1.9–3.8 с`. Оставить как есть до живой приёмки, но держать наготове снижение `Breaking Speed Add` (`0.004 → 0.002`), если на Дне 100+ мобы начнут сносить крепость быстрее, чем игроки успевают отстреливаться.
+
+
+---
+
+## 10. Раунд 2 (после правок владельца `0.5.1-stage5-tuning`)
+
+**Дата прогона:** `2026-12-18`  
+**Тестовый стенд:** чистый мир **`Kovcheg-Playtest`** (`level-type=minecraft:normal`, сид `20261219`), отдельный полигон `tools/playtest-round2-server/`, `64` мода (`Turret Simple` + `Factions Proper` заменены на **`TACZ Turrets 4.7.0`**), `0` ошибок `KubeJS` (startup/server), `0 failed recipes`, `20.0 TPS`.
+
+### 10.1. Выбор и проверка новой турели (`TACZ Turrets 4.7.0`)
+- **Почему `TACZ Turrets 4.7.0` (`tacz_turrets-forge-4.7.0-1.20.1.jar`, Modrinth `8k8SjeJB`):**
+  - Стреляет **реальными стволами и патронами TaCZ** (прямая интеграция с цехами и экономикой А1), берёт патроны из сундука снизу (`pullAmmoFromStorage = true`).
+  - Встроенная интеграция **`FTB Teams`** (`respectTeams = true`, `alliesCannotBeDamaged = true`, `ownerTakesNoDamage = true`, `alliesHavePerms = true` в `pack/config/tacz_turrets-common.toml`) — закрывает P0-проблему friendly fire без отдельного мода `Factions Proper`.
+  - `0` новых внешних зависимостей (`SmartBrainLib` встроен внутри JAR, `Architectury`, `Geckolib` и `TaCZ 1.2.0+` уже в паке).
+- **Отброшенные альтернативы:**
+  - *Turret TaCZ Addon (`0.8.7-beta`)* — на Modrinth явно указано отсутствие поддержки `TaCZ 1.2.x` (в паке `1.2.0-hotfix2`).
+  - *Defense Turrets (`1.3.0`)* — не использует боеприпасы *TaCZ*.
+- **Живая проверка в движке (`/r2_turret`):**
+  - Сущности `tacz_turrets:turret` и `tacz_turrets:sentry_turret` зарегистрированы (`32` предмета).
+  - Турель `tacz_turrets:turret` (`200.0 HP`), заряженная реальным `tacz:ak47` (`30` патр.) + `tacz:762x39`, самостоятельно навелась и за 5 с сделала **2 реальных выстрела** (`ammoLeft=28`), убив `sculkhorde:sculk_zombie` (`20.0 → 0.0`) при **`20.0 TPS`**.
+  - Теги `tags_and_protection.js` переведены на `tacz_turrets` (`#sculkhorde:not_infestable` и План Б `#vs_eureka:assemble_blacklist`).
+
+### 10.2. Верификация всех 5 правок владельца
+
+| # | Правка | Замер в Раунде 2 (`Kovcheg-Playtest`) | Вердикт |
+| :-: | :--- | :--- | :---: |
+| **1** | **Замена турели** → `TACZ Turrets 4.7.0` | Загружен без ошибок, стреляет патронами TaCZ (`30→28`), убил `sculk_zombie`, `respectTeams=true` (`FTB Teams`), `Factions Proper` удалён безопасно | **PASS** |
+| **2** | **`Luxtructosaurus`** без изменений | День 80: **`1024.0 HP / 20.0 Armor`**; с новым `M95` `48` выстр. (`71.79 с`), с `PKM` `231` выстр. (`52.13 с`); дроп `apex_catalyst_t5 x2` | **PASS** |
+| **3** | **Бафф снайперок** (`M95`: `62` dmg / `3.5с` перез.; `AI AWP`: `44` dmg) | `Shattered` Д250: `M95` **`5 / 3.43 с`** *(было `6 / 9.49 с`)*, `AI AWP` **`6 / 6.53 с`** *(было `8 / 7.87 с`)*. `Hullbreaker` Д50: `M95` `12 / 16.43 с`, `AI AWP` `17 / 20.27 с`. `Cornelia` Д80 (1 ф.): `M95` `12 / 16.43 с` | **PASS** |
+| **4** | **`horde_director.js` fallback 200 бл** | На чистом мире с `nodesBefore=0` команда `kovcheg_horde phase2` перевела Орду в `ACTIVE` (`nodesAfter=1`), узел развёрнут в `(160, 64, 120)` — **`dist=200.00` блоков** | **PASS** |
+| **5** | **Бафф `Angel of Reaping`** (`boss_balance.js`) | Д100: **`962.0 HP / 12.0 Armor / 6.0 Toughness`**; TTK: `M249` **`14.88 с`** (`92` выстр.), `M95` **`23.36 с`** (`16` выстр.), `PKM` `6.74 с` (`74` выстр.); Д250 (`1024 HP`): `PKM` **`17.87 с`** (`83` выстр.); дроп `apex_catalyst_t5 x1` | **PASS** |
+
+### 10.3. Регрессии Раунда 2
+- `KubeJS`: `0` ошибок startup/server, `25` рецептов (`0 failed recipes`).
+- `/kovcheg_medblock selftest`: **PASS** (`items=2/2, recipes=2/2, cap=12, passive=48000->-2, additiveUUID=OK`).
+- `/kovcheg_loot_audit` (`24` таблицы, `120` сундуков, `2259` предметов): **`tacz=0`**, **`highTierGear=0`**, `artifactsOrRelics=32`, `kubejsUntouched=true`.
+- `spark tps`: **`20.0, 20.0, 20.0, 20.0, 20.0`**, сервер завершился с кодом `0`.
+
+### 10.4. Честная пометка: автоматизировано vs требует живого человека
+- **Автоматизировано в движке:** старт `TACZ Turrets` с `TaCZ 1.2.0-hotfix2`, стрельба по мобу с расходом патронов TaCZ, расчёт и проверка `dist=200.00` fallback-узла `SculkNodeBlock.PlaceNode`, атрибуты и TTK `Angel of Reaping` и снайперок `M95`/`AI AWP`, регрессии лута и Медблока, TPS.
+- **Требует живого игрока:** проверка в коопе с Глебом, что в одной команде `FTB Teams` турели `TACZ Turrets` не стреляют по напарнику, и живой тест крафта/баланса `Turret Workbench` (при желании ограничить тир турелей в крепости или оставить ванильные рецепты мода).

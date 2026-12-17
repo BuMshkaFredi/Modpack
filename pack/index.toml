@@ -49,8 +49,8 @@ file = "config/sculkhorde_config.toml"
 hash = "c8f76cd7388f576986cddccaedc4b57bcecd08044a9b403dfec4ec606d8dd7e5"
 
 [[files]]
-file = "config/turretmod-common.toml"
-hash = "58d234b29db2728c70631860ed727e8b6d3aef4a2d1b45d72459ed0061039af4"
+file = "config/tacz_turrets-common.toml"
+hash = "88aedaa1bf2ce1885f29effaea575a748a7f8b0c89b692de755683ae3b1a7f9c"
 
 [[files]]
 file = "defaultconfigs/ftbchunks-world.snbt"
@@ -69,6 +69,10 @@ file = "kubejs/server_scripts/ammo_industry.js"
 hash = "abe602d1e07e7dcf2ca9b79456829131d20c86d0a973d3dbcb3bdc4ab0614ebf"
 
 [[files]]
+file = "kubejs/server_scripts/boss_balance.js"
+hash = "3ffe7a39fa861c8c0924c5a841334ee5ae3d7467c822e97a52a5cd21c6a21e54"
+
+[[files]]
 file = "kubejs/server_scripts/boss_drops.js"
 hash = "7d040f1306ca9e133444f24de84833234737cfd0c705665bc0cc0918cf788ec1"
 
@@ -78,7 +82,7 @@ hash = "cab6b1da5ca7cb2319d069d916200ad457f2498272c407a87af34abc10282669"
 
 [[files]]
 file = "kubejs/server_scripts/horde_director.js"
-hash = "a83024fa078ac3cb50378317f1ca060c4754bea054ad661550dee37ea7ce2d47"
+hash = "d2ceb1854e48224e239ce6b7d30964dae4a21fadff14cfaae19003c8e193446a"
 
 [[files]]
 file = "kubejs/server_scripts/loot_cleanup.js"
@@ -106,7 +110,7 @@ hash = "8ae683a6559ca0b8a917f40343828ce5d655bd43054cfaa3e50c7b175dbff7b2"
 
 [[files]]
 file = "kubejs/server_scripts/tags_and_protection.js"
-hash = "41b9cddb5213a6c46336cbeeb56653e688e3e362e994f70420a43581c1617aee"
+hash = "12f63146e69128b160688c6f7c162fea9955ec88543e85576abed888ba5b7535"
 
 [[files]]
 file = "kubejs/startup_scripts/medblock_items.js"
@@ -218,11 +222,6 @@ metafile = true
 [[files]]
 file = "mods/eureka.pw.toml"
 hash = "5c53b040991be07f2fffd63943bfbb9b6a570a0141b8632f6f01063d06067d3f"
-metafile = true
-
-[[files]]
-file = "mods/factions-proper.pw.toml"
-hash = "a6fa7f0a4b896b3aa7a2279f722ab2b10ee4c31bc2fdb50b8d0ba7602028ea3b"
 metafile = true
 
 [[files]]
@@ -396,6 +395,11 @@ hash = "0be4976227df8e261fd362889bf8e85b93e224d1b1c3cd2a11b73a9de3b64083"
 metafile = true
 
 [[files]]
+file = "mods/tacz-turrets.pw.toml"
+hash = "cb64da5f6af3142dabf598826c70a33f448c250d39feedcde11d41254a702165"
+metafile = true
+
+[[files]]
 file = "mods/tenshilib.pw.toml"
 hash = "25ac4e21c8f32b8bc174037bb4a6b4e9ca7b03018de859596113022de4906036"
 metafile = true
@@ -426,11 +430,6 @@ hash = "a60c348bff2f7e1214cfb9aae908b5abce7c685827c441eb26902db9531604af"
 metafile = true
 
 [[files]]
-file = "mods/turret-simple.pw.toml"
-hash = "17a010a3ab7afb31a237c16a11f43dcecb6ba40946242b0ed0d8ae3a96dee97d"
-metafile = true
-
-[[files]]
 file = "mods/valkyrien-skies.pw.toml"
 hash = "380bacc16e7736fc791bfd34ab38684d69642a93b80da0543cd06b7cee8a36d0"
 metafile = true
@@ -451,7 +450,7 @@ hash = "bbf14c8a10ddfbbc0bd6e554b53ae5a41d5c68c76b558d402d8c085d91db7508"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ai_awp_data.json"
-hash = "ea71b950de0f2f447f1df6e2b289cedd2b7c6519ae52be690397ff4299f98123"
+hash = "b4dafa39365288bc16f63f96f6d68bd32f05d5d82104a4997bb1e18d8ba3c995"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ak12_data.json"
@@ -527,7 +526,7 @@ hash = "fbc93cc40e2f78ca9ec6e9ad868a652b7962b8a57fecbcb1421cd32c7e316eec"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m95_data.json"
-hash = "2416479fb25f7866bb6b620fd3d57d43149a3698879a377a7648abdd5cb827c7"
+hash = "0092be03788a155779366cd566ac66240343252efced7662c91f95932e47166c"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/mcx_spear_lt_data.json"

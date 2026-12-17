@@ -3,7 +3,7 @@
 // и План Б по умолчанию для турелей на корабле VS2 (#vs_eureka:assemble_blacklist).
 
 // План Б по умолчанию (итоги стресс-теста 2026-12-17):
-// турели Turret Simple не тестировались на борту VS2, поэтому запрещены к сборке на корабль
+// турели (TACZ Turrets — сущности + верстак) не тестировались на борту VS2, поэтому запрещены к сборке на корабль
 // до отдельного живого теста. Мод остаётся в паке для стационарной крепости.
 const ALLOW_SHIP_TURRETS = false;
 
@@ -11,7 +11,7 @@ ServerEvents.tags('block', event => {
   // 1. Защита ядра крепости, цехов, складов и узлов корабля от скалк-конверсии.
   // Внешние стены (камень, булыжник, дерево, бетон) и природный рельеф НАМЕРЕННО не добавляются.
   event.add('sculkhorde:not_infestable', [
-    '/^(refinedstorage|thermal|securitycraft|enderstorage|sophisticatedstorage|sophisticatedbackpacks|turretmod|vs_eureka):.*/',
+    '/^(refinedstorage|thermal|securitycraft|enderstorage|sophisticatedstorage|sophisticatedbackpacks|tacz_turrets|vs_eureka):.*/',
     'apotheosis:reforging_table',
     'apotheosis:simple_reforging_table',
     'apotheosis:salvaging_table',
@@ -33,10 +33,10 @@ ServerEvents.tags('block', event => {
     '/^securitycraft:.*/'
   ]);
 
-  // 3. План Б для Turret Simple: до живого теста на борту запрещаем сборку турелей на корабль.
+  // 3. План Б для TACZ Turrets: до живого теста на борту запрещаем сборку блоков мода на корабль.
   if (!ALLOW_SHIP_TURRETS) {
     event.add('vs_eureka:assemble_blacklist', [
-      '/^turretmod:.*/'
+      '/^tacz_turrets:.*/'
     ]);
   }
 });

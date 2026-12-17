@@ -1,0 +1,13 @@
+name = "TACZ Turrets"
+filename = "tacz_turrets-forge-4.7.0-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/8k8SjeJB/versions/11rY3kGo/tacz_turrets-forge-4.7.0-1.20.1.jar"
+hash-format = "sha512"
+hash = "f89419bfebef48c105ddcd6f4e99403b74a91489faeb8d7a60826717e950e6e2a8e30a117e7eabea81758aaaff11cc92022f4c99ebc433233b50ca6e7d4c1ee0"
+
+[update]
+[update.modrinth]
+mod-id = "8k8SjeJB"
+version = "11rY3kGo"

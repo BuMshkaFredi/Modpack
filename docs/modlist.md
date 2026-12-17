@@ -1,7 +1,7 @@
-# Список модов сборки «Ковчег в карантине» (`0.3.0-stage3-wip`, 65 модов)
+# Список модов сборки «Ковчег в карантине» (`0.5.1-stage5-tuning`, 64 мода)
 
 **Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
-**Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **65 JAR**). Ни один мод не потребовал замены — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
+**Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **64 JAR**). Ни один мод не потребовал отката — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
 
 ## Состав вертикального среза (Этап 1, 16 JAR)
 
@@ -15,8 +15,8 @@
 | 6 | **Kotlin for Forge** | `4.13.0` | `ordsPcFz` (`kotlin-for-forge`) | `both` | — | Требуется для VS2 и Eureka! |
 | 7 | **Architectury API** | `9.2.14+forge` | `lhGA9TYQ` (`architectury-api`) | `both` | — | Кросс-API (пригодится и для KubeJS на Этапе 4) |
 | 8 | **Eureka! Ships!** | `1.20.1-forge-1.6.4` | `EO8aSHxh` (`eureka`) | `both` | `Valkyrien Skies` (`[2.4.10,)`), `Kotlin for Forge` | Корабли (руль, баллоны, палуба) |
-| 9 | **Turret Simple** | `3.3` | `cviflnoO` (`turret-simple`) | `both` | `Factions Proper` (`[1.0.0,)`) | Блочные турели; на Этапе 2 действует **План Б по умолчанию** (только крепость до живого теста на борту VS2; требует Forge `47.3.19+` / `47.4.0`) |
-| 10 | **Factions Proper** | `3.6` | `UGhe6FHC` (`factions-proper`) | `both` | — | **Скрытая обязательная зависимость Turret Simple** (прописана в `mods.toml`, но отсутствует в метаданных Modrinth) |
+| 9 | **TACZ Turrets** | `4.7.0` | `8k8SjeJB` (`tacz-turrets`) | `both` | `tacz` (`1.2.0+`), `geckolib` (`4.8.5+`), встроен `SmartBrainLib` | Заменил `Turret Simple` (`2026-12-18`); турели стреляют реальным оружием/патронами *TaCZ* и интегрируются с `FTB Teams` (`respectTeams = true`). Действует **План Б по умолчанию** (только крепость до живого теста на борту VS2). Отброшены: *Turret TaCZ Addon* (нет 1.2.x), *Defense Turrets* (нет TaCZ-патронов) |
+| 10 | ~~Factions Proper~~ *(удалён)* | `—` | `—` | `—` | — | Удалён вместе с *Turret Simple* (`2026-12-18`), т.к. от него не зависел ни один другой мод пака |
 | 11 | **Sculk Horde** | `1.20.1-0.12.7` | `tBbdvEJc` (`sculk-horde`) | `both` | `GeckoLib` (`[4.7.1.2,)`) | Главная зараза (D1); конфиг: `config/sculkhorde_config.toml` |
 | 12 | **GeckoLib 4** | `4.8.6` | `8BmcQJ2H` (`geckolib`) | `both` | — | Анимации для Sculk Horde |
 | 13 | **Improved Mobs** | `1.20.1-1.13.7-forge` | `23MovWyi` (`improved-mobs`) | `both` | `TenshiLib` (`[1.20.1-1.7.2,)`) | Пролом стен и умный ИИ мобов |
@@ -28,7 +28,7 @@
 
 ## Выявленные зависимости, конфликты и риски
 
-1. **Скрытая обязательная зависимость `Turret Simple` -> `Factions Proper`:** в метаданных Modrinth у `Turret Simple 3.3` зависимости пустые (`deps=[]`), однако в `META-INF/mods.toml` указан `modId="factions", mandatory=true`. Без `Factions Proper` игра падает на старте; при тесте в коопе нужно объединиться в одну фракцию, чтобы турели не стреляли по напарнику.
+1. **Замена `Turret Simple` + `Factions Proper` → `TACZ Turrets 4.7.0` (`2026-12-18`):** `Turret Simple` имел только стрелы (`15.6 DPS`), не поддерживал `FTB Teams` и имел `targetStateless = true`. `TACZ Turrets 4.7.0` работает напрямую с `TaCZ 1.2.0-hotfix2` и `FTB Teams`, а `Factions Proper` удалён без последствий (зависимых модов больше нет).
 2. **Обязательная зависимость `JEI 15.75.0.244` -> `MezzConfig 0.7.4`:** свежие релизы JEI под 1.20.1 требуют отдельный мод `MezzConfig` (добавлен в манифест).
 3. **Реальное имя конфига `Sculk Horde 0.12.7`:** в байткоде `ModConfig.class` конфиг регистрируется как `config/sculkhorde_config.toml` (а не `sculkhorde-common.toml`).
 4. **Версия Java на машине разработки:** на системе установлен `JDK 25`, но для запуска Minecraft `1.20.1 Forge 47.3.0` (и *Valkyrien Skies 2* + *Mixin*) в Prism Launcher **строго требуется Java 17** (Adoptium Temurin).
