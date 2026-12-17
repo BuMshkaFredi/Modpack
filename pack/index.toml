@@ -70,7 +70,7 @@ hash = "abe602d1e07e7dcf2ca9b79456829131d20c86d0a973d3dbcb3bdc4ab0614ebf"
 
 [[files]]
 file = "kubejs/server_scripts/boss_drops.js"
-hash = "6e60827210ae515a85f7b5f0dbb6e7ff30de3053d968d7999917a8d6aa029b83"
+hash = "7d040f1306ca9e133444f24de84833234737cfd0c705665bc0cc0918cf788ec1"
 
 [[files]]
 file = "kubejs/server_scripts/boss_progression.js"

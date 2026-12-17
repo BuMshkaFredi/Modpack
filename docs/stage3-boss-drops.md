@@ -19,7 +19,7 @@
 | **3 → 4** | `deeperdarker:shattered` *(3.5/10)* | *The Otherside* (рядовые) | `1× kubejs:otherside_matrix_t4` *(шанс `15%`)* | Резервный фарм **Тира 4** |
 | **4 → 5** | **`aquamirae:captain_cornelia`** *(8.5/10)* | Радар **T4** (*Ice Maze*, `Shell Horn`) | `2× kubejs:apex_catalyst_t5` + броня/клинки *Aquamirae* | Синтез `sculkhorde:heart_of_purity` (**Финал**) |
 | **4 → 5** | **`alexscaves:luxtructosaurus`** *(9.2/10)* | Радар **T4** (*Primordial Caves*) | `2× kubejs:apex_catalyst_t5` + `alexscaves:tectonic_shard` | Синтез `sculkhorde:heart_of_purity` + партия `10× rpg_rocket` |
-| **4 → 5** | `sculkhorde:angel_of_reaping_soul` *(7.5–8.5/10)* | Рейды/очаги *Sculk Horde* | `1× kubejs:apex_catalyst_t5` | Альтернативный добор ключа финала |
+| **4 → 5** | `sculkhorde:angel_of_reaping` *(7.5–8.5/10)* | Рейды/очаги *Sculk Horde* | `1× kubejs:apex_catalyst_t5` | Альтернативный добор ключа финала |
 | **5 (Финал)** | **Sculk Gravemind / Ancient Node** *(9.8/10)* | Радар **T4** (`sculkhorde:sculk_tomb_main`) | Победа кампании | Очищение *Ancient Node* через `Heart of Purity` |
 
 ---

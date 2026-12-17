@@ -1,9 +1,40 @@
 // priority: 15
 // Этап 3: гарантированные дропы ключевых трофеев боссов по лестнице возрастания сложности
-// (без Cataclysm; с Aquamirae 7.1.14, Alex's Caves, Deeper and Darker и Sculk Horde).
+// (Aquamirae 7.1.14, Alex's Caves, Deeper and Darker и Sculk Horde).
 // Для кооператива на двоих ключевые боссы выдают по 2 шт. тирового пропуска.
 
+const BOSS_DROP_ENTITIES = [
+  'alexscaves:magnetron',
+  'sculkhorde:sculk_ravager',
+  'minecraft:evoker',
+  'alexscaves:nucleeper',
+  'alexscaves:tremorsaurus',
+  'alexscaves:forsaken',
+  'aquamirae:maze_mother',
+  'deeperdarker:stalker',
+  'deeperdarker:shattered',
+  'alexscaves:hullbreaker',
+  'aquamirae:captain_cornelia',
+  'alexscaves:luxtructosaurus',
+  'sculkhorde:angel_of_reaping'
+];
+
 LootJS.modifiers(event => {
+  // Проверка валидности всех entity ID в BuiltInRegistries.ENTITY_TYPE
+  // (защита от скрытого отката DefaultedRegistry на minecraft:pig)
+  const BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+  const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  let validCount = 0;
+  for (let i = 0; i < BOSS_DROP_ENTITIES.length; i++) {
+    let eid = BOSS_DROP_ENTITIES[i];
+    if (BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.tryParse(eid))) {
+      validCount++;
+    } else {
+      console.error(`[KovchegBossDrops] INVALID ENTITY ID: ${eid}`);
+    }
+  }
+  console.info(`[KovchegBossDrops] Verified ${validCount}/${BOSS_DROP_ENTITIES.length} entity IDs in ENTITY_TYPE registry.`);
+
   // --- Тир 1 -> 2: Чип допуска Карантина [Тир 2] ---
   event
     .addEntityLootModifier('alexscaves:magnetron')
@@ -61,6 +92,6 @@ LootJS.modifiers(event => {
     .addLoot(LootEntry.of('kubejs:apex_catalyst_t5', 2));
 
   event
-    .addEntityLootModifier('sculkhorde:angel_of_reaping_soul')
+    .addEntityLootModifier('sculkhorde:angel_of_reaping')
     .addLoot(LootEntry.of('kubejs:apex_catalyst_t5', 1));
 });
