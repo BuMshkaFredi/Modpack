@@ -12,6 +12,10 @@ ServerEvents.tags('block', event => {
   // Внешние стены (камень, булыжник, дерево, бетон) и природный рельеф НАМЕРЕННО не добавляются.
   event.add('sculkhorde:not_infestable', [
     '/^(refinedstorage|thermal|securitycraft|enderstorage|sophisticatedstorage|sophisticatedbackpacks|turretmod|vs_eureka):.*/',
+    'apotheosis:reforging_table',
+    'apotheosis:simple_reforging_table',
+    'apotheosis:salvaging_table',
+    'apotheosis:gem_cutting_table',
     'tacz:gun_smith_table',
     'minecraft:obsidian',
     'minecraft:crying_obsidian',

@@ -110,10 +110,12 @@ flowchart TD
 
 ---
 
-## Этап 2. Инженерно-индустриальный фундамент, крепость и осады *(25–35 модов)* — 🔄 Текущий (в работе с `2026-12-17`)
+## Этап 2. Инженерно-индустриальный фундамент, крепость и осады *(25–35 модов)* — ⏸ Технически реализован (`0.2.0`), живая приёмка отложена владельцем
 
 > [!IMPORTANT]
-> **Решения и границы старта Этапа 2 (`2026-12-17`):**
+> **Статус приёмки (`2026-12-18`):** все технические задачи Этапа 2 выполнены и проверены в headless smoke-test, однако **живая приёмка отложена владельцем**. Этап 2 **НЕ считается закрытым** до прохождения живой приёмки.
+>
+> **Решения и границы Этапа 2 (`2026-12-17`):**
 > - **D4 (`Thermal Series`)** утверждено; *Turret Simple* остаётся в паке с **Планом Б по умолчанию** (турели только на стационарной крепости до живого теста на корабле VS2).
 > - Базовый стек *KubeJS* + *LootJS* + *FTB Quests*, датапак/теги защиты ядра, `horde_director.js` (с реальным синтаксисом `0.12.7`) и стартовые главы квестов закладываются уже на Этапе 2.
 > - **Ожидают выбора владельца** до финальной настройки цифр: (а) экономика стволов/патронов *TaCZ* и (б) баланс «заражение vs оборона» — оформлены в дизайн-брифе [stage2-balance-proposal.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-balance-proposal.md).
@@ -160,11 +162,20 @@ flowchart TD
 
 ---
 
-## Этап 3. Боёвка, билды (PoE/Terraria) и 5-этапная лестница боссов *(45–60 модов)*
+## Этап 3. Боёвка, билды (PoE/Terraria) и 5-этапная лестница боссов *(45–60 модов)* — 🔄 В работе (`2026-12-18`, `0.3.0-stage3-wip`)
+
+> [!IMPORTANT]
+> **Утверждённые решения владельца (`2026-12-18`):**
+> - **QoL-моды:** добавлены *Jade* (`11.13.4+forge`), *Xaero's Minimap* (`26.6.0`) и *Xaero's World Map* (`1.47.0`). В `defaultconfigs/ftbchunks-world.snbt` выставлено `force_disable_minimap: true` во избежание дубля миникарт (карта *FTB Chunks* и chunk-loading сохранены).
+> - **Билды Глеба:** *Artifacts* + *Relics* (ОБА) + *Simply Swords* + *Better Combat* + *PlayerAnimator* + *Apotheosis* в урезанной конфигурации (`config/apotheosis/apotheosis.cfg`: активен только `Adventure`, отключены `Enchantment`, `Spawner`, `Potion`, `Village`, `Garden`; в `adventure.cfg` шанс поверхностных фэнтези-боссов Overworld обнулён до `0.0`).
+> - **Навигация:** отказ от *Explorer's Compass* и *Nature's Compass* в пользу **4-тирового крафтового KubeJS-радара** (`kubejs:radar_scanner_t1..t4`, см. [stage3-radar-design.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-radar-design.md)) с жёсткой привязкой рецептов к ключам прогрессии (`quarantine_chip_t2`, `harbinger_core_t3`, `otherside_matrix_t4`).
+> - **Боссы и зоны:** *L_Ender's Cataclysm* (+ *Lionfish API*), *Alex's Caves* (+ *Citadel*), *Deeper and Darker* (+ *Sculk Gravemind* из *Sculk Horde*). Биом-моды (*Biomes O' Plenty*, *Terralith*) **запрещены**.
+> - **Разделение билдов Apotheosis + TaCZ:** аффиксы *Apotheosis* **не скейлят** урон пуль *TaCZ* — билды осознанно разделены (*Apotheosis* усиливает броню, выживаемость и ближний бой; *TaCZ* скейлится обвесами, калибрами и тирами стволов).
+> - **Изоляция SecurityCraft и План Б Turret Simple:** сохранены в `#vs_eureka:assemble_blacklist`.
 
 ### Точки принятия решений владельцем
-- Состав «билд-модов» для Глеба: *Artifacts* vs *Relics* (или оба), *Simply Swords* (для ближнего боя с уникальными эффектами).
-- Как игроки ищут боссов и пещеры: *Explorer's Compass* + *Nature's Compass* (быстро и надёжно) или крафтовые карты/радар.
+- ~~Состав «билд-модов» для Глеба~~ — **✅ Решено (`2026-12-18`):** *Artifacts* + *Relics* + *Simply Swords* + *Better Combat* + *Apotheosis* (`Adventure`-only).
+- ~~Как игроки ищут боссов и пещеры~~ — **✅ Решено (`2026-12-18`):** крафтовый KubeJS-радар `radar_scanner_t1..t4`.
 
 ### Конкретные действия
 1. Добавить боссов и опасные зоны (под 5 тиров кампании):

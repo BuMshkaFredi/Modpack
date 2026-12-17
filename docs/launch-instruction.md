@@ -1,6 +1,10 @@
-# Инструкция по запуску и первичной проверке (`0.1.0-slice`)
+# Инструкция по запуску и проверке (`0.3.0-stage3-wip`)
 
-Инстанс **«Ковчег в карантине»** и пред-построенный тестовый мир **`Kovcheg-Test-Arena`** уже полностью подготовлены — ничего собирать с нуля не нужно. Достаточно открыть Prism Launcher, нажать **Launch**, зайти в одиночную игру и выбрать мир **`Kovcheg-Test-Arena`**.
+> [!IMPORTANT]
+> **Для приёмки Этапа 3 ОБЯЗАТЕЛЬНО создайте НОВЫЙ мир!**
+> Старый тестовый мир `Kovcheg-Test-Arena` был сгенерирован на Этапе 1 (`0.1.0-slice`) и **не содержит** структур и пещерных биомов *L_Ender's Cataclysm*, *Alex's Caves* и *Deeper and Darker*. Старый мир сохранён для истории/сравнения, но проверку боссов, пещер, крафтового радара и лута Этапа 3 нужно проводить в новом мире!
+
+Инстанс **«Ковчег в карантине»** (`Kovcheg-Quarantine-slice`) синхронизирован под актуальный манифест `0.3.0-stage3-wip` (**65 модов**, QoL *Jade* + *Xaero's Minimap/World Map*, урезанный *Apotheosis*, 4-тировые KubeJS-радары, *Cataclysm* + *Alex's Caves* + *Deeper and Darker*).
 
 ---
 
@@ -11,8 +15,8 @@
 - **Инстанс `Kovcheg-Quarantine-slice`:**
   - Платформа: **Minecraft `1.20.1` + Forge `47.4.0`**.
   - Память: `-Xms4G -Xmx8G` (`MinMemAlloc=4096`, `MaxMemAlloc=8192`).
-  - Моды: все **16 JAR** из [pack/index.toml](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/index.toml) в `.minecraft/mods/` без посторонних добавлений.
-  - Конфиги: [sculkhorde_config.toml](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/config/sculkhorde_config.toml) в `.minecraft/config/` и `.minecraft/defaultconfigs/` (`trigger_ancient_node_automatically = false`, `sculk_node_chunkload_radius = 4`, `difficulty_mode = "NORMAL"`, `sculk_raid_enabled = true`).
+  - Моды: все **65 JAR** из [pack/index.toml](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/index.toml) в `.minecraft/mods/`.
+  - Конфиги и скрипты: синхронизированы `config/` (вкл. `sculkhorde_config.toml`, `improvedmobs/common.toml`, урезанный `apotheosis/`), `defaultconfigs/` (вкл. `ftbchunks-world.snbt` с `force_disable_minimap: true`), `kubejs/` (директор Орды, крафтовые радары `radar_scanner_t1..t4`, теги ядра и изоляция VS2) и `tacz/zz_kovcheg_balance/` (хардкорный баланс TaCZ).
 - **Пред-построенный мир `Kovcheg-Test-Arena`:**
   - Расположение: `.minecraft/saves/Kovcheg-Test-Arena`.
   - Режим: **Survival (`GameType = 0`)**, читы включены (`allowCommands = 1`), сложность **Normal (`Difficulty = 2`)**, `keepInventory = true`, `doMobSpawning = false` (чтобы случайные мобы не разрушили арену до начала теста).

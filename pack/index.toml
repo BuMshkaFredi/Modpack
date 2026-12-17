@@ -1,6 +1,14 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/apotheosis/adventure.cfg"
+hash = "b63f1c73c028014127ca85b2485c4f6102a6fcef274e8f3219bdc0256d9f6d2e"
+
+[[files]]
+file = "config/apotheosis/apotheosis.cfg"
+hash = "5f5a19f404cccc07c1bbd4bb22b78257f1dfbe448fe2b0682d10c84005ddbc99"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "c8aaec62d634cc777e004b41d4d58f4c8ad35ef7f34d34e9c4e8aafbbf950e20"
 
@@ -34,7 +42,7 @@ hash = "58d234b29db2728c70631860ed727e8b6d3aef4a2d1b45d72459ed0061039af4"
 
 [[files]]
 file = "defaultconfigs/ftbchunks-world.snbt"
-hash = "135168c2caad9436463a82b04b9883043d2f18321f28bf4e334fc9c41645db1a"
+hash = "3a3490bf541c66f14cadae8e0a96d90b93605c679e17b4c046b5c5c7cd8ae3cd"
 
 [[files]]
 file = "defaultconfigs/sculkhorde_config.toml"
@@ -57,16 +65,28 @@ file = "kubejs/server_scripts/loot_cleanup.js"
 hash = "e704c7f9921cc02ea1b74340abc193df5d51ac1cd9c5783c9b89268b955b0670"
 
 [[files]]
+file = "kubejs/server_scripts/radar_recipes.js"
+hash = "dd58ace3383ae26a5bd2aabdaa205fe7cacc483a209d6e6ac4a95d3b85ea715e"
+
+[[files]]
+file = "kubejs/server_scripts/radar_system.js"
+hash = "02ada9319d40a089eb2cc73061fcc44959a672ffbf7c87352c3ecc0ab689d77a"
+
+[[files]]
 file = "kubejs/server_scripts/sculk_psychosis.js"
 hash = "8ae683a6559ca0b8a917f40343828ce5d655bd43054cfaa3e50c7b175dbff7b2"
 
 [[files]]
 file = "kubejs/server_scripts/tags_and_protection.js"
-hash = "da9cbbb4d684d12532678d37b5c7a82edbb54394d432eee234b98b50e3fdc0d6"
+hash = "41b9cddb5213a6c46336cbeeb56653e688e3e362e994f70420a43581c1617aee"
 
 [[files]]
 file = "kubejs/startup_scripts/progression_items.js"
 hash = "41f671aa893c1c5ea803ca12658505ddbc9030ac0756167340f3671e6bd1949f"
+
+[[files]]
+file = "kubejs/startup_scripts/radar_items.js"
+hash = "f89d3aa0362b7fb79e35ba295bd8a365c8c26c89364beb2c7841dc6e71b85608"
 
 [[files]]
 file = "mods/ai-improvements.pw.toml"
@@ -74,8 +94,43 @@ hash = "ce8ee00131f296fedd9a4e99434650b72a71240379d3df311d8274cf6438e0d1"
 metafile = true
 
 [[files]]
+file = "mods/alexs-caves.pw.toml"
+hash = "97c7bb52f05ded32ce64a4c9df083d59e0d17943bba28b213edfd341f10a6ae9"
+metafile = true
+
+[[files]]
+file = "mods/apotheosis.pw.toml"
+hash = "6943993659fd2b5e14fa35963fd2bb80c8717ec906ff726586b29102efdf960a"
+metafile = true
+
+[[files]]
+file = "mods/apothic-attributes.pw.toml"
+hash = "7d00e89a114df44a68585293d9375fdcd70fd2c5c28af87dd340376f9cafff18"
+metafile = true
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "4e81241ba2da06f425efc5e09fb6b38470125c1581c39e1310c5843a0b96ec76"
+metafile = true
+
+[[files]]
+file = "mods/artifacts.pw.toml"
+hash = "626732aa0020f1f5ae812b3f2be81a599e5138ff764b8cb2055e00ca8824d505"
+metafile = true
+
+[[files]]
+file = "mods/better-combat.pw.toml"
+hash = "55de0e4189b0dff4e449658f14c6cd73499e0dfcb2d7095ae38445aba99faab7"
+metafile = true
+
+[[files]]
+file = "mods/citadel.pw.toml"
+hash = "ddce444854aa66a1faaaac512fd40dccaa30c62d05677e1d9c7f8b9cd9524f1c"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "7c15aeb87280169cb666628495e329c46560da1bfae3c1159cb3986841114aea"
 metafile = true
 
 [[files]]
@@ -96,6 +151,16 @@ metafile = true
 [[files]]
 file = "mods/construction-wand.pw.toml"
 hash = "e5d249d789a4a40f139d84e526b0c445529ad99d647cc5a5de39a23d23400848"
+metafile = true
+
+[[files]]
+file = "mods/curios.pw.toml"
+hash = "0c36aaee77acc61474ca5b509e18c09dae3a6a28766134d8b7ac6150dc3bb9e8"
+metafile = true
+
+[[files]]
+file = "mods/deeperdarker.pw.toml"
+hash = "5e86d34887cab92c3a394f2ab4248ea04fa517dc45361c40c2f9ca0423aa71b1"
 metafile = true
 
 [[files]]
@@ -149,6 +214,11 @@ hash = "691f03ccbd725ac5ad4114eed566eacb36ecf0f0921b89a9938038fda5e0b515"
 metafile = true
 
 [[files]]
+file = "mods/fzzy-config.pw.toml"
+hash = "8217085146b47512256c492211ad1108c60204ea2f728683b21112ebb03a0df2"
+metafile = true
+
+[[files]]
 file = "mods/geckolib.pw.toml"
 hash = "853f2039732e29bee9d6a2654df5b3e7d24c65f4a2e036e80016391d7d7cc7b8"
 metafile = true
@@ -169,6 +239,11 @@ hash = "6f0a65c7e37bcf83f4b897daf02f249ad2fbcac89ddf53aa41e6520a1b77481b"
 metafile = true
 
 [[files]]
+file = "mods/jade.pw.toml"
+hash = "02430a331d1dc0c8dc5821b772bdbb56a2bf7e169f276166a59ba79a99e9f3d0"
+metafile = true
+
+[[files]]
 file = "mods/jei.pw.toml"
 hash = "3800e75f8e663c44bb5714d3400d0edfb751163494eaf1db05b57ebd7af46e93"
 metafile = true
@@ -181,6 +256,16 @@ metafile = true
 [[files]]
 file = "mods/kubejs.pw.toml"
 hash = "645ac59bea5dbfa39e5c34c1e278d4e10b6bb08f3fc90b0572c5c08cc193495c"
+metafile = true
+
+[[files]]
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "0829a25fc7316e6fec629d470853b6f40c92c46d159bde23a457118ffba87590"
+metafile = true
+
+[[files]]
+file = "mods/lionfish-api.pw.toml"
+hash = "6d13a996ffbc52c5018e7b4279c3dbdca0f0375ddb83af55b2da483411dbdb97"
 metafile = true
 
 [[files]]
@@ -199,8 +284,28 @@ hash = "33afbaa8785745c0e835a568de04e3e840409cc062d102d6b77e4f2b65edfd9c"
 metafile = true
 
 [[files]]
+file = "mods/patchouli.pw.toml"
+hash = "408bf5ebc6210026d0bc3ae6606d497b0ba635d8c1c37becbd4fffce51cea304"
+metafile = true
+
+[[files]]
+file = "mods/placebo.pw.toml"
+hash = "96a1bb3cca9dd78c763b0f88a28b48563992580d634840b4b4b79c1eacb9b3c4"
+metafile = true
+
+[[files]]
+file = "mods/playeranimator.pw.toml"
+hash = "aefb7caf7025ca19c5a701703155197ad62de258b1fccd214aa46c757f83779c"
+metafile = true
+
+[[files]]
 file = "mods/refined-storage.pw.toml"
 hash = "d83c43aa5cd92ee3427f79fcf1d4e4ecf763972aa4a9ea6eac87d865c2fe955f"
+metafile = true
+
+[[files]]
+file = "mods/relics-mod.pw.toml"
+hash = "211362c77448d6d2bf3cb93b34503869fb747942fbd362740731405f361da668"
 metafile = true
 
 [[files]]
@@ -221,6 +326,21 @@ metafile = true
 [[files]]
 file = "mods/security-craft.pw.toml"
 hash = "40cc155aa37f15d344888543215507a292577ed6f9318df7ff8a50a60f8a1715"
+metafile = true
+
+[[files]]
+file = "mods/shatterbyte-lib.pw.toml"
+hash = "4d056d3dcae21fe58ad63870328eb75465d3baf9113afa291f2983c14a2ec3d8"
+metafile = true
+
+[[files]]
+file = "mods/simply-swords.pw.toml"
+hash = "b0d709c52ee662abfaad68d3350ed8bd1fdefcdaaee23ffb73943238c6f00fe9"
+metafile = true
+
+[[files]]
+file = "mods/simply-tooltips.pw.toml"
+hash = "2ec5bb57d5f677e997907e8901c67f4bd0c880889d9c999dc1c8e530a1d4114e"
 metafile = true
 
 [[files]]
@@ -281,6 +401,16 @@ metafile = true
 [[files]]
 file = "mods/valkyrien-skies.pw.toml"
 hash = "380bacc16e7736fc791bfd34ab38684d69642a93b80da0543cd06b7cee8a36d0"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-minimap.pw.toml"
+hash = "586ccdb28192160579dfe91528a9e53562b4a47b5b659df95456388d9f08f480"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-world-map.pw.toml"
+hash = "dffcfe9761e2bf7b766759e52ab802a35deb7d45b5688a5d6ce403024c980d81"
 metafile = true
 
 [[files]]

@@ -1,7 +1,7 @@
-# Список модов сборки «Ковчег в карантине» (`0.2.0-stage2-wip`, 43 мода)
+# Список модов сборки «Ковчег в карантине» (`0.3.0-stage3-wip`, 65 модов)
 
 **Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
-**Источник:** Modrinth API v2 (проверены `META-INF/mods.toml` всех 16 JAR). Ни один мод не потребовал замены — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
+**Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **65 JAR**). Ни один мод не потребовал замены — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
 
 ## Состав вертикального среза (Этап 1, 16 JAR)
 
@@ -70,3 +70,37 @@
 | 41 | **Entity Culling** | `entityculling-forge-1.12.3-mc1.20.1.jar` | Modrinth | `client` | Клиентская оптимизация рендера сущностей |
 | 42 | **Clumps** | `Clumps-forge-1.20.1-12.0.0.4.jar` | Modrinth | `both` | Слияние сфер опыта в осадных боях |
 | 43 | **AI Improvements** | `AI-Improvements-1.20-0.5.2.jar` | Modrinth | `both` | Оптимизация ИИ мобов |
+
+---
+
+## Добавлено на Этапе 3 + QoL (`0.3.0-stage3-wip`, +22 JAR, итого 65 модов)
+
+| # | Мод | Версия / Файл | Источник (Modrinth slug) | Сторона | Обязательные зависимости / Примечание |
+| :-: | :--- | :--- | :--- | :---: | :--- |
+| 44 | **Jade** | `11.13.4+forge` (`Jade-1.20.1-Forge-11.13.4.jar`) | `jade` | `both` | QoL: инфо-оверлей блока/моба + интеграция с JEI |
+| 45 | **Xaero's Minimap** | `forge-1.20.1-26.6.0` (`xaerominimap-forge-1.20.1-26.6.0.jar`) | `xaeros-minimap` | `both` | QoL: миникарта (встроен `xaerolib 1.7.3` через JarJar) |
+| 46 | **Xaero's World Map** | `forge-1.20.1-1.47.0` (`xaeroworldmap-forge-1.20.1-1.47.0.jar`) | `xaeros-world-map` | `both` | QoL: карта мира (встроен `xaerolib 1.7.3` через JarJar) |
+| 47 | **L_Ender's Cataclysm** | `3.31` (`L_Enders_Cataclysm-3.31.jar`) | `l_enders-cataclysm` | `both` | Боссы: *The Harbinger*, *Ancient Remnant*, *Leviathan*, *Ignis*; требует `lionfish-api`, `curios` |
+| 48 | **Lionfish-API** | `3.0` (`lionfishapi-3.0.jar`) | `lionfish-api` | `both` | Обязательная библиотека *Cataclysm* |
+| 49 | **Alex's Caves** | `2.0.2` (`alexscaves-2.0.2.jar`) | `alexs-caves` | `both` | Подземные пещерные биомы; требует `citadel` |
+| 50 | **Citadel** | `2.6.3` (`citadel-2.6.3-1.20.1.jar`) | `citadel` | `both` | Обязательная библиотека *Alex's Caves* |
+| 51 | **Deeper and Darker** | `1.3.3-forge+1.20.1` (`deeperdarker-forge-1.20.1-1.3.3.jar`) | `deeperdarker` | `both` | Измерение *The Otherside*, *Stalker* / *Shattered* |
+| 52 | **Better Combat** | `1.9.0+1.20.1-forge` (`bettercombat-forge-1.9.0+1.20.1.jar`) | `better-combat` | `both` | Боёвка ближнего боя; требует `playeranimator`, `cloth-config` |
+| 53 | **playerAnimator** | `1.0.2-rc1+1.20-forge` (`player-animation-lib-forge-1.0.2-rc1+1.20.jar`) | `playeranimator` | `both` | Анимации *Better Combat* |
+| 54 | **Cloth Config API** | `11.1.165+forge` (`cloth-config-11.1.165-forge.jar`) | `cloth-config` | `both` | Зависимость *Better Combat* / *Artifacts* (перекрывает JarJar VS2 `11.1.106`) |
+| 55 | **Simply Swords** | `1.70.2-1.20.1` (`simplyswords-forge-neoforge-1.70.2-1.20.1.jar`) | `simply-swords` | `both` | Оружие ближнего боя; требует `fzzy-config`, `architectury-api`, `simply-tooltips` |
+| 56 | **Fzzy Config** | `0.7.7+1.20.1+forge` (`fzzy_config-0.7.7+1.20.1+forge.jar`) | `fzzy-config` | `both` | Зависимость *Simply Swords* (`kotlinforforge`) |
+| 57 | **Simply Tooltips** | `0.1.5-1.20.1` (`SimplyTooltips-forge-0.1.5-1.20.1.jar`) | `simply-tooltips` | `both` | Зависимость *Simply Swords* |
+| 58 | **Curios API** | `5.14.1+1.20.1` (`curios-forge-5.14.1+1.20.1.jar`) | `curios` | `both` | Слоты экипировки для *Artifacts*, *Relics*, *Cataclysm* |
+| 59 | **Artifacts** | `9.5.20` (`artifacts-forge-9.5.20.jar`) | `artifacts` | `both` | Билды Глеба (встроен `expandability-forge 9.0.4` через JarJar) |
+| 60 | **Relics** | `0.8.0.13` (`relics-1.20.1-0.8.0.13.jar`) | `relics-mod` | `both` | Билды Глеба; требует `shatterbyte-lib`, `curios` |
+| 61 | **ShatterLib \| OctoLib** | `0.5.0.2` (`OctoLib-FORGE-0.5.0.2+1.20.1.jar`) | `shatterbyte-lib` | `both` | Обязательная библиотека *Relics* |
+| 62 | **Apotheosis** | `7.4.8` (`Apotheosis-1.20.1-7.4.8.jar`) | `apotheosis` | `both` | Урезанный конфиг: активен только `Adventure` (аффиксы/гемы) |
+| 63 | **Placebo** | `8.6.3` (`Placebo-1.20.1-8.6.3.jar`) | `placebo` | `both` | Обязательная библиотека *Apotheosis* |
+| 64 | **Apothic Attributes** | `1.3.7` (`ApothicAttributes-1.20.1-1.3.7.jar`) | `apothic-attributes` | `both` | Атрибуты *Apotheosis* |
+| 65 | **Patchouli** | `1.20.1-85-forge` (`Patchouli-1.20.1-85-FORGE.jar`) | `patchouli` | `both` | Зависимость *Apotheosis* |
+
+### Зафиксированные риски Этапа 3
+- **Apotheosis + TaCZ:** аффиксы *Apotheosis* не скейлят урон пуль *TaCZ*. Билды разделены: *Apotheosis* усиливает броню, выживаемость и ближний бой (*Simply Swords*), *TaCZ* усиливается обвесами, калибрами и тирами.
+- **FTB Chunks vs Xaero's Minimap:** в `defaultconfigs/ftbchunks-world.snbt` включён `force_disable_minimap: true`, чтобы не накладывались две миникарты; карта *FTB Chunks* и chunk-loading сохранены.
+- **Генерация и TPS:** биом-моды (*Biomes O' Plenty*, *Terralith*) не добавляются; сканеры радара имеют `15 с` КД во избежание просадки TPS при поиске структур.

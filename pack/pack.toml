@@ -1,12 +1,12 @@
 name = "Kovcheg v Karantine"
 author = "Kovcheg Team"
-version = "0.2.0-stage2-wip"
+version = "0.3.0-stage3-wip"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "3fc085d272611d174f0742cbace65a8b98d62f9522ac84b56d455ad8856f0507"
+hash = "2877c67ac23e96c47633aa24439901e9db991472d5d579ccc6cd46f8e975c42f"
 
 [versions]
 minecraft = "1.20.1"

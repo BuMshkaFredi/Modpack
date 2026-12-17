@@ -25,7 +25,8 @@
 	
 	# Minimap for clients connecting to this server will be disabled
 	# Default: false
-	force_disable_minimap: false
+	# Для «Ковчега в карантине»: true — используется Xaero's Minimap, карта FTB Chunks и chunk-loading остаются активными
+	force_disable_minimap: true
 	
 	# Control how force-loaded chunks work.
 	# NEVER: only allow chunk force-loading if the owning team has at least one online player.
