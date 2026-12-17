@@ -35,3 +35,4 @@
   - **Исследование пролома стен:** оформлено в [stage2-wall-breach-research.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-wall-breach-research.md); `improvedmobs/common.toml` переведён в `Breaklist as Blacklist = true` (`Ignore Harvest Check = true`, `Breaking Speed Base = 0.2`, `Add = 0.004`) — все стеновые материалы пробиваемы со временем, кроме технически неразрушимых блоков *SecurityCraft*.
   - Включено `enable_team_ownership = true` в `defaultconfigs/securitycraft-server.toml`.
   - Повторный smoke-test `Forge 47.4.0`: `2` ганпака TaCZ, `5/5` серверных скриптов KubeJS (`0` ошибок), `20.0 TPS`.
+  - Собрана аналитическая матрица TTK [stage2-ttk-matrix.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-ttk-matrix.md) для всех 18 мобов *Sculk Horde*, 13 ванильных мобов и бронированных мобов *Improved Mobs* на Дни `0/10/30/60/100/250` + аудит 70 стволов TaCZ (без изменения статов).
