@@ -213,8 +213,8 @@ PlayerEvents.inventoryChanged(event => {
   if (!server) return;
   if (itemId === 'kubejs:quarantine_chip_t2') {
     activatePhaseOne(server, 'получен Чип допуска Тир 2');
-  } else if (itemId === 'kubejs:harbinger_core_t3') {
-    activatePhaseTwo(server, 'получено Ядро Предвестника Тир 3');
+  } else if (itemId === 'kubejs:containment_core_t3') {
+    activatePhaseTwo(server, 'получено Ядро Контейнмента Тир 3');
   }
 });
 
@@ -224,8 +224,8 @@ EntityEvents.death(event => {
   const server = event.server;
   if (!server) return;
 
-  if (String(entity.type) === 'cataclysm:the_harbinger') {
-    activatePhaseTwo(server, 'повержен The Harbinger');
+  if (String(entity.type) === 'alexscaves:forsaken') {
+    activatePhaseTwo(server, 'повержен Forsaken');
   }
 });
 

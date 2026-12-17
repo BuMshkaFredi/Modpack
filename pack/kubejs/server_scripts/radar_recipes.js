@@ -29,7 +29,7 @@ ServerEvents.recipes(event => {
     B: 'minecraft:copper_block'
   }).id('kovcheg:radar_scanner_t2');
 
-  // Тир 3: требует Ядро Предвестника [Тир 3]
+  // Тир 3: требует Ядро Контейнмента [Тир 3]
   event.shaped('kubejs:radar_scanner_t3', [
     'GEG',
     'HSH',
@@ -37,7 +37,7 @@ ServerEvents.recipes(event => {
   ], {
     G: 'thermal:signalum_ingot',
     E: 'minecraft:ender_eye',
-    H: 'kubejs:harbinger_core_t3',
+    H: 'kubejs:containment_core_t3',
     S: 'kubejs:radar_scanner_t2',
     C: 'minecraft:compass'
   }).id('kovcheg:radar_scanner_t3');

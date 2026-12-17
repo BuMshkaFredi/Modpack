@@ -11,7 +11,7 @@
 		{
 			dependencies: ["0000000000000312"]
 			description: [
-				"Соберите Глубинный маяк Апекса [Тир 4] — он открывает координаты эндгейм-арен Cataclysm (Ancient Remnant, The Leviathan, Ignis) и финального Sculk Tomb."
+				"Соберите Глубинный маяк Апекса [Тир 4] — он открывает координаты финальных арен: замёрзшего корабля Captain Cornelia (Aquamirae), Первобытных пещер (Luxtructosaurus) и Sculk Tomb."
 			]
 			id: "0000000000000401"
 			rewards: [{
@@ -103,7 +103,7 @@
 		{
 			dependencies: ["0000000000000401"]
 			description: [
-				"Дорожка Бойца: спуститесь в Глубинную бездну (Abyssal Chasm) и добудьте Enigmatic Engine с Hullbreaker для усиления экипировки."
+				"Дорожка Бойца: раздобудьте Shell Horn в ледяном лабиринте (Aquamirae) для призыва Призрака Капитана Корнелии и возьмите в рейд мощный огнестрел Тира 4 (пули TaCZ пробивают её защиту от стрел!)."
 			]
 			id: "0000000000000409"
 			rewards: [
@@ -126,27 +126,27 @@
 					type: "item"
 				}
 			]
-			subtitle: "Боец: глубины Alex's Caves"
+			subtitle: "Боец: призыв в Ice Maze"
 			tasks: [{
 				id: "000000000000040a"
-				item: "alexscaves:enigmatic_engine"
+				item: "aquamirae:shell_horn"
 				type: "item"
 			}]
 			x: 2.0d
 			y: 1.5d
 		}
 		{
-			dependencies: ["0000000000000401"]
+			dependencies: ["0000000000000409"]
 			description: [
-				"Вместе: найдите Проклятую пирамиду (cataclysm:cursed_pyramid) Радаром T4 и одолейте Ancient Remnant."
+				"Вместе: призовите и одолейте Призрака Капитана Корнелию (aquamirae:captain_cornelia, 3 фазы × 300 HP, 16 брони) в Ice Maze."
 			]
-			icon: "cataclysm:remnant_skull"
+			icon: "aquamirae:abyssal_amethyst"
 			id: "000000000000040c"
 			rewards: [
 				{
 					count: 2
 					id: "0000000000000426"
-					item: "cataclysm:ancient_metal_ingot"
+					item: "aquamirae:abyssal_amethyst"
 					type: "item"
 				}
 				{
@@ -162,22 +162,22 @@
 					type: "item"
 				}
 			]
-			subtitle: "Вместе: Ancient Remnant"
+			subtitle: "Вместе: Captain Cornelia"
 			tasks: [{
-				entity: "cataclysm:ancient_remnant"
+				entity: "aquamirae:captain_cornelia"
 				id: "000000000000040d"
 				type: "kill"
 				value: 1L
 			}]
-			x: 2.5d
-			y: -0.5d
+			x: 3.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["0000000000000401"]
 			description: [
-				"Вместе: найдите Затонувший город (cataclysm:sunken_city) Радаром T4 и одолейте Левиафана."
+				"Вместе: найдите Первобытные пещеры Радаром T4 и одолейте Luxtructosaurus (600 HP, 20 брони) — самого прочного монстра пещер Alex's Caves."
 			]
-			icon: "cataclysm:abyssal_egg"
+			icon: "alexscaves:tectonic_shard"
 			id: "000000000000040f"
 			rewards: [
 				{
@@ -199,20 +199,20 @@
 					type: "item"
 				}
 			]
-			subtitle: "Вместе: The Leviathan"
+			subtitle: "Вместе: Luxtructosaurus"
 			tasks: [{
-				entity: "cataclysm:the_leviathan"
+				entity: "alexscaves:luxtructosaurus"
 				id: "0000000000000410"
 				type: "kill"
 				value: 1L
 			}]
 			x: 2.5d
-			y: 0.5d
+			y: -0.5d
 		}
 		{
 			dependencies: ["0000000000000401"]
 			description: [
-				"Общий замок Главы 4: получите Катализатор Апекса [Тир 5] с Ancient Remnant, The Leviathan, Ignis или Angel of Reaping — он необходим для синтеза Heart of Purity."
+				"Общий замок Главы 4: получите Катализатор Апекса [Тир 5] с Captain Cornelia, Luxtructosaurus или Angel of Reaping — он необходим для синтеза Heart of Purity."
 			]
 			id: "0000000000000412"
 			rewards: [

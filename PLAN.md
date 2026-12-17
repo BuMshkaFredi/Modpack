@@ -168,9 +168,9 @@ flowchart TD
 > **Утверждённые решения владельца (`2026-12-18`):**
 > - **QoL-моды:** добавлены *Jade* (`11.13.4+forge`), *Xaero's Minimap* (`26.6.0`) и *Xaero's World Map* (`1.47.0`). В `defaultconfigs/ftbchunks-world.snbt` выставлено `force_disable_minimap: true` во избежание дубля миникарт (карта *FTB Chunks* и chunk-loading сохранены).
 > - **Билды Глеба:** *Artifacts* + *Relics* (ОБА) + *Simply Swords* + *Better Combat* + *PlayerAnimator* + *Apotheosis* в урезанной конфигурации (`config/apotheosis/apotheosis.cfg`: активен только `Adventure`, отключены `Enchantment`, `Spawner`, `Potion`, `Village`, `Garden`; в `adventure.cfg` шанс поверхностных фэнтези-боссов Overworld обнулён до `0.0`).
-> - **Навигация:** отказ от *Explorer's Compass* и *Nature's Compass* в пользу **4-тирового крафтового KubeJS-радара** (`kubejs:radar_scanner_t1..t4`, см. [stage3-radar-design.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-radar-design.md)) с жёсткой привязкой рецептов к ключам прогрессии (`quarantine_chip_t2`, `harbinger_core_t3`, `otherside_matrix_t4`).
-> - **Дропы боссов, активатор *The Harbinger* и квесты (Главы 3–5):** реализованы в [boss_drops.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/boss_drops.js), [boss_progression.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/boss_progression.js) (дизайн-таблица: [stage3-boss-drops.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-boss-drops.md)) и `pack/config/ftbquests/quests/chapters/` (6 глав, 36 квестов). Оффлайн-часть Этапа 3 завершена; ожидается живая приёмка.
-> - **Боссы и зоны:** *L_Ender's Cataclysm* (+ *Lionfish API*), *Alex's Caves* (+ *Citadel*), *Deeper and Darker* (+ *Sculk Gravemind* из *Sculk Horde*). Биом-моды (*Biomes O' Plenty*, *Terralith*) **запрещены**.
+> - **Навигация:** отказ от *Explorer's Compass* и *Nature's Compass* в пользу **4-тирового крафтового KubeJS-радара** (`kubejs:radar_scanner_t1..t4`, см. [stage3-radar-design.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-radar-design.md)) с жёсткой привязкой рецептов к ключам прогрессии (`quarantine_chip_t2`, `containment_core_t3`, `otherside_matrix_t4`).
+> - **Боссы и зоны (обновление `2026-12-18`):** по решению владельца *L_Ender's Cataclysm* (+ *Lionfish API*) **удалён** и заменён на **Aquamirae (`7.1.14`)** (+ *Fragmentum `5.6.0`*). Лестница пересобрана строго по возрастанию сложности (см. [stage3-boss-difficulty.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-boss-difficulty.md)): `Magnetron` (T1→2) → `Forsaken` (T2→3, `containment_core_t3`) → `Stalker` / `Hullbreaker` (T3→4) → `Captain Cornelia` / `Luxtructosaurus` (T4→5) → `Sculk Gravemind` (T5). Активатор *The Harbinger* удалён.
+> - **Дропы боссов и квесты (Главы 3–5):** реализованы в [boss_drops.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/boss_drops.js), [boss_progression.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/boss_progression.js) (дизайн-таблица: [stage3-boss-drops.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-boss-drops.md)) и `pack/config/ftbquests/quests/chapters/` (6 глав, 36 квестов). Оффлайн-часть Этапа 3 завершена; ожидается живая приёмка.
 > - **Разделение билдов Apotheosis + TaCZ:** аффиксы *Apotheosis* **не скейлят** урон пуль *TaCZ* — билды осознанно разделены (*Apotheosis* усиливает броню, выживаемость и ближний бой; *TaCZ* скейлится обвесами, калибрами и тирами стволов).
 > - **Изоляция SecurityCraft и План Б Turret Simple:** сохранены в `#vs_eureka:assemble_blacklist`.
 
@@ -179,10 +179,10 @@ flowchart TD
 - ~~Как игроки ищут боссов и пещеры~~ — **✅ Решено (`2026-12-18`):** крафтовый KubeJS-радар `radar_scanner_t1..t4`.
 
 ### Конкретные действия
-1. Добавить боссов и опасные зоны (под 5 тиров кампании):
-   - *L_Ender's Cataclysm* (+ *Lionfish API*) — *The Harbinger* (Этап 2), *Ancient Remnant* / *The Leviathan* (Этап 4).
-   - *Alex's Caves* (+ *Citadel*) — токсичные/магнитные/глубинные пещеры (Этапы 2–4, закрытые подземные зоны, куда корабль не пролетит).
-   - *Deeper and Darker* — измерение *The Otherside*, *Stalker* / *Shattered* (Этап 3).
+1. Добавить боссов и опасные зоны (под 5 тиров кампании, по возрастанию сложности):
+   - *Aquamirae* (`7.1.14`, + *Fragmentum*) — ледяной лабиринт *Ice Maze*, *Maze Mother* (Тир 2–3), **Captain Cornelia** (3 фазы × `300 HP`, `16` брони — Тир 4; заменил *L_Ender's Cataclysm* по решению владельца `2026-12-18`).
+   - *Alex's Caves* (+ *Citadel*) — *Magnetron* (Тир 1→2), **Forsaken** (*Forlorn Hollows*, Тир 2→3), *Hullbreaker* (*Abyssal Chasm*, Тир 3→4), **Luxtructosaurus** (*Primordial Caves*, `600 HP`, `20` брони — Тир 4).
+   - *Deeper and Darker* — измерение *The Otherside*, *Stalker* / *Shattered* (Тир 3→4).
    - Финал Этапа 5 (утверждено **D2**, `2026-12-16`) — **Sculk Gravemind** и штурм **Sculk Tomb / Ancient Node** (на базе уже установленного *Sculk Horde*).
 2. Добавить боёвку и билдостроение для Глеба:
    - *Better Combat* (+ *PlayerAnimator*).
@@ -219,18 +219,18 @@ flowchart TD
    - Отключить или зачистить торговлю готовым оружием/бронёй у жителей (через *MoreJS* или конфиг модов).
 3. **Кастомные предметы прогрессии в `KubeJS` (`kubejs/startup_scripts/progression_items.js`):**
    - Ввести 4 ключевых пропуска тиров (выпадают гарантированно по 2 шт. с босса через *LootJS*, чтобы хватало обоим, либо перерабатываются в мастерских крепости в чертежи/сплавы):
-     - `kubejs:quarantine_chip_t2` (с мини-босса / первого заражённого очага — Этап 1 -> 2),
-     - `kubejs:harbinger_core_t3` (с *The Harbinger* — Этап 2 -> 3),
-     - `kubejs:otherside_matrix_t4` (из *Deeper and Darker* — Этап 3 -> 4),
-     - `kubejs:apex_catalyst_t5` (с *Ancient Remnant* / *Leviathan* — Этап 4 -> 5).
+     - `kubejs:quarantine_chip_t2` (с *Magnetron* / первого заражённого очага — Этап 1 -> 2),
+     - `kubejs:containment_core_t3` (с **Forsaken** / *Maze Mother* — Этап 2 -> 3),
+     - `kubejs:otherside_matrix_t4` (с **Stalker** / **Hullbreaker** — Этап 3 -> 4),
+     - `kubejs:apex_catalyst_t5` (с **Captain Cornelia** / **Luxtructosaurus** / *Angel of Reaping* — Этап 4 -> 5).
 4. **Рецепты привязки 5 тиров (`kubejs/server_scripts/tier_recipes.js`, ~15–25 ключевых рецептов):**
 
 | Этап | Ключевой босс / цель | Трофей / разблокировка | Что открывает в крепости и корабле | Что открывает бойцу |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Карантин** *(0–6 ч)* | Закладка крепости с нуля + зачистка 1-го очага/мини-босса | `quarantine_chip_t2` | Базовый генератор, укреплённые стены, ручной крафт; **квест на поиск корабля** + **Фаза 1 пробуждения Орды (`Undeveloped`)** | Ближний бой, пистолеты и дробовики T1 (ручные патроны) |
-| **2. Крепость и Корабль** *(6–15 ч)* | *Alex's Caves* + квест на аварийный корабль + **The Harbinger** *(Cataclysm)* | `harbinger_core_t3` | RS/AE2 склад, ангар, реставрация и базовые модули найденного корабля (VS2), линии патронов и аптечек; **Фаза 2 пробуждения («Прорыв карантина»)** | ПП и первые винтовки T2, базовая техно-броня, первые слоты Curios |
-| **3. Эскалация** *(15–30 ч)* | **Stalker / Shattered** *(Deeper and Darker)* + контррейды на передовые *Sculk Nodes* | `otherside_matrix_t4` | Автокрафт боезапаса и стабилизаторов рассудка, очистка периметра *Soul Harvester*-ом, **апгрейды найденного корабля** (модули VS2, турели, связь со складом) | Штурмовые/снайперские винтовки T3 + обвесы, аффиксы *Apotheosis* |
-| **4. Тотальная война** *(30–45 ч)* | **Ancient Remnant / Leviathan** *(Cataclysm)* + элита *Sculk Horde* (*Angel of Reaping*) | `apex_catalyst_t5` | Продвинутая энергетика/реактор, **модернизация корабля до тяжёлого штурмового класса**, массовый БК | Тяжёлое/энергетическое оружие T4 (пулемёты, гранатомёты), топовая броня |
+| **1. Карантин** *(0–6 ч)* | Закладка крепости с нуля + *Magnetron* / 1-й очаг | `quarantine_chip_t2` | Базовый генератор, укреплённые стены, ручной крафт; **квест на поиск корабля** + **Фаза 1 пробуждения Орды (`Undeveloped`)** | Ближний бой, пистолеты и дробовики T1 (ручные патроны) |
+| **2. Крепость и Корабль** *(6–15 ч)* | *Alex's Caves* + квест на аварийный корабль + **Forsaken** *(Forlorn Hollows)* | `containment_core_t3` | RS/AE2 склад, ангар, реставрация и базовые модули найденного корабля (VS2), линии патронов и аптечек; **Фаза 2 пробуждения («Прорыв карантина»)** | ПП и первые винтовки T2, базовая техно-броня, первые слоты Curios |
+| **3. Эскалация** *(15–30 ч)* | **Stalker** *(Deeper and Darker)* / **Hullbreaker** + контррейды на *Sculk Nodes* | `otherside_matrix_t4` | Автокрафт боезапаса и стабилизаторов рассудка, очистка периметра *Soul Harvester*-ом, **апгрейды найденного корабля** (модули VS2, турели, связь со складом) | Штурмовые/снайперские винтовки T3 + обвесы, аффиксы *Apotheosis* |
+| **4. Тотальная война** *(30–45 ч)* | **Captain Cornelia** *(Aquamirae)* / **Luxtructosaurus** + элита *Sculk Horde* (*Angel of Reaping*) | `apex_catalyst_t5` | Продвинутая энергетика/реактор, **модернизация корабля до тяжёлого штурмового класса**, массовый БК | Тяжёлое/энергетическое оружие T4 (пулемёты, гранатомёты), топовая броня |
 | **5. Финал** *(45–60 ч)* | **Sculk Gravemind / Очищение** *(утверждено D2)* | Победа кампании | Крафт *Heart of Purity* (`apex_catalyst_t5` + `8 Chunks O' Brain` + заряженный *Soul Harvester*), финальный штурм *Sculk Tomb* и очищение *Ancient Node* | Полный эндгейм-билд и совместный финальный штурм |
 
    - Важная мелочь: **The Harbinger** в *Cataclysm* по умолчанию пробуждается Незер-звездой. Добавить в KubeJS рецепт крафтового «Импульсного активатора» на базе ресурсов *Alex's Caves* + `quarantine_chip_t2` (или разрешить Незер-звезду на Этапе 2), чтобы игрокам не пришлось бежать за ванильным Иссушителем вне ритма кампании.

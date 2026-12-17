@@ -8,8 +8,8 @@ const RADAR_TIERS = {
     tier: 1,
     cost: 1,
     targets: [
-      { name: 'Магнитные пещеры (Alex\'s Caves)', kind: 'biome', id: 'alexscaves:magnetic_caves', dim: 'minecraft:overworld', radius: 3600 },
-      { name: 'Аванпост разбойников (Pillager Outpost)', kind: 'structure', id: 'minecraft:pillager_outpost', dim: 'minecraft:overworld', radius: 80 },
+      { name: 'Магнитные пещеры (Magnetron)', kind: 'biome', id: 'alexscaves:magnetic_caves', dim: 'minecraft:overworld', radius: 6400 },
+      { name: 'Аванпост разбойников (Pillager Outpost)', kind: 'structure', id: 'minecraft:pillager_outpost', dim: 'minecraft:overworld', radius: 100 },
       { name: 'Разрушенный портал (Ruined Portal)', kind: 'structure', id: 'minecraft:ruined_portal', dim: 'minecraft:overworld', radius: 80 }
     ]
   },
@@ -17,28 +17,27 @@ const RADAR_TIERS = {
     tier: 2,
     cost: 2,
     targets: [
-      { name: 'Древняя фабрика (The Harbinger)', kind: 'structure', id: 'cataclysm:ancient_factory', dim: 'minecraft:overworld', radius: 100 },
-      { name: 'Токсичные пещеры (Alex\'s Caves)', kind: 'biome', id: 'alexscaves:toxic_caves', dim: 'minecraft:overworld', radius: 3600 },
-      { name: 'Первобытные пещеры (Alex\'s Caves)', kind: 'biome', id: 'alexscaves:primordial_caves', dim: 'minecraft:overworld', radius: 4000 }
+      { name: 'Зловещие пустоты (Forsaken — Тир 2→3)', kind: 'biome', id: 'alexscaves:forlorn_hollows', dim: 'minecraft:overworld', radius: 6400 },
+      { name: 'Токсичные пещеры (Nucleeper / Уран)', kind: 'biome', id: 'alexscaves:toxic_caves', dim: 'minecraft:overworld', radius: 6400 },
+      { name: 'Древний город (разведка входа в Изнанку)', kind: 'structure', id: 'minecraft:ancient_city', dim: 'minecraft:overworld', radius: 120 }
     ]
   },
   'kubejs:radar_scanner_t3': {
     tier: 3,
     cost: 4,
     targets: [
-      { name: 'Древний город (вход в Изнанку)', kind: 'structure', id: 'minecraft:ancient_city', dim: 'minecraft:overworld', radius: 100 },
       { name: 'Древний храм Изнанки (Otherside)', kind: 'structure', id: 'deeperdarker:ancient_temple', dim: 'deeperdarker:otherside', radius: 100 },
-      { name: 'Эхо-лес Изнанки (Otherside)', kind: 'biome', id: 'deeperdarker:echoing_forest', dim: 'deeperdarker:otherside', radius: 3200 },
-      { name: 'Глубинная бездна (Abyssal Chasm)', kind: 'biome', id: 'alexscaves:abyssal_chasm', dim: 'minecraft:overworld', radius: 4800 }
+      { name: 'Эхо-лес Изнанки (Stalker)', kind: 'biome', id: 'deeperdarker:echoing_forest', dim: 'deeperdarker:otherside', radius: 3200 },
+      { name: 'Глубинная бездна (Hullbreaker)', kind: 'biome', id: 'alexscaves:abyssal_chasm', dim: 'minecraft:overworld', radius: 6400 },
+      { name: 'Аванпост ледяного лабиринта (Aquamirae)', kind: 'structure', id: 'aquamirae:pirate_outpost', dim: 'minecraft:overworld', radius: 150 }
     ]
   },
   'kubejs:radar_scanner_t4': {
     tier: 4,
     cost: 6,
     targets: [
-      { name: 'Проклятая пирамида (Ancient Remnant)', kind: 'structure', id: 'cataclysm:cursed_pyramid', dim: 'minecraft:overworld', radius: 120 },
-      { name: 'Затонувший город (The Leviathan)', kind: 'structure', id: 'cataclysm:sunken_city', dim: 'minecraft:overworld', radius: 120 },
-      { name: 'Пылающая арена (Ignis)', kind: 'structure', id: 'cataclysm:burning_arena', dim: 'minecraft:the_nether', radius: 100 },
+      { name: 'Замёрзший корабль (Captain Cornelia)', kind: 'structure', id: 'aquamirae:pirate_ship', dim: 'minecraft:overworld', radius: 150 },
+      { name: 'Первобытные пещеры (Luxtructosaurus)', kind: 'biome', id: 'alexscaves:primordial_caves', dim: 'minecraft:overworld', radius: 6400 },
       { name: 'Очаг Орды — Финал (Sculk Tomb)', kind: 'structure', id: 'sculkhorde:sculk_tomb_main', dim: 'minecraft:overworld', radius: 120 }
     ]
   }

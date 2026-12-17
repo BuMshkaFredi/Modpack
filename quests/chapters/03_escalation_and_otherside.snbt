@@ -3,7 +3,7 @@
 	default_quest_shape: "square"
 	filename: "03_escalation_and_otherside"
 	group: "0000000000000001"
-	icon: "kubejs:harbinger_core_t3"
+	icon: "kubejs:containment_core_t3"
 	id: "0000000000000300"
 	order_index: 3
 	quest_links: [ ]
@@ -11,7 +11,7 @@
 		{
 			dependencies: ["0000000000000212"]
 			description: [
-				"Ядро Предвестника открывает Тактический сканер Разлома [Тир 3] — с его помощью вы найдёте Древний город (вход в измерение Изнанки), храмы Deeper and Darker и Глубинную бездну."
+				"Ядро Контейнмента открывает Тактический сканер Разлома [Тир 3] — с его помощью вы найдёте храмы Изнанки (The Otherside), Глубинную бездну (Hullbreaker) и аванпосты ледяного лабиринта Aquamirae."
 			]
 			id: "0000000000000301"
 			rewards: [

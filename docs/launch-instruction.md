@@ -2,9 +2,9 @@
 
 > [!IMPORTANT]
 > **Для приёмки Этапа 3 ОБЯЗАТЕЛЬНО создайте НОВЫЙ мир!**
-> Старый тестовый мир `Kovcheg-Test-Arena` был сгенерирован на Этапе 1 (`0.1.0-slice`) и **не содержит** структур и пещерных биомов *L_Ender's Cataclysm*, *Alex's Caves* и *Deeper and Darker*. Старый мир сохранён для истории/сравнения, но проверку боссов, пещер, крафтового радара и лута Этапа 3 нужно проводить в новом мире!
+> Старый тестовый мир `Kovcheg-Test-Arena` был сгенерирован на Этапе 1 (`0.1.0-slice`) и **не содержит** структур и пещерных биомов *Aquamirae*, *Alex's Caves* и *Deeper and Darker*. Старый мир сохранён для истории/сравнения, но проверку боссов, пещер, крафтового радара и лута Этапа 3 нужно проводить в новом мире!
 
-Инстанс **«Ковчег в карантине»** (`Kovcheg-Quarantine-slice`) синхронизирован под актуальный манифест `0.3.0-stage3-wip` (**65 модов**, QoL *Jade* + *Xaero's Minimap/World Map*, урезанный *Apotheosis*, 4-тировые KubeJS-радары, *Cataclysm* + *Alex's Caves* + *Deeper and Darker*).
+Инстанс **«Ковчег в карантине»** (`Kovcheg-Quarantine-slice`) синхронизирован под актуальный манифест `0.3.0-stage3-wip` (**65 модов**, QoL *Jade* + *Xaero's Minimap/World Map*, урезанный *Apotheosis*, 4-тировые KubeJS-радары, *Aquamirae* + *Alex's Caves* + *Deeper and Darker*).
 
 ---
 

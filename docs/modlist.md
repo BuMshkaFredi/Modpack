@@ -80,8 +80,8 @@
 | 44 | **Jade** | `11.13.4+forge` (`Jade-1.20.1-Forge-11.13.4.jar`) | `jade` | `both` | QoL: инфо-оверлей блока/моба + интеграция с JEI |
 | 45 | **Xaero's Minimap** | `forge-1.20.1-26.6.0` (`xaerominimap-forge-1.20.1-26.6.0.jar`) | `xaeros-minimap` | `both` | QoL: миникарта (встроен `xaerolib 1.7.3` через JarJar) |
 | 46 | **Xaero's World Map** | `forge-1.20.1-1.47.0` (`xaeroworldmap-forge-1.20.1-1.47.0.jar`) | `xaeros-world-map` | `both` | QoL: карта мира (встроен `xaerolib 1.7.3` через JarJar) |
-| 47 | **L_Ender's Cataclysm** | `3.31` (`L_Enders_Cataclysm-3.31.jar`) | `l_enders-cataclysm` | `both` | Боссы: *The Harbinger*, *Ancient Remnant*, *Leviathan*, *Ignis*; требует `lionfish-api`, `curios` |
-| 48 | **Lionfish-API** | `3.0` (`lionfishapi-3.0.jar`) | `lionfish-api` | `both` | Обязательная библиотека *Cataclysm* |
+| 47 | **Aquamirae** | `7.1.14` (`aquamirae-forge-1.20.1-7.1.14.jar`) | `aquamirae` | `both` | Боссы и зоны: *Ice Maze*, *Captain Cornelia*, *Maze Mother* (заменил *Cataclysm* `2026-12-18`); требует `fragmentum`, `geckolib` |
+| 48 | **Fragmentum** | `5.6.0` (`fragmentum-5.6.0+1.20.1-forge.jar`) | `fragmentum` | `both` | Обязательная библиотека *Aquamirae* |
 | 49 | **Alex's Caves** | `2.0.2` (`alexscaves-2.0.2.jar`) | `alexs-caves` | `both` | Подземные пещерные биомы; требует `citadel` |
 | 50 | **Citadel** | `2.6.3` (`citadel-2.6.3-1.20.1.jar`) | `citadel` | `both` | Обязательная библиотека *Alex's Caves* |
 | 51 | **Deeper and Darker** | `1.3.3-forge+1.20.1` (`deeperdarker-forge-1.20.1-1.3.3.jar`) | `deeperdarker` | `both` | Измерение *The Otherside*, *Stalker* / *Shattered* |
@@ -104,4 +104,5 @@
 - **Apotheosis + TaCZ:** аффиксы *Apotheosis* не скейлят урон пуль *TaCZ*. Билды разделены: *Apotheosis* усиливает броню, выживаемость и ближний бой (*Simply Swords*), *TaCZ* усиливается обвесами, калибрами и тирами.
 - **FTB Chunks vs Xaero's Minimap:** в `defaultconfigs/ftbchunks-world.snbt` включён `force_disable_minimap: true`, чтобы не накладывались две миникарты; карта *FTB Chunks* и chunk-loading сохранены.
 - **Генерация и TPS:** биом-моды (*Biomes O' Plenty*, *Terralith*) не добавляются; сканеры радара имеют `15 с` КД во избежание просадки TPS при поиске структур.
-- **Экономика боссов и квестов:** дропы боссов, крафт `kubejs:harbinger_pulse_activator`, бонусные партии тяжёлых калибров и привязка `sculkhorde:heart_of_purity` к `kubejs:apex_catalyst_t5` описаны в [stage3-boss-drops.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-boss-drops.md); кампания расширена до 6 глав (36 квестов) *FTB Quests*.
+- **Экономика боссов и квестов:** дропы боссов, оценка сложности ([stage3-boss-difficulty.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-boss-difficulty.md)), бонусные партии тяжёлых калибров и привязка `sculkhorde:heart_of_purity` к `kubejs:apex_catalyst_t5` описаны в [stage3-boss-drops.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-boss-drops.md); кампания расширена до 6 глав (36 квестов) *FTB Quests*.
+- **Aquamirae (`7.1.14`):** патчит *Deep Frozen Ocean* в *Ice Maze* без добавления биом-модов; иммунитет *Captain Cornelia* действует только на ванильные `AbstractArrow` (пули *TaCZ* наносят урон).
