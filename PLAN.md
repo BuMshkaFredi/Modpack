@@ -117,6 +117,7 @@ flowchart TD
 > - **D4 (`Thermal Series`)** утверждено; *Turret Simple* остаётся в паке с **Планом Б по умолчанию** (турели только на стационарной крепости до живого теста на корабле VS2).
 > - Базовый стек *KubeJS* + *LootJS* + *FTB Quests*, датапак/теги защиты ядра, `horde_director.js` (с реальным синтаксисом `0.12.7`) и стартовые главы квестов закладываются уже на Этапе 2.
 > - **Ожидают выбора владельца** до финальной настройки цифр: (а) экономика стволов/патронов *TaCZ* и (б) баланс «заражение vs оборона» — оформлены в дизайн-брифе [stage2-balance-proposal.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-balance-proposal.md).
+> - **Обновление (`2026-12-17`):** утверждены **Вариант А1** (жёсткий дефицит + `9mm`/`12g` ваниль, остальные калибры через свинец/серу Thermal) и **Вариант Б1** (высокое давление `1.0×`, окно 3–4 дня, воровство сундуков активно, все стены пробиваемы со временем — см. [stage2-wall-breach-research.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-wall-breach-research.md)). Финальные цифры урона/ТТХ стволов *TaCZ* ожидают обзора владельцем таблицы [stage2-balance-data.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-balance-data.md).
 
 ### Точки принятия решений владельцем
 - **D4:** Выбор одного индустриального ядра:

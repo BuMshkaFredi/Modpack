@@ -22,11 +22,11 @@ hash = "f23169c213b6ef3be5db9ad02afe7ab0264a822138fe8e3614b3c58e2d752c5f"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
-hash = "a887f932e7212a9de3e4c9b2b728b73e09e5eb6ead0822fc2c1a04b1d494fc2c"
+hash = "ae240ffc3425281d11b85861c84a2b6a0e81949344023f817443dde574fe4eed"
 
 [[files]]
 file = "config/sculkhorde_config.toml"
-hash = "8bd4e1fc37b281a9e8da056e6962ffbf0fb1a2100d604fab8f4b84292ac95cab"
+hash = "c8f76cd7388f576986cddccaedc4b57bcecd08044a9b403dfec4ec606d8dd7e5"
 
 [[files]]
 file = "config/turretmod-common.toml"
@@ -38,11 +38,19 @@ hash = "135168c2caad9436463a82b04b9883043d2f18321f28bf4e334fc9c41645db1a"
 
 [[files]]
 file = "defaultconfigs/sculkhorde_config.toml"
-hash = "b4c2ff22b38983b47f336b9e4da0859e96f2c2ce8b1fb4a3fcc8c781deb87485"
+hash = "072c48e596c06f360755a0f480f6a4493126d1d875279fa6b09078b9262cb365"
+
+[[files]]
+file = "defaultconfigs/securitycraft-server.toml"
+hash = "95ba3da671429c2e596c59b641983991cd22771774621ad817b1dfe4bbd1e1c5"
+
+[[files]]
+file = "kubejs/server_scripts/ammo_industry.js"
+hash = "abe602d1e07e7dcf2ca9b79456829131d20c86d0a973d3dbcb3bdc4ab0614ebf"
 
 [[files]]
 file = "kubejs/server_scripts/horde_director.js"
-hash = "05ff7fad58801131a8285930ee559ed3b95f179d72abc2c16e7242cc8bd147cb"
+hash = "f215475fd3fc9b2d9b9d6587fd03f0b169288d9f1beeec9fc08e791cfd518443"
 
 [[files]]
 file = "kubejs/server_scripts/loot_cleanup.js"
@@ -274,3 +282,391 @@ metafile = true
 file = "mods/valkyrien-skies.pw.toml"
 hash = "380bacc16e7736fc791bfd34ab38684d69642a93b80da0543cd06b7cee8a36d0"
 metafile = true
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/assets/tacz/gunpack_info.json"
+hash = "bbf14c8a10ddfbbc0bd6e554b53ae5a41d5c68c76b558d402d8c085d91db7508"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/12g.json"
+hash = "07b30751074f241cc76dcecfd8f3e9f5b6b7617ffc54ae164908e86c23e7e8a4"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/22wmr.json"
+hash = "29fa28b4147ddab23db6606309907e02b2817f7ac4f34030a2f30f5e49b8ce57"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/300blk.json"
+hash = "bcc7f0985047e3cc7025751a01a4e36fa9a2026c8ee6f2cd0581cd627221c274"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/308.json"
+hash = "c1236594cc85ef0906540075f72dba0fd9e972234979579ba8a7a4d5c964e647"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/30_06.json"
+hash = "42ef2833cb9a7bfc5d23a4d077a9e35fbe50fcf0dd7cbd237dbd62aaa7789a77"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/338.json"
+hash = "ec8c1c14d03440f4a3eb64f93741a5910bb00adf6cd79c102dd7e92a4484066c"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/357mag.json"
+hash = "31555dc0fe96931b684069b451e27526faa62be9e175fadb1059895f3c482de8"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/40mm.json"
+hash = "0f589bf4f5bbaf8ebc1e3273b3ff8b6fbefe2cfeeb6e57f7f05ec7a9f1807923"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/45_70.json"
+hash = "e0f6732563f2d699ec97efb46685e875f2d4a656b299ee8687cee4e96fad2abe"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/45acp.json"
+hash = "426561a554db352c1d3c389c2fa97ca829f8c34c05c9eb8a5d7a8c8cea016db8"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/46x30.json"
+hash = "2ad241be5fb234812084b5d036d1339b064fd4e046aafc2e0322145cc7b3483f"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/500mag.json"
+hash = "0fa81c32e9f38039cb5e2cfebe1b705d38b2eb6ab4362f6df9e3943a9a5d0e27"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/50ae.json"
+hash = "fb20f875867f88e9a44a4f631fd7e9b4161dab8e0d2a6660567cc7e8bf6d136d"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/50bmg.json"
+hash = "b79ce3d0b3fd1ab6a13a09ca59ef2ffbecabd108b3fe4c57d9386b9a019a2039"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/545x39.json"
+hash = "ea8621aa2476300f50a64cf455f87f558fc7fedcd4e051ecb1bea6d64cda15e2"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/556x45.json"
+hash = "376f7a85bd0039dd98e843d320da13e934101ac7394a2db657448a4938b9400f"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/57x28.json"
+hash = "f3d3da81da4c8094af20ac80e743da45ee2876bfaca00aa71b05dbb2451c731c"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/58x42.json"
+hash = "d00c8de7d7f6f71e4d3d5b1400b0591760d4c7784447ef28db671768e2cbfa60"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/68x51fury.json"
+hash = "634bc18216cfa5a6740035ac6e2dd0d43fbfdbeb92ea4bfaa7cc127520b5b87e"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/762x25.json"
+hash = "438f3d6d4777cae530eb051868d9dec858a78998e9fa08540514a3fd2d779b90"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/762x39.json"
+hash = "4dfb8d4a6d57cd81ba850520581aa4d5a11b47cf6dad7909bea73fea9aca84cd"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/762x54.json"
+hash = "e7ce9a24799e9a351157001fbea8181084509bf0b77025f94fd55b9df8f0c58f"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/792x57.json"
+hash = "062a7a9ce602298fd0ef8f0fecbb4c3d3d628e650cb51426bc702a8c52be345b"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/9mm.json"
+hash = "4f9845db8c368dd377d63428f53661139e6906550486ca94d87bd4621a802a97"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/rpg_rocket.json"
+hash = "4fc4aaddc8f7bd84d9dfcd0c9baef362aeedb1671756edf24570830dc2315227"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/aa12.json"
+hash = "877c2a711ff25f9635a3d23daaaf5e5f1ff7c268e48a0c30b1d41f9a0172ef19"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ai_awp.json"
+hash = "00f8c5769f00e4e503e447868cc13ac3cab3d584036cc86bb0bb496f89d33dc6"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ak12.json"
+hash = "5e166fcd90641ea5c313ad227ef13d48c96408d0d571bfa8715e9c80ce811497"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ak47.json"
+hash = "3164ea2bbe73e0d4f1527a245f89a01a59d9b5eac2e14f192388dde0a3dcb570"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ak74m.json"
+hash = "507641a2ba6c213f591dd04c40848bcb553d21b52db2dbb6677a53623b3008e1"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/aug.json"
+hash = "386b04ad97384618397a9f0789c99ad7dfc25678f1057d8724c0f67560e1d74b"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/b93r.json"
+hash = "29aeaad9115fc150360b09578e3720d00e3c5a481d5d9dd291928cd2d11f8f95"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/cz75.json"
+hash = "2132c4a67ec837788e97330618d0b20586eb5f5b243ec2aa5a3cf06edba8be92"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/db_long.json"
+hash = "b482652413f2938785da3d0ec1c87b9327e2d4fa61c922f5e666b43ced21edcb"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/db_short.json"
+hash = "d9c09fa2bb7bd97ede133f516a6d342ccb8668a5dfc051d40e0ae29bf79bc01a"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/deagle.json"
+hash = "f86c6743c7f6042af266c0e8f25cca8401c21e8f5e538796485c711949bec73a"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/deagle_golden.json"
+hash = "f248216570d8a06a8f183c7b14ceb0d0031a4c49c1b73c87a32a2b1b6d25f9d7"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/fn_evolys.json"
+hash = "fec6182c1289bed016040d7c96fa6a52631a79a4c0ef483c071b8ae91f88e028"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/fn_fal.json"
+hash = "5ba6b5bfac0733d017d7cb4ee18ed7129e3e21c2139e108cd1537cd2b322e8c0"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/g36k.json"
+hash = "ea7730a24a004c1ff9237bc3f5c372b40fd27e0e6ed4f54aaca43127ffa2369e"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/glock_17.json"
+hash = "00c422fe9655d649a93b46c1f91c5f8cf62424fc9ddb0bc6b9f4c2660abe3424"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hcar.json"
+hash = "c936f37ba3a7443504904252c1a945e11fc3a7a6ce30711ee0a9c9173929b5f2"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk416d.json"
+hash = "48f5e610e2745a452bc45effa4147fd21c38c23de5a20d21a3a100bf1e0dcb8b"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk_g3.json"
+hash = "36116d2ce5dfd9561518a65a5cf8b9b5481d29f8326bef77259769a6f4f298b9"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk_mk23.json"
+hash = "fbd6729bbaeafd47118dc41957179c9868d072ea50d8717a9b3eb3f94016e185"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk_mp5a5.json"
+hash = "e11448b8ce64ef1a54f1382fe576fd48ced9d6700679020243b438cb14968dae"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk_mp7a1.json"
+hash = "22e068f6490271981e10fb1dfd4d51dfc8d23ee67bfe0cf4957abe4ad7cf6fab"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hm50b.json"
+hash = "e557cf169c913ae54e9aaacb30df16213d09b4f99cdbdb5681e4a404d972af5d"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/kar98.json"
+hash = "8e6422d5975e1d1c13397200ba31ee17506aa7d73d9d53863056f8e2401360da"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/lonetrail.json"
+hash = "559ef46903dbad30cf53ce66533cb4ef1839c93f23bab4a782aad5e21d4285b6"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m1014.json"
+hash = "6de3ba537a4abc212951748a7a5411ebf12777b0a612ac5e88b52187490285a1"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m107.json"
+hash = "3b2a43e2699b5afb6f31801aa8c6f769114a9a89bc0beb2b1d7b0e1d4f8b1c66"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m16a1.json"
+hash = "facc083ca11613ce53b6a1d72ea91834e02efae04a2bef3f2e23f90acd612345"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m16a4.json"
+hash = "73da91fd2f2f411f8a1a0a9c4ede25484897289b5525bcbddcfa01171103efb5"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m1866.json"
+hash = "831e816ead5185c8144bc77c2e89e1d7601f01cff637ad0c591ea7151a5ff242"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m1897.json"
+hash = "b2ec04d2528834c02d091fcd7430c16a221f1cede3d5a94fcfe4af99fedf12af"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m1911.json"
+hash = "2759a378eedc6eae49034b9dda19c64749d8c9303930636314d987259afd1c6a"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m249.json"
+hash = "ead6504e5aff4e363a12f22c7e0e62a961a8889eddaa28d31fc90e8b8560ebfa"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m320.json"
+hash = "6a7d13120116e1c869c2fa43e0593d017b9558a2a76c20ff92826d4e66953e93"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m4a1.json"
+hash = "da8bfbbc21e2ac641b71f198b1458e49e6c14fcdccd9480ed901ffbc10f20bb6"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m700.json"
+hash = "3b5ae7a81b354dc28a9c68ba1f969983aeaf98149139105f497a705b49ffc5b0"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m870.json"
+hash = "92383e7660fc2348904c4b6054fc9d434f0f1d8773c96c07f52f8a12940d9a18"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m95.json"
+hash = "b3230864a4c4ec24f05e7810e4935c4d79803a84715bb50fdb1719ba8fa4d147"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m9a4.json"
+hash = "92e8214d32fc0ceca6e9815f7994733a50624367de6186470f4eabff8de3b31e"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/mcx_spear_lt.json"
+hash = "32194b8f2af3e97587bcc4b91b9f3235a11e245d615c2cdb194b73707012b797"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/minigun.json"
+hash = "cc8e195b5d042db95134c42931df6ba272b3455a61fe55077e8ecba21cfd7e8c"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/mk14.json"
+hash = "bb759d317123d3839950c048b4d664f821b4bd1d681cad22a4d05894e4d122d6"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/mk18.json"
+hash = "1b7739c2627df74782503c50d1c1d20d4129f32fa59425fb8eada439193ed15e"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/mrad.json"
+hash = "7ee3db9edc48d41b11c3509e13eb2690451d3abb1cad7c5c2d6a18a472e6105b"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/p320.json"
+hash = "4638333fdc912a61c1bd37f9c47444a52e9427e4c774e42e393aba2bf2f221b0"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/p90.json"
+hash = "b90ea1e5b379ca04f3ddcb7fd3e0266cc43822129dbc1a297615001529460534"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/pkm.json"
+hash = "e3618105d47ba4de49629e46c8039b592d87f60b4b0d645408c62bab4fdbd739"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/qbz_191.json"
+hash = "89c2b792375d8aa7f2fa02a4e717e66a70aeaadda61524fffb8e1d7ab37a06a4"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/qbz_95.json"
+hash = "f448794bb99a9e809af6598c7eb7503021af98032d39a76b71e6dd932403fcae"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/qr_24.json"
+hash = "4793b905fd8f6fc53bc6ebab6fc3d8479cb7fefaebf3f596f66fb8b5f105c68e"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/rhino357.json"
+hash = "a5e643b79e99e8edea498f55074dfd90a4283be546e74280486b5cdbf148ac99"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/rpg7.json"
+hash = "c205f97b3e57e55563efc886fde6f5bbe8ba636b0fcf20df62623ff33f99c316"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/rpk.json"
+hash = "aa3a8014a6bbb8fb0c4e1a6ebb548bffaaaa760b90f0a4420f7de17e09e2dff3"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/scar_h.json"
+hash = "e60c17ccaafb159c187a1f06824157e2e3f2e7f609b2b6340d7f9c09378da288"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/scar_l.json"
+hash = "c5e350ededf48bd17697e68ac998da4e6dc3a90d533c231a1cc0622c13e56c4f"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/scar_mk20.json"
+hash = "bcfd02af9cd36d5cd017d7cfada43935669f7876795f8f4298e4e82e92c3b66b"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/sks_tactical.json"
+hash = "ab8f85574745011302dfdaecbfe990ded3ee82d4219ccc1383df00116bf589e2"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/spas_12.json"
+hash = "a18a5b1eeda6277adde24b61f2155b3a7ca80e9586e8e28443e9dde92f947c11"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/spr15hb.json"
+hash = "ab7050fa31a1669b8b820837bd415b66ef51ae1890483f018af634bbe7923e05"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/springfield1873.json"
+hash = "9d447b6555789b701898da7abcd7f8ac9bceb48e7d90af5cd54b77b964252237"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/svd.json"
+hash = "bbbe988fbf8ec704ab199835a89d771b260f52097f15d04f688080efc4589dae"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/taurus500.json"
+hash = "586a5ebc87e565cab2dd33c604254ddf0060f3f0bd7dc03612f17d8c753f7fe9"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/taurus943.json"
+hash = "1a746a2de35908e2566040e00b939b3dfda179ef09f53465653a52bced5cc821"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/tec_9.json"
+hash = "5a9549561cd2272a964e9fb1daf1ca5a5e33cf1737eabfcd5effc3c2a62477b8"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/timeless50.json"
+hash = "395fe43eef200c7ffe16e16a490ecb81f25e79369ff252f3e1a7e57971eae2fd"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/type_81.json"
+hash = "1742836cdb99d83af05e6ccbee73df5f43cab4a72700c2a6490dabdbcb012dea"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ump45.json"
+hash = "6b42cfc27dac897c2ad33d9b21dc11704cc6cfead543afcd0497e4985b92945c"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/urgi.json"
+hash = "55a80a7643a4812a00703dd2905b5e36117ad643cbdcbf813690914d8b47ac29"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/uzi.json"
+hash = "e2ab875814845f1fc51554d1512e36af7bf9a0bea334dbacbb74519bdf2ed71f"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/vector45.json"
+hash = "6ec47975556dcb6b6da47c751f060dfb8ed6491458f4e4b1725fe1465c4ea819"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/gunpack.meta.json"
+hash = "1b22aec5075327b3104e23fbf1a25ce1c2453e2fec7ae2808af3357435b96be2"

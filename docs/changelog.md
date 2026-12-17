@@ -29,3 +29,9 @@
 - Созданы стартовые главы FTB Quests (`00_quarantine_protocol`, `01_quarantine_foundation`, `02_fortress_and_airship`).
 - Подготовлен дизайн-бриф [stage2-balance-proposal.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-balance-proposal.md) по экономике TaCZ и балансу «заражение vs оборона» (ожидает выбора владельца).
 - Проведён headless smoke-test на `Forge 47.4.0` (`20.0 TPS`, 0 ошибок KubeJS/FTB Quests, подтверждён переход `UNACTIVATED -> ACTIVE (500) -> Immature (5500)`).
+- Зафиксированы утверждённые решения владельца (`2026-12-17`):
+  - **Ветка А1 (жёсткий дефицит):** создан оверлей-ганпак `pack/tacz/zz_kovcheg_balance/` (70 тировых рецептов стволов T1–T4 + 25 рецептов ручных патронов: `9mm`/`12g` на ванили, средние/тяжёлые калибры со свинцом и серой Thermal) и промышленные рецепты `thermal:smelter` в `pack/kubejs/server_scripts/ammo_industry.js`; статы/урон в `data/guns/*.json` **не менялись** до обзора таблицы [stage2-balance-data.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-balance-data.md).
+  - **Ветка Б1 (высокое давление `1.0×`):** КД рейдов `180` мин в `sculkhorde_config.toml`, окно тишины `3–4` дня и страховка `10` дней в `horde_director.js`, воровство *Improved Mobs* активно для обычных сундуков.
+  - **Исследование пролома стен:** оформлено в [stage2-wall-breach-research.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-wall-breach-research.md); `improvedmobs/common.toml` переведён в `Breaklist as Blacklist = true` (`Ignore Harvest Check = true`, `Breaking Speed Base = 0.2`, `Add = 0.004`) — все стеновые материалы пробиваемы со временем, кроме технически неразрушимых блоков *SecurityCraft*.
+  - Включено `enable_team_ownership = true` в `defaultconfigs/securitycraft-server.toml`.
+  - Повторный smoke-test `Forge 47.4.0`: `2` ганпака TaCZ, `5/5` серверных скриптов KubeJS (`0` ошибок), `20.0 TPS`.

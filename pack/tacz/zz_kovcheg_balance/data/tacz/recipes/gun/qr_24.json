@@ -1,0 +1,33 @@
+{
+  "materials": [
+    {
+      "item": {
+        "item": "kubejs:quarantine_chip_t2"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/invar"
+      },
+      "count": 16
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/bronze"
+      },
+      "count": 12
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 24
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "tacz:qr_24"
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}

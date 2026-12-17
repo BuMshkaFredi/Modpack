@@ -40,7 +40,7 @@
 	trigger_ancient_node_time_of_day = 2000
 
 ["Infestation / Purification Variables"]
-	# Ожидает выбора Ветки Б в docs/stage2-balance-proposal.md (текущие 1.0/1.0 — базовые)
+	# Утверждён Вариант Б1 (2026-12-17): высокое давление 1.0x
 	purification_speed_multiplier = 1.0
 	infection_speed_multiplier = 1.0
 	max_infestation_cursor_population = 150
@@ -48,7 +48,7 @@
 	make_block_infestable = [""]
 
 ["Gravemind Variables"]
-	# Пороги массы ожидают финального выбора Ветки Б в docs/stage2-balance-proposal.md
+	# Утверждён Вариант Б1 (2026-12-17): стандартные пороги 5000 / 20000
 	gravemind_mass_goal_for_immature_stage = 5000
 	gravemind_mass_goal_for_mature_stage = 20000
 
@@ -75,5 +75,6 @@
 	#Рейды включены (работают на сложности NORMAL / HARD)
 	sculk_raid_enabled = true
 	sculk_raid_enderman_scouting_duration_minutes = 8
-	sculk_raid_global_cooldown_between_raids_minutes = 300
+	# Утверждён Вариант Б1 (2026-12-17): КД рейдов 180 минут
+	sculk_raid_global_cooldown_between_raids_minutes = 180
 	sculk_raid_no_raid_zone_duration_minutes = 480

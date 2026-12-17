@@ -1,0 +1,33 @@
+{
+  "materials": [
+    {
+      "item": {
+        "item": "kubejs:otherside_matrix_t4"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/enderium"
+      },
+      "count": 16
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/lumium"
+      },
+      "count": 12
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/signalum"
+      },
+      "count": 24
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "tacz:rpk"
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}

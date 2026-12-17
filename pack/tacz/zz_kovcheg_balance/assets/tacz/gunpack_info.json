@@ -1,0 +1,10 @@
+{
+  "version": "0.2.0",
+  "name": "Kovcheg Balance A1",
+  "desc": "Tiered gun & deficit ammo recipes for Kovcheg-Quarantine (Stage 2, Option A1).",
+  "license": "All Rights Reserved",
+  "authors": [
+    "Kovcheg Team"
+  ],
+  "date": "2026-12-17"
+}

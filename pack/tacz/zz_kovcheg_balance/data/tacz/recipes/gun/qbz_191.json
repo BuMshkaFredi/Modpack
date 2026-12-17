@@ -1,0 +1,33 @@
+{
+  "materials": [
+    {
+      "item": {
+        "item": "kubejs:harbinger_core_t3"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/signalum"
+      },
+      "count": 16
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/electrum"
+      },
+      "count": 12
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/invar"
+      },
+      "count": 24
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "tacz:qbz_191"
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}

@@ -1,0 +1,35 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 20
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/lead"
+      },
+      "count": 10
+    },
+    {
+      "item": {
+        "tag": "forge:dusts/sulfur"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 10
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "full_caliber_rifle_cartridges",
+    "id": "tacz:338",
+    "count": 5
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}

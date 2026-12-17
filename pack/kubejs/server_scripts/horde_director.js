@@ -6,17 +6,17 @@ const PHASE_SLEEPING = 0; // Этап 1: Орда спит (UNACTIVATED)
 const PHASE_SCOUTING = 1; // Этап 1 -> 2: Фаза 1 (ACTIVE, Undeveloped, разведка)
 const PHASE_BREACH = 2;   // Этап 2 -> 3+: Фаза 2 (Immature -> Mature, Прорыв карантина)
 
-// Предварительные значения; финализируются после выбора Ветки Б (docs/stage2-balance-proposal.md)
+// Утверждённые параметры (2026-12-17): Вариант Б1 + окно тишины 3-4 игровых дня
 const BALANCE_DEFAULTS = {
-  stage1FailsafeDays: 14,
-  stage2FailsafeDays: 30,
+  stage1FailsafeDays: 10,
+  stage2FailsafeDays: 20,
   directorTickInterval: 200, // каждые 10 секунд
   notorietyPerTickNearBase: 2,
   phase1NotorietyThreshold: 60,
   phase2NotorietyThreshold: 100,
-  scoutCooldownTicks: 24000 * 3, // ~3 игровых дня
-  raidCooldownTicks: 24000 * 6,  // ~6 игровых дней
-  nodeCooldownTicks: 24000 * 7,  // ~7 игровых дней
+  scoutCooldownTicks: 24000 * 3, // 3 игровых дня
+  raidCooldownTicks: 24000 * 3,  // 3 игровых дня
+  nodeCooldownTicks: 24000 * 4,  // 4 игровых дня
   forwardNodeMinDist: 150,
   forwardNodeMaxDist: 300,
   scoutMinDist: 80,

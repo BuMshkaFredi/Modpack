@@ -1,0 +1,41 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 16
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/lead"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "tag": "forge:dusts/sulfur"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 12
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "explosives",
+    "id": "tacz:40mm",
+    "count": 1
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}

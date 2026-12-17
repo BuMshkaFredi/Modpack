@@ -1,0 +1,41 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 24
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/lead"
+      },
+      "count": 8
+    },
+    {
+      "item": {
+        "tag": "forge:dusts/sulfur"
+      },
+      "count": 8
+    },
+    {
+      "item": {
+        "tag": "forge:gunpowder"
+      },
+      "count": 16
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "explosives",
+    "id": "tacz:rpg_rocket",
+    "count": 1
+  },
+  "type": "tacz:gun_smith_table_crafting"
+}
