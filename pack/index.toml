@@ -1,12 +1,69 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "c8aaec62d634cc777e004b41d4d58f4c8ad35ef7f34d34e9c4e8aafbbf950e20"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/00_quarantine_protocol.snbt"
+hash = "28522b5699194269d47733a673eb60439ff824c1fbc5e693c15510aba75577e3"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/01_quarantine_foundation.snbt"
+hash = "95f7b71ba90087907d06ce9b024437c4dea1f42fc0419c3e35509c51c7237821"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/02_fortress_and_airship.snbt"
+hash = "da682229e017e5d1a26f35dbcf6f62ae078f36bfac16313ba24dbcced040d747"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "f23169c213b6ef3be5db9ad02afe7ab0264a822138fe8e3614b3c58e2d752c5f"
+
+[[files]]
+file = "config/improvedmobs/common.toml"
+hash = "a887f932e7212a9de3e4c9b2b728b73e09e5eb6ead0822fc2c1a04b1d494fc2c"
+
+[[files]]
 file = "config/sculkhorde_config.toml"
-hash = "94bfda9612afe99ead0da85d6d177b9d3b7117f76619c0ad8372ac3f07709b21"
+hash = "8bd4e1fc37b281a9e8da056e6962ffbf0fb1a2100d604fab8f4b84292ac95cab"
+
+[[files]]
+file = "config/turretmod-common.toml"
+hash = "58d234b29db2728c70631860ed727e8b6d3aef4a2d1b45d72459ed0061039af4"
+
+[[files]]
+file = "defaultconfigs/ftbchunks-world.snbt"
+hash = "135168c2caad9436463a82b04b9883043d2f18321f28bf4e334fc9c41645db1a"
 
 [[files]]
 file = "defaultconfigs/sculkhorde_config.toml"
-hash = "982ae946473fcd16959fe10689b52243a29bfa2c82f5890612fe6cb451520348"
+hash = "b4c2ff22b38983b47f336b9e4da0859e96f2c2ce8b1fb4a3fcc8c781deb87485"
+
+[[files]]
+file = "kubejs/server_scripts/horde_director.js"
+hash = "05ff7fad58801131a8285930ee559ed3b95f179d72abc2c16e7242cc8bd147cb"
+
+[[files]]
+file = "kubejs/server_scripts/loot_cleanup.js"
+hash = "e704c7f9921cc02ea1b74340abc193df5d51ac1cd9c5783c9b89268b955b0670"
+
+[[files]]
+file = "kubejs/server_scripts/sculk_psychosis.js"
+hash = "8ae683a6559ca0b8a917f40343828ce5d655bd43054cfaa3e50c7b175dbff7b2"
+
+[[files]]
+file = "kubejs/server_scripts/tags_and_protection.js"
+hash = "da9cbbb4d684d12532678d37b5c7a82edbb54394d432eee234b98b50e3fdc0d6"
+
+[[files]]
+file = "kubejs/startup_scripts/progression_items.js"
+hash = "41f671aa893c1c5ea803ca12658505ddbc9030ac0756167340f3671e6bd1949f"
+
+[[files]]
+file = "mods/ai-improvements.pw.toml"
+hash = "ce8ee00131f296fedd9a4e99434650b72a71240379d3df311d8274cf6438e0d1"
+metafile = true
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
@@ -14,8 +71,38 @@ hash = "4e81241ba2da06f425efc5e09fb6b38470125c1581c39e1310c5843a0b96ec76"
 metafile = true
 
 [[files]]
+file = "mods/clumps.pw.toml"
+hash = "1339de8f4cab5df9d953ce0bc0bc07b5a35e7aba65fb92191539b98eb40fbf8e"
+metafile = true
+
+[[files]]
+file = "mods/codechicken-lib.pw.toml"
+hash = "870f85090007904f1950f994099e5214337840fc1b9e6f44b78d3efb750cf128"
+metafile = true
+
+[[files]]
+file = "mods/cofh-core.pw.toml"
+hash = "ac620d0295f8b7188860a5600bfb5858123bc4f82308d386b0517fd07276c0bd"
+metafile = true
+
+[[files]]
+file = "mods/construction-wand.pw.toml"
+hash = "e5d249d789a4a40f139d84e526b0c445529ad99d647cc5a5de39a23d23400848"
+metafile = true
+
+[[files]]
 file = "mods/embeddium.pw.toml"
 hash = "5ec0c37f3f4ad07a40c10376668bca80334ddb7ad2bab06eb4de8f7aac339c8e"
+metafile = true
+
+[[files]]
+file = "mods/ender-storage.pw.toml"
+hash = "5f44d91bb4d9da56a63ba0ab734be534d97a356c54931ea98a737bb36509ca7b"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "b8be914495e1a2ea7d27915a5803300ae4c3085c5db4a82886447ead49b565ef"
 metafile = true
 
 [[files]]
@@ -29,6 +116,31 @@ hash = "a6fa7f0a4b896b3aa7a2279f722ab2b10ee4c31bc2fdb50b8d0ba7602028ea3b"
 metafile = true
 
 [[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "3b026ffc2963974cc8252d83e91587b5ac357ab2b59eb1e77e74e82eb3d635d6"
+metafile = true
+
+[[files]]
+file = "mods/ftb-chunks.pw.toml"
+hash = "4b7a63f4f4f200e59f057e4be257e2bf57340eadb37758f8200407cccff992b5"
+metafile = true
+
+[[files]]
+file = "mods/ftb-library.pw.toml"
+hash = "3869d78ca7354c5376dfe7456ccc0dfb60c6a4126ff695d166e1449d0032139c"
+metafile = true
+
+[[files]]
+file = "mods/ftb-quests.pw.toml"
+hash = "cd666690997ef1714691a20c260480627575b5628346254350873c3d2a139ab6"
+metafile = true
+
+[[files]]
+file = "mods/ftb-teams.pw.toml"
+hash = "691f03ccbd725ac5ad4114eed566eacb36ecf0f0921b89a9938038fda5e0b515"
+metafile = true
+
+[[files]]
 file = "mods/geckolib.pw.toml"
 hash = "853f2039732e29bee9d6a2654df5b3e7d24c65f4a2e036e80016391d7d7cc7b8"
 metafile = true
@@ -36,6 +148,16 @@ metafile = true
 [[files]]
 file = "mods/improved-mobs.pw.toml"
 hash = "5aa379ba6fe1ebdda8bbe5f5af6a333cf9262ec63fd67ca41febcc885ac2d70f"
+metafile = true
+
+[[files]]
+file = "mods/in-control.pw.toml"
+hash = "e5734232028f01d212f79a6b6f9bb948c53b902a9b9a3a02f4e82b2e6389e212"
+metafile = true
+
+[[files]]
+file = "mods/item-filters.pw.toml"
+hash = "6f0a65c7e37bcf83f4b897daf02f249ad2fbcac89ddf53aa41e6520a1b77481b"
 metafile = true
 
 [[files]]
@@ -49,8 +171,23 @@ hash = "4ddbcb4b40cfb767f4b57e031c9e7c2aabd99b3ee172e9639f79367428f1fd0c"
 metafile = true
 
 [[files]]
+file = "mods/kubejs.pw.toml"
+hash = "645ac59bea5dbfa39e5c34c1e278d4e10b6bb08f3fc90b0572c5c08cc193495c"
+metafile = true
+
+[[files]]
+file = "mods/lootjs.pw.toml"
+hash = "98366b18f27436ffa24d589eece3f4d4d0e3ec4e29aebd609ae823d3f18aa1bf"
+metafile = true
+
+[[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "1ec6404bf7c852cb2c98979ca7e9dfe0db83c88b5a5ac4df4eb62a51b632c6d9"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "33afbaa8785745c0e835a568de04e3e840409cc062d102d6b77e4f2b65edfd9c"
 metafile = true
 
 [[files]]
@@ -59,8 +196,38 @@ hash = "d83c43aa5cd92ee3427f79fcf1d4e4ecf763972aa4a9ea6eac87d865c2fe955f"
 metafile = true
 
 [[files]]
+file = "mods/rhino.pw.toml"
+hash = "3426d4f4061466c7379b0f7f76a2bb2a582ce8362e07ea9412b9a69bb9e0c339"
+metafile = true
+
+[[files]]
+file = "mods/rsinfinitybooster.pw.toml"
+hash = "e1ce030ebe6fd78243ece0514c7f68634150a0f16c5bd0935978e7c5902f527e"
+metafile = true
+
+[[files]]
 file = "mods/sculk-horde.pw.toml"
 hash = "bf0df85903a9ff9cf5dae19d32f6e9ddbdbea6b19cd75b6b6da6f22f572084b4"
+metafile = true
+
+[[files]]
+file = "mods/security-craft.pw.toml"
+hash = "40cc155aa37f15d344888543215507a292577ed6f9318df7ff8a50a60f8a1715"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "a275d64beb2d445d14e048d7dba67dc745b8c123f76db6a3ad6360a84df84e78"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "eaa3cda9d57257ec7bad59f466e2f02d1fc7b06231511c992e2c814d4f3d2d87"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-storage.pw.toml"
+hash = "f984be07cc1defd5a00dcfeab03df381da8689e718928065f7edb5ad0f512513"
 metafile = true
 
 [[files]]
@@ -71,6 +238,26 @@ metafile = true
 [[files]]
 file = "mods/tenshilib.pw.toml"
 hash = "25ac4e21c8f32b8bc174037bb4a6b4e9ca7b03018de859596113022de4906036"
+metafile = true
+
+[[files]]
+file = "mods/thermal-core.pw.toml"
+hash = "db16d927ad0e098a2aa521d12726ab2c41729a87e402ed47d95f0c8d31bde953"
+metafile = true
+
+[[files]]
+file = "mods/thermal-dynamics.pw.toml"
+hash = "f04522329f9dc4f534274dfadc36ac43b83717756bd3e22993e2b1f1fbe84917"
+metafile = true
+
+[[files]]
+file = "mods/thermal-expansion.pw.toml"
+hash = "ffa83320ff1d9554d599e11af3d3561999ae33421b7216b811b0ba08313ccdb4"
+metafile = true
+
+[[files]]
+file = "mods/thermal-foundation.pw.toml"
+hash = "54bad387768ddf110b98efc74a504a57e3a20f8faa787e27160d2ade6fb84ee3"
 metafile = true
 
 [[files]]

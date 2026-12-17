@@ -35,6 +35,7 @@
 	trigger_ancient_node_time_of_day = 2000
 
 ["Infestation / Purification Variables"]
+	# Ожидает выбора Ветки Б в docs/stage2-balance-proposal.md (текущие 1.0/1.0 — базовые)
 	purification_speed_multiplier = 1.0
 	infection_speed_multiplier = 1.0
 	max_infestation_cursor_population = 150
@@ -42,6 +43,7 @@
 	make_block_infestable = [""]
 
 ["Gravemind Variables"]
+	# Пороги массы ожидают финального выбора Ветки Б в docs/stage2-balance-proposal.md
 	gravemind_mass_goal_for_immature_stage = 5000
 	gravemind_mass_goal_for_mature_stage = 20000
 

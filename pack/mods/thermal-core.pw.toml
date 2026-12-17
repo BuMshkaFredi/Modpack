@@ -1,0 +1,8 @@
+name = "Thermal Core"
+filename = "thermal_core-1.20.1-11.0.7.25.jar"
+side = "both"
+
+[download]
+url = "https://maven.covers1624.net/com/teamcofh/thermal_core/1.20.1-11.0.7.25/thermal_core-1.20.1-11.0.7.25.jar"
+hash-format = "sha256"
+hash = "0a6d84c51a9f96dfd499e3943523f86953b443128cc9ff3bd9170cd869a3854d"

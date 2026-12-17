@@ -1,0 +1,8 @@
+name = "Item Filters"
+filename = "item-filters-forge-2001.1.0-build.59.jar"
+side = "both"
+
+[download]
+url = "https://maven.latvian.dev/releases/dev/latvian/mods/item-filters-forge/2001.1.0-build.59/item-filters-forge-2001.1.0-build.59.jar"
+hash-format = "sha256"
+hash = "79d5c00e3da91ddd76d172e72935ae5dbd0942ade75368ab9a7e3d042cb89a19"

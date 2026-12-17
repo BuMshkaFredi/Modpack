@@ -1,6 +1,6 @@
-# Список модов сборки «Ковчег в карантине» (`0.1.0-slice`)
+# Список модов сборки «Ковчег в карантине» (`0.2.0-stage2-wip`, 43 мода)
 
-**Платформа:** Minecraft `1.20.1`, Forge `47.3.0`, Java `17` (Adoptium Temurin).  
+**Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
 **Источник:** Modrinth API v2 (проверены `META-INF/mods.toml` всех 16 JAR). Ни один мод не потребовал замены — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
 
 ## Состав вертикального среза (Этап 1, 16 JAR)
@@ -15,7 +15,7 @@
 | 6 | **Kotlin for Forge** | `4.13.0` | `ordsPcFz` (`kotlin-for-forge`) | `both` | — | Требуется для VS2 и Eureka! |
 | 7 | **Architectury API** | `9.2.14+forge` | `lhGA9TYQ` (`architectury-api`) | `both` | — | Кросс-API (пригодится и для KubeJS на Этапе 4) |
 | 8 | **Eureka! Ships!** | `1.20.1-forge-1.6.4` | `EO8aSHxh` (`eureka`) | `both` | `Valkyrien Skies` (`[2.4.10,)`), `Kotlin for Forge` | Корабли (руль, баллоны, палуба) |
-| 9 | **Turret Simple** | `3.3` | `cviflnoO` (`turret-simple`) | `both` | `Factions Proper` (`[1.0.0,)`) | Блочные турели с поддержкой VS2; в 3.3 совместимы с движущимися кораблями |
+| 9 | **Turret Simple** | `3.3` | `cviflnoO` (`turret-simple`) | `both` | `Factions Proper` (`[1.0.0,)`) | Блочные турели; на Этапе 2 действует **План Б по умолчанию** (только крепость до живого теста на борту VS2; требует Forge `47.3.19+` / `47.4.0`) |
 | 10 | **Factions Proper** | `3.6` | `UGhe6FHC` (`factions-proper`) | `both` | — | **Скрытая обязательная зависимость Turret Simple** (прописана в `mods.toml`, но отсутствует в метаданных Modrinth) |
 | 11 | **Sculk Horde** | `1.20.1-0.12.7` | `tBbdvEJc` (`sculk-horde`) | `both` | `GeckoLib` (`[4.7.1.2,)`) | Главная зараза (D1); конфиг: `config/sculkhorde_config.toml` |
 | 12 | **GeckoLib 4** | `4.8.6` | `8BmcQJ2H` (`geckolib`) | `both` | — | Анимации для Sculk Horde |
@@ -35,3 +35,38 @@
 5. **Риск `Turret Simple` на движущемся корабле VS2:** несмотря на поддержку VS2 начиная с версии `2.9+`, турель требует редстоун-сигнал и боеприпасы; если на тесте обнаружатся проблемы наведения в движении или несовместимость с коопом, План Б — турели только на крепости + ручные огневые точки / *VS: Tournament*.
 6. **Риск `Embeddium 0.3.31` + `VS2 2.4.11`:** на некоторых конфигурациях старые/несовпадающие сборки делают блоки собранного корабля невидимыми — проверяется на первом взлёте в Блоке 1 чек-листа.
 7. **Риск `Improved Mobs` + `TaCZ`:** по умолчанию мобы могут спавниться со случайными предметами; на Этапе 4 `tacz:*` вносится в `equipmentBlacklist` в `config/improvedmobs/common.toml`.
+8. **Фикс платформы Forge `47.3.0` → `47.4.0`:** `Turret Simple 2.5–3.3` использует метод `ResourceLocation.fromNamespaceAndPath`, бэкпортированный в Forge `1.20.1` начиная с `47.3.19+` (консолидирован в `47.4.0`), поэтому срез переведён на Forge `47.4.0`.
+
+---
+
+## Добавлено на Этапе 2 (`0.2.0-stage2-wip`, +27 JAR, итого 43 мода)
+
+| # | Мод | Файл | Источник | Сторона | Роль / Примечание |
+| :-: | :--- | :--- | :--- | :---: | :--- |
+| 17 | **KubeJS** | `kubejs-forge-2001.6.5-build.26.jar` | Modrinth | `both` | Скрипты прогрессии, тегов и `horde_director.js` |
+| 18 | **Rhino** | `rhino-forge-2001.2.3-build.10.jar` | Modrinth | `both` | JS-движок для KubeJS |
+| 19 | **LootJS: KubeJS Addon** | `lootjs-forge-1.20.1-2.13.1.jar` | Modrinth | `both` | Удаление `@tacz` из сундуков мира |
+| 20 | **FTB Library** | `ftb-library-forge-2001.2.13.jar` | FTB Maven | `both` | База для FTB-модов |
+| 21 | **FTB Teams** | `ftb-teams-forge-2001.3.2.jar` | FTB Maven | `both` | Кооперативная команда и синхронизация квестов |
+| 22 | **FTB Chunks** | `ftb-chunks-forge-2001.3.9.jar` | FTB Maven | `both` | Карта и chunk loading (приват-защита отключается для осад) |
+| 23 | **FTB Quests** | `ftb-quests-forge-2001.4.22.jar` | FTB Maven | `both` | Главы 0–2 кампании |
+| 24 | **Item Filters** | `item-filters-forge-2001.1.0-build.59.jar` | Latvian Maven | `both` | Требуется `2001.1.0-build.55+` для FTB Quests `2001.4.22` |
+| 25 | **CoFH Core** | `cofh_core-1.20.1-11.0.2.56.jar` | Modrinth | `both` | Ядро Team CoFH |
+| 26 | **Thermal Core** | `thermal_core-1.20.1-11.0.7.25.jar` | CoFH Maven | `both` | Скрытая обязательная зависимость (`thermal`) для Thermal-модулей |
+| 27 | **Thermal Foundation** | `thermal_foundation-1.20.1-11.0.6.70.jar` | Modrinth | `both` | Ресурсы и сплавы (D4) |
+| 28 | **Thermal Expansion** | `thermal_expansion-1.20.1-11.0.1.29.jar` | Modrinth | `both` | Станки и генерация энергии (D4) |
+| 29 | **Thermal Dynamics** | `thermal_dynamics-1.20.1-11.0.1.23.jar` | Modrinth | `both` | Трубы и логистика (D4) |
+| 30 | **SecurityCraft** | `[1.20.1] SecurityCraft v1.10.2.1.jar` | Modrinth | `both` | Укрепление ядра крепости (изолирован от VS2) |
+| 31 | **Sophisticated Core** | `sophisticatedcore-1.20.1-1.5.47.2523.jar` | Modrinth | `both` | Библиотека рюкзаков и хранилищ |
+| 32 | **Sophisticated Backpacks** | `sophisticatedbackpacks-1.20.1-3.26.27.2293.jar` | Modrinth | `both` | Полевой инвентарь |
+| 33 | **Sophisticated Storage** | `sophisticatedstorage-1.20.1-1.5.29.2277.jar` | Modrinth | `both` | Хранилища базы и корабля |
+| 34 | **Ender Storage** | `EnderStorage-1.20.1-2.11.0.188-universal.jar` | Modrinth | `both` | Сброс лута с корабля на склад ядра |
+| 35 | **CodeChicken Lib** | `CodeChickenLib-1.20.1-4.4.0.528-universal.jar` | Modrinth | `both` | Обязательная зависимость Ender Storage |
+| 36 | **RSInfinityBooster** | `rsinfinitybooster-forge-2.0.0+mc1.20.1.jar` | Modrinth | `both` | Беспроводной доступ к Refined Storage с корабля |
+| 37 | **Construction Wand** | `constructionwand-1.20.1-2.11.jar` | Modrinth | `both` | Ускорение стройки крепости с нуля |
+| 38 | **In Control!** | `incontrol-1.20-9.6.0.jar` | Modrinth | `both` | Контроль спавна по фазам |
+| 39 | **ModernFix** | `modernfix-forge-5.28.10+mc1.20.1.jar` | Modrinth | `both` | Оптимизация запуска и памяти |
+| 40 | **FerriteCore** | `ferritecore-6.0.1-forge.jar` | Modrinth | `both` | Снижение потребления RAM |
+| 41 | **Entity Culling** | `entityculling-forge-1.12.3-mc1.20.1.jar` | Modrinth | `client` | Клиентская оптимизация рендера сущностей |
+| 42 | **Clumps** | `Clumps-forge-1.20.1-12.0.0.4.jar` | Modrinth | `both` | Слияние сфер опыта в осадных боях |
+| 43 | **AI Improvements** | `AI-Improvements-1.20-0.5.2.jar` | Modrinth | `both` | Оптимизация ИИ мобов |

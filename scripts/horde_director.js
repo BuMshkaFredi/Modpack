@@ -1,79 +1,291 @@
 // priority: 10
-// Заготовка KubeJS 1.20.1 (Этап 4): Директор преследования и двухфазного пробуждения Sculk Horde
-// ВНИМАНИЕ: это скелет без финального баланса. Команды /sculkhorde верифицируются на Этапе 1.
+// Директор преследования и двухфазного пробуждения Sculk Horde (0.12.7) для KubeJS 1.20.1
+// Использует верифицированный синтаксис команд /sculkhorde и /shd.
 
-const PHASE_SLEEPING = 0;
-const PHASE_SCOUTING = 1; // Этап 1 -> 2 (Undeveloped, разведка)
-const PHASE_BREACH = 2;   // Этап 2 -> 3 (Immature -> Mature, Прорыв карантина)
+const PHASE_SLEEPING = 0; // Этап 1: Орда спит (UNACTIVATED)
+const PHASE_SCOUTING = 1; // Этап 1 -> 2: Фаза 1 (ACTIVE, Undeveloped, разведка)
+const PHASE_BREACH = 2;   // Этап 2 -> 3+: Фаза 2 (Immature -> Mature, Прорыв карантина)
 
-const STAGE1_FAILSAFE_DAYS = 14;
-const FORWARD_NODE_MIN_DIST = 150;
-const FORWARD_NODE_MAX_DIST = 300;
-const DIRECTOR_TICK_INTERVAL = 200; // каждые 10 секунд
+// Предварительные значения; финализируются после выбора Ветки Б (docs/stage2-balance-proposal.md)
+const BALANCE_DEFAULTS = {
+  stage1FailsafeDays: 14,
+  stage2FailsafeDays: 30,
+  directorTickInterval: 200, // каждые 10 секунд
+  notorietyPerTickNearBase: 2,
+  phase1NotorietyThreshold: 60,
+  phase2NotorietyThreshold: 100,
+  scoutCooldownTicks: 24000 * 3, // ~3 игровых дня
+  raidCooldownTicks: 24000 * 6,  // ~6 игровых дней
+  nodeCooldownTicks: 24000 * 7,  // ~7 игровых дней
+  forwardNodeMinDist: 150,
+  forwardNodeMaxDist: 300,
+  scoutMinDist: 80,
+  scoutMaxDist: 120,
+  phase1StartMass: 500,
+  phase2PulseMass: 5000
+};
 
 function getDirectorState(server) {
   const data = server.persistentData;
-  if (!data.contains('kovcheg_horde_phase')) {
-    data.putInt('kovcheg_horde_phase', PHASE_SLEEPING);
-  }
-  if (!data.contains('kovcheg_base_notoriety')) {
-    data.putInt('kovcheg_base_notoriety', 0);
-  }
+  if (!data.contains('kovcheg_horde_phase')) data.putInt('kovcheg_horde_phase', PHASE_SLEEPING);
+  if (!data.contains('kovcheg_base_notoriety')) data.putInt('kovcheg_base_notoriety', 0);
+  if (!data.contains('kovcheg_phase1_day')) data.putInt('kovcheg_phase1_day', -1);
+  if (!data.contains('kovcheg_last_scout_tick')) data.putLong('kovcheg_last_scout_tick', -1000000);
+  if (!data.contains('kovcheg_last_raid_tick')) data.putLong('kovcheg_last_raid_tick', -1000000);
+  if (!data.contains('kovcheg_last_node_tick')) data.putLong('kovcheg_last_node_tick', -1000000);
   return data;
 }
 
-function activatePhaseOne(server) {
+function getWorldDays(server) {
+  const ow = server.overworld();
+  const raw = (typeof ow.dayTime === 'function') ? ow.dayTime() : Number(ow.dayTime);
+  return Math.floor(Number(raw) / 24000) || 0;
+}
+
+function updateBaseAnchor(server, state) {
+  const overworldPlayers = [];
+  server.players.forEach(p => {
+    if (!p.isSpectator() && String(p.level.dimension) === 'minecraft:overworld') {
+      overworldPlayers.push(p);
+    }
+  });
+  if (overworldPlayers.length === 0) return null;
+
+  let sx = 0;
+  let sy = 0;
+  let sz = 0;
+  for (let i = 0; i < overworldPlayers.length; i++) {
+    sx += overworldPlayers[i].x;
+    sy += overworldPlayers[i].y;
+    sz += overworldPlayers[i].z;
+  }
+  const ax = Math.floor(sx / overworldPlayers.length);
+  const ay = Math.max(64, Math.floor(sy / overworldPlayers.length));
+  const az = Math.floor(sz / overworldPlayers.length);
+
+  state.putInt('kovcheg_base_x', ax);
+  state.putInt('kovcheg_base_y', ay);
+  state.putInt('kovcheg_base_z', az);
+  return { x: ax, y: ay, z: az, players: overworldPlayers };
+}
+
+function getStoredBaseAnchor(state) {
+  if (!state.contains('kovcheg_base_x')) return null;
+  return {
+    x: state.getInt('kovcheg_base_x'),
+    y: state.getInt('kovcheg_base_y'),
+    z: state.getInt('kovcheg_base_z')
+  };
+}
+
+function activatePhaseOne(server, reason) {
   const state = getDirectorState(server);
-  if (state.getInt('kovcheg_horde_phase') >= PHASE_SCOUTING) return;
+  if (state.getInt('kovcheg_horde_phase') >= PHASE_SCOUTING) return false;
+
   state.putInt('kovcheg_horde_phase', PHASE_SCOUTING);
+  state.putInt('kovcheg_phase1_day', getWorldDays(server));
+  state.putInt('kovcheg_base_notoriety', 0);
 
-  // TODO (Этап 4): проверить точный синтаксис /sculkhorde на тесте Этапа 1
-  // server.runCommandSilent('sculkhorde ...');
-  server.tell(Text.red('[Карантин] Фиксируется первичная активность скалк-разведчиков...'));
+  // Перевод Sculk Horde 0.12.7 из UNACTIVATED в ACTIVE с низкой стартовой массой (Undeveloped)
+  server.runCommandSilent('sculkhorde gravemind state advance');
+  server.runCommandSilent('sculkhorde gravemind state deadvance');
+  server.runCommandSilent(`sculkhorde mass set ${BALANCE_DEFAULTS.phase1StartMass}`);
+
+  server.tell(Text.red(`[Карантин] Фаза 1 пробуждения Орды (${reason || 'триггер'}): фиксируются скалк-разведчики...`));
+  return true;
 }
 
-function activatePhaseTwo(server) {
+function activatePhaseTwo(server, reason) {
   const state = getDirectorState(server);
-  if (state.getInt('kovcheg_horde_phase') >= PHASE_BREACH) return;
-  state.putInt('kovcheg_horde_phase', PHASE_BREACH);
+  if (state.getInt('kovcheg_horde_phase') >= PHASE_BREACH) return false;
+  if (state.getInt('kovcheg_horde_phase') < PHASE_SCOUTING) {
+    activatePhaseOne(server, 'предварительный переход');
+  }
 
-  // TODO (Этап 4): влить импульс массы для перевода Gravemind в Immature
-  // server.runCommandSilent('sculkhorde mass add 5000');
-  server.tell(Text.darkRed('[ПРОРЫВ КАРАНТИНА] Гравеминд перешёл в фазу активного преследования!'));
+  state.putInt('kovcheg_horde_phase', PHASE_BREACH);
+  state.putInt('kovcheg_base_notoriety', 0);
+
+  // Прорыв карантина: импульс массы -> Immature (5000+) + активация узлов
+  // Примечание: при mass >= 5000 (gravemind_mass_goal_for_immature_stage)
+  // calulateCurrentState() само переводит Gravemind в Immature и HordeState в ACTIVE.
+  server.runCommandSilent(`sculkhorde mass add ${BALANCE_DEFAULTS.phase2PulseMass}`);
+  server.runCommandSilent('shd node activate_all');
+
+  server.tell(Text.darkRed(`[ПРОРЫВ КАРАНТИНА] Фаза 2 (${reason || 'триггер'}): Гравеминд перешёл в режим активного преследования!`));
+  return true;
 }
 
-function checkBaseVisibility(server, state) {
-  // TODO (Этап 4): накапливать скрытый индекс заметности от чанков, цехов и убийств;
-  // при достижении порога накладывать Sculk Lure и запускать /sculkhorde raid к координатам базы.
+function pickOffsetPos(basePos, minDist, maxDist) {
+  const angle = Math.random() * Math.PI * 2;
+  const dist = minDist + Math.random() * (maxDist - minDist);
+  const tx = Math.floor(basePos.x + Math.cos(angle) * dist);
+  const tz = Math.floor(basePos.z + Math.sin(angle) * dist);
+  const ty = Math.max(64, basePos.y + 4);
+  return { x: tx, y: ty, z: tz };
+}
+
+function spawnScoutPatrol(server, anchor) {
+  const pos = pickOffsetPos(anchor, BALANCE_DEFAULTS.scoutMinDist, BALANCE_DEFAULTS.scoutMaxDist);
+  server.runCommandSilent(`execute in minecraft:overworld positioned ${pos.x} ${pos.y} ${pos.z} run summon sculkhorde:sculk_phantom ~ ~12 ~`);
+  server.runCommandSilent(`execute in minecraft:overworld positioned ${pos.x} ${pos.y} ${pos.z} run summon sculkhorde:sculk_zombie ~ ~1 ~`);
+  server.runCommandSilent(`execute in minecraft:overworld positioned ${pos.x} ${pos.y} ${pos.z} run summon sculkhorde:sculk_mite ~2 ~1 ~`);
+
+  if (anchor.players && anchor.players.length > 0) {
+    const target = anchor.players[0];
+    server.runCommandSilent(`effect give ${target.username} sculkhorde:sculk_lure 60 0 true`);
+  }
+  server.tell(Text.gold('[Орда знает вас] Скалк-разведчики вышли на след вашей базы...'));
+}
+
+function triggerHordeRaid(server, anchor) {
+  if (anchor.players && anchor.players.length > 0) {
+    const target = anchor.players[0];
+    server.runCommandSilent(`effect give ${target.username} sculkhorde:sculk_lure 180 0 true`);
+  }
+  server.runCommandSilent('shd raid');
+  server.tell(Text.darkRed('[Орда знает вас] Зафиксирован целевой рейд Sculk Horde к координатам крепости!'));
 }
 
 function deployForwardNode(server, basePos) {
-  // TODO (Этап 4): высадка передового Sculk Node на дистанции FORWARD_NODE_MIN_DIST..FORWARD_NODE_MAX_DIST
-  // от текущих координат крепости (вне защищённого ядра).
+  const pos = pickOffsetPos(basePos, BALANCE_DEFAULTS.forwardNodeMinDist, BALANCE_DEFAULTS.forwardNodeMaxDist);
+  server.runCommandSilent(`execute in minecraft:overworld positioned ${pos.x} ${pos.y} ${pos.z} run shd node move_most_inactive_node_to_me`);
+  server.runCommandSilent('shd node activate_most_idle_node');
+  server.tell(Text.red(`[Внимание] Передовой Sculk Node обнаружен примерно в ${Math.floor(Math.hypot(pos.x - basePos.x, pos.z - basePos.z))} блоках от крепости!`));
+}
+
+function processDirectorTick(server) {
+  const state = getDirectorState(server);
+  const phase = state.getInt('kovcheg_horde_phase');
+  const worldDays = getWorldDays(server);
+  const nowTick = server.tickCount;
+
+  // Страховочный таймер Этапа 1
+  if (phase === PHASE_SLEEPING && worldDays >= BALANCE_DEFAULTS.stage1FailsafeDays) {
+    activatePhaseOne(server, `страховочный таймер (${BALANCE_DEFAULTS.stage1FailsafeDays} дн.)`);
+    return;
+  }
+
+  // Страховочный таймер Этапа 2
+  const phase1Day = state.getInt('kovcheg_phase1_day');
+  if (phase === PHASE_SCOUTING && phase1Day >= 0 && worldDays >= phase1Day + BALANCE_DEFAULTS.stage2FailsafeDays) {
+    activatePhaseTwo(server, `страховочный таймер (${BALANCE_DEFAULTS.stage2FailsafeDays} дн.)`);
+    return;
+  }
+
+  if (phase < PHASE_SCOUTING) return;
+
+  const anchor = updateBaseAnchor(server, state);
+  if (!anchor) return;
+
+  const notoriety = state.getInt('kovcheg_base_notoriety') + BALANCE_DEFAULTS.notorietyPerTickNearBase;
+  state.putInt('kovcheg_base_notoriety', notoriety);
+
+  if (phase === PHASE_SCOUTING) {
+    const lastScout = state.getLong('kovcheg_last_scout_tick');
+    if (notoriety >= BALANCE_DEFAULTS.phase1NotorietyThreshold && (nowTick - lastScout) >= BALANCE_DEFAULTS.scoutCooldownTicks) {
+      state.putLong('kovcheg_last_scout_tick', nowTick);
+      state.putInt('kovcheg_base_notoriety', 0);
+      spawnScoutPatrol(server, anchor);
+    }
+  } else if (phase >= PHASE_BREACH) {
+    const lastRaid = state.getLong('kovcheg_last_raid_tick');
+    const lastNode = state.getLong('kovcheg_last_node_tick');
+    if (notoriety >= BALANCE_DEFAULTS.phase2NotorietyThreshold && (nowTick - lastRaid) >= BALANCE_DEFAULTS.raidCooldownTicks) {
+      state.putLong('kovcheg_last_raid_tick', nowTick);
+      state.putInt('kovcheg_base_notoriety', 0);
+      triggerHordeRaid(server, anchor);
+    } else if ((nowTick - lastNode) >= BALANCE_DEFAULTS.nodeCooldownTicks) {
+      state.putLong('kovcheg_last_node_tick', nowTick);
+      deployForwardNode(server, anchor);
+    }
+  }
 }
 
 ServerEvents.tick(event => {
   const server = event.server;
-  if (server.tickCount % DIRECTOR_TICK_INTERVAL !== 0) return;
+  if (server.tickCount % BALANCE_DEFAULTS.directorTickInterval !== 0) return;
+  processDirectorTick(server);
+});
 
-  const state = getDirectorState(server);
-  const phase = state.getInt('kovcheg_horde_phase');
-  const worldDays = Math.floor(server.overworld().dayTime / 24000);
-
-  // Страховочный таймер пробуждения на Этапе 1
-  if (phase === PHASE_SLEEPING && worldDays >= STAGE1_FAILSAFE_DAYS) {
-    activatePhaseOne(server);
-  }
-
-  if (phase >= PHASE_SCOUTING) {
-    checkBaseVisibility(server, state);
+PlayerEvents.inventoryChanged(event => {
+  const itemId = String(event.item.id);
+  const server = event.server;
+  if (!server) return;
+  if (itemId === 'kubejs:quarantine_chip_t2') {
+    activatePhaseOne(server, 'получен Чип допуска Тир 2');
+  } else if (itemId === 'kubejs:harbinger_core_t3') {
+    activatePhaseTwo(server, 'получено Ядро Предвестника Тир 3');
   }
 });
 
 EntityEvents.death(event => {
   const entity = event.entity;
   if (!entity || entity.isPlayer()) return;
+  const server = event.server;
+  if (!server) return;
 
-  // TODO (Этап 4): триггер Фазы 2 после убийства cataclysm:the_harbinger
-  // if (entity.type === 'cataclysm:the_harbinger') { activatePhaseTwo(event.server); }
+  if (String(entity.type) === 'cataclysm:the_harbinger') {
+    activatePhaseTwo(server, 'повержен The Harbinger');
+  }
+});
+
+ServerEvents.commandRegistry(event => {
+  const { commands: Commands } = event;
+  event.register(
+    Commands.literal('kovcheg_horde')
+      .requires(src => src.hasPermission(2))
+      .then(Commands.literal('status').executes(ctx => {
+        const server = ctx.source.server;
+        const state = getDirectorState(server);
+        const phase = state.getInt('kovcheg_horde_phase');
+        const notoriety = state.getInt('kovcheg_base_notoriety');
+        const days = getWorldDays(server);
+        server.tell(Text.aqua(`[KovchegDirector] phase=${phase}, notoriety=${notoriety}, worldDays=${days}`));
+        return 1;
+      }))
+      .then(Commands.literal('phase1').executes(ctx => {
+        try {
+          let phase1Activated = activatePhaseOne(ctx.source.server, 'ручной вызов');
+          ctx.source.server.tell(Text.green(`[KovchegDirector] phase1 -> ${phase1Activated ? 'activated' : 'already >= 1'}`));
+          return 1;
+        } catch (err) {
+          console.error('[KovchegDirector] phase1 error: ' + err);
+          return 0;
+        }
+      }))
+      .then(Commands.literal('phase2').executes(ctx => {
+        try {
+          let phase2Activated = activatePhaseTwo(ctx.source.server, 'ручной вызов');
+          ctx.source.server.tell(Text.green(`[KovchegDirector] phase2 -> ${phase2Activated ? 'activated' : 'already >= 2'}`));
+          return 1;
+        } catch (err) {
+          console.error('[KovchegDirector] phase2 error: ' + err);
+          return 0;
+        }
+      }))
+      .then(Commands.literal('test_scout').executes(ctx => {
+        const server = ctx.source.server;
+        const state = getDirectorState(server);
+        const anchor = updateBaseAnchor(server, state) || getStoredBaseAnchor(state) || { x: 0, y: 65, z: 0, players: [] };
+        spawnScoutPatrol(server, anchor);
+        return 1;
+      }))
+      .then(Commands.literal('test_node').executes(ctx => {
+        const server = ctx.source.server;
+        const state = getDirectorState(server);
+        const anchor = updateBaseAnchor(server, state) || getStoredBaseAnchor(state) || { x: 0, y: 65, z: 0 };
+        deployForwardNode(server, anchor);
+        return 1;
+      }))
+      .then(Commands.literal('reset').executes(ctx => {
+        const server = ctx.source.server;
+        const state = getDirectorState(server);
+        state.putInt('kovcheg_horde_phase', PHASE_SLEEPING);
+        state.putInt('kovcheg_base_notoriety', 0);
+        state.putInt('kovcheg_phase1_day', -1);
+        server.runCommandSilent('sculkhorde mass set 0');
+        server.tell(Text.yellow('[KovchegDirector] Сброс состояния директора выполнен.'));
+        return 1;
+      }))
+  );
 });

@@ -1,0 +1,13 @@
+name = "In Control!"
+filename = "incontrol-1.20-9.6.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/KpICtuVx/versions/uaV9W1rc/incontrol-1.20-9.6.0.jar"
+hash-format = "sha512"
+hash = "91cd87c29d560a7e0af97ea5a4764a7dd0c7be7d58153913277dac1341bc6a09f1f54572eca7e156919ae703715ef68f9579602d9e2e4bd34a33bc68862cafa1"
+
+[update]
+[update.modrinth]
+mod-id = "KpICtuVx"
+version = "uaV9W1rc"

@@ -1,0 +1,106 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "square"
+	filename: "01_quarantine_foundation"
+	group: "0000000000000001"
+	icon: "thermal:dynamo_stirling"
+	id: "0000000000000100"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Дорожка Инженера: заложите энергоснабжение ядра крепости, построив базовый Стирлинг-динамо Thermal."
+			]
+			id: "0000000000000101"
+			subtitle: "Инженер: первая энергия ядра"
+			tasks: [{
+				id: "0000000000000102"
+				item: "thermal:dynamo_stirling"
+				type: "item"
+			}]
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0000000000000101"]
+			description: [
+				"Дорожка Инженера: установите верстак оружейника TaCZ внутри защищённого ядра крепости."
+			]
+			id: "0000000000000103"
+			subtitle: "Инженер: оружейный стол"
+			tasks: [{
+				id: "0000000000000104"
+				item: "tacz:gun_smith_table"
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0000000000000103"]
+			description: [
+				"Дорожка Инженера: укрепите критичные стены и входы ядра инструментами SecurityCraft."
+			]
+			id: "0000000000000105"
+			subtitle: "Инженер: укрепление ядра"
+			tasks: [{
+				id: "0000000000000106"
+				item: "securitycraft:universal_block_reinforcer_lvl1"
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Дорожка Бойца: обеспечьте прикрытие стройки от ночных атак Improved Mobs и проведите разведку подступов."
+			]
+			icon: "minecraft:iron_sword"
+			id: "0000000000000107"
+			subtitle: "Боец: прикрытие периметра"
+			tasks: [{
+				id: "0000000000000108"
+				title: "Отразить первые ночные вылазки и разведать сектор"
+				type: "checkmark"
+			}]
+			x: 1.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0000000000000107"]
+			description: [
+				"Дорожка Бойца: подготовьте полевой арсенал Тира 1 и зачистите первый заражённый очаг."
+			]
+			icon: "minecraft:shield"
+			id: "0000000000000109"
+			subtitle: "Боец: первый очаг"
+			tasks: [{
+				id: "000000000000010a"
+				title: "Зачистить стартовый очаг угрозы"
+				type: "checkmark"
+			}]
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"0000000000000105"
+				"0000000000000109"
+			]
+			description: [
+				"Общий замок Главы 1: получение Чипа допуска Карантина [Тир 2] открывает цеха Главы 2, квест на поиск корабля и запускает Фазу 1 пробуждения Орды (Undeveloped)."
+			]
+			id: "000000000000010b"
+			subtitle: "Переход к Этапу 2 и Фазе 1 Орды"
+			tasks: [{
+				id: "000000000000010c"
+				item: "kubejs:quarantine_chip_t2"
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	title: "Глава 1. Карантин и закладка крепости"
+}
