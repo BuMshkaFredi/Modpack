@@ -82,7 +82,15 @@ hash = "a83024fa078ac3cb50378317f1ca060c4754bea054ad661550dee37ea7ce2d47"
 
 [[files]]
 file = "kubejs/server_scripts/loot_cleanup.js"
-hash = "e704c7f9921cc02ea1b74340abc193df5d51ac1cd9c5783c9b89268b955b0670"
+hash = "0e238aaf4d3a80832ca388cc67e54b1e5b1275547e24e46fec5f67fe2c7a59c7"
+
+[[files]]
+file = "kubejs/server_scripts/medblock_recipes.js"
+hash = "be26f200130f2e5928e9a1e3aa03f39cec130d9c2cea111dc88c4fbd25bde10a"
+
+[[files]]
+file = "kubejs/server_scripts/medblock_system.js"
+hash = "bdb74e2c6e79df3ed78939a146b88876b01efb47a0fc874c1cac7b5f0b72ac24"
 
 [[files]]
 file = "kubejs/server_scripts/radar_recipes.js"
@@ -99,6 +107,10 @@ hash = "8ae683a6559ca0b8a917f40343828ce5d655bd43054cfaa3e50c7b175dbff7b2"
 [[files]]
 file = "kubejs/server_scripts/tags_and_protection.js"
 hash = "41b9cddb5213a6c46336cbeeb56653e688e3e362e994f70420a43581c1617aee"
+
+[[files]]
+file = "kubejs/startup_scripts/medblock_items.js"
+hash = "d796c322732e76d5a4d301e94167295722db69dca2267cf5d8ce32acd3b680af"
 
 [[files]]
 file = "kubejs/startup_scripts/progression_items.js"
