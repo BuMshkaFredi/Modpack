@@ -25,4 +25,11 @@ StartupEvents.registry('item', event => {
     .tooltip('Ключ эндгейма для синтеза Heart of Purity и очищения Ancient Node.')
     .rarity('epic')
     .glow(true);
+
+  event.create('harbinger_pulse_activator')
+    .displayName('Импульсный активатор Предвестника [Тир 2]')
+    .tooltip('ПКМ по спящему The Harbinger в Древней фабрике для запуска боя. Заменяет Незер-звезду по ритму кампании.')
+    .maxStackSize(1)
+    .rarity('rare')
+    .glow(true);
 });

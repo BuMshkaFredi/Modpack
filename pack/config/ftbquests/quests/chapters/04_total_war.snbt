@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "square"
+	filename: "04_total_war"
+	group: "0000000000000001"
+	icon: "kubejs:otherside_matrix_t4"
+	id: "0000000000000400"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0000000000000312"]
+			description: [
+				"Соберите Глубинный маяк Апекса [Тир 4] — он открывает координаты эндгейм-арен Cataclysm (Ancient Remnant, The Leviathan, Ignis) и финального Sculk Tomb."
+			]
+			id: "0000000000000401"
+			rewards: [{
+				count: 24
+				id: "0000000000000420"
+				item: "minecraft:redstone"
+				type: "item"
+			}]
+			subtitle: "Вместе: маяк Апекса [Тир 4]"
+			tasks: [{
+				id: "0000000000000402"
+				item: "kubejs:radar_scanner_t4"
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000000401"]
+			description: [
+				"Дорожка Инженера: используйте уран из Alex's Caves и эндериум Thermal для массового выпуска .50 BMG и 40mm в Induction Smelter."
+			]
+			id: "0000000000000403"
+			rewards: [
+				{
+					count: 16
+					id: "0000000000000421"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:50bmg"
+						}
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "0000000000000422"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:40mm"
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Инженер: тяжёлая индустрия БК"
+			tasks: [
+				{
+					count: 4L
+					id: "0000000000000404"
+					item: "alexscaves:uranium"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "0000000000000405"
+					item: "thermal:enderium_ingot"
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0000000000000403"]
+			description: [
+				"Дорожка Инженера: переведите критичные стены ядра крепости на максимальный уровень армирования SecurityCraft — на поздних днях Improved Mobs пробивают любые обычные блоки."
+			]
+			id: "0000000000000406"
+			rewards: [{
+				count: 8
+				id: "0000000000000423"
+				item: "thermal:enderium_ingot"
+				type: "item"
+			}]
+			subtitle: "Инженер: максимальная защита ядра"
+			tasks: [{
+				id: "0000000000000407"
+				item: "securitycraft:universal_block_reinforcer_lvl3"
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0000000000000401"]
+			description: [
+				"Дорожка Бойца: спуститесь в Глубинную бездну (Abyssal Chasm) и добудьте Enigmatic Engine с Hullbreaker для усиления экипировки."
+			]
+			id: "0000000000000409"
+			rewards: [
+				{
+					count: 20
+					id: "0000000000000424"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:338"
+						}
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "0000000000000425"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+			]
+			subtitle: "Боец: глубины Alex's Caves"
+			tasks: [{
+				id: "000000000000040a"
+				item: "alexscaves:enigmatic_engine"
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0000000000000401"]
+			description: [
+				"Вместе: найдите Проклятую пирамиду (cataclysm:cursed_pyramid) Радаром T4 и одолейте Ancient Remnant."
+			]
+			icon: "cataclysm:remnant_skull"
+			id: "000000000000040c"
+			rewards: [
+				{
+					count: 2
+					id: "0000000000000426"
+					item: "cataclysm:ancient_metal_ingot"
+					type: "item"
+				}
+				{
+					count: 16
+					id: "0000000000000427"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:50bmg"
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Вместе: Ancient Remnant"
+			tasks: [{
+				entity: "cataclysm:ancient_remnant"
+				id: "000000000000040d"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.5d
+			y: -0.5d
+		}
+		{
+			dependencies: ["0000000000000401"]
+			description: [
+				"Вместе: найдите Затонувший город (cataclysm:sunken_city) Радаром T4 и одолейте Левиафана."
+			]
+			icon: "cataclysm:abyssal_egg"
+			id: "000000000000040f"
+			rewards: [
+				{
+					count: 2
+					id: "0000000000000428"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "0000000000000429"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:rpg_rocket"
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Вместе: The Leviathan"
+			tasks: [{
+				entity: "cataclysm:the_leviathan"
+				id: "0000000000000410"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["0000000000000401"]
+			description: [
+				"Общий замок Главы 4: получите Катализатор Апекса [Тир 5] с Ancient Remnant, The Leviathan, Ignis или Angel of Reaping — он необходим для синтеза Heart of Purity."
+			]
+			id: "0000000000000412"
+			rewards: [
+				{
+					count: 32
+					id: "000000000000042a"
+					item: "minecraft:redstone"
+					type: "item"
+				}
+				{
+					id: "000000000000042b"
+					type: "xp"
+					xp: 350
+				}
+			]
+			subtitle: "Ключ к финалу кампании"
+			tasks: [{
+				id: "0000000000000413"
+				item: "kubejs:apex_catalyst_t5"
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	title: "Глава 4. Тотальная война"
+}

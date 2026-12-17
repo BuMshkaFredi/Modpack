@@ -104,3 +104,4 @@
 - **Apotheosis + TaCZ:** аффиксы *Apotheosis* не скейлят урон пуль *TaCZ*. Билды разделены: *Apotheosis* усиливает броню, выживаемость и ближний бой (*Simply Swords*), *TaCZ* усиливается обвесами, калибрами и тирами.
 - **FTB Chunks vs Xaero's Minimap:** в `defaultconfigs/ftbchunks-world.snbt` включён `force_disable_minimap: true`, чтобы не накладывались две миникарты; карта *FTB Chunks* и chunk-loading сохранены.
 - **Генерация и TPS:** биом-моды (*Biomes O' Plenty*, *Terralith*) не добавляются; сканеры радара имеют `15 с` КД во избежание просадки TPS при поиске структур.
+- **Экономика боссов и квестов:** дропы боссов, крафт `kubejs:harbinger_pulse_activator`, бонусные партии тяжёлых калибров и привязка `sculkhorde:heart_of_purity` к `kubejs:apex_catalyst_t5` описаны в [stage3-boss-drops.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-boss-drops.md); кампания расширена до 6 глав (36 квестов) *FTB Quests*.

@@ -1,0 +1,178 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "square"
+	filename: "05_gravemind_finale"
+	group: "0000000000000001"
+	icon: "sculkhorde:heart_of_purity"
+	id: "0000000000000500"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0000000000000412"]
+			description: [
+				"Переключите Глубинный маяк Апекса [Тир 4] (Shift+ПКМ) на «Очаг Орды — Финал (Sculk Tomb)» и определите координаты логова Гравеминда."
+			]
+			icon: "kubejs:radar_scanner_t4"
+			id: "0000000000000501"
+			rewards: [
+				{
+					count: 16
+					id: "0000000000000520"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:50bmg"
+						}
+					}
+					type: "item"
+				}
+				{
+					count: 32
+					id: "0000000000000521"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:762x54"
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Вместе: пеленг Sculk Tomb"
+			tasks: [{
+				id: "0000000000000502"
+				title: "Запеленговать Sculk Tomb через Радар T4"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000000501"]
+			description: [
+				"Дорожка Инженера: подготовьте Essence of Purity и Pure Souls через очистку скалка Soul Harvester-ом для финального синтеза."
+			]
+			id: "0000000000000503"
+			rewards: [{
+				count: 6
+				id: "0000000000000522"
+				item: "minecraft:golden_apple"
+				type: "item"
+			}]
+			subtitle: "Инженер: реагенты очищения"
+			tasks: [
+				{
+					count: 4L
+					id: "0000000000000504"
+					item: "sculkhorde:essence_of_purity"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "0000000000000505"
+					item: "sculkhorde:pure_souls"
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0000000000000501"]
+			description: [
+				"Дорожка Бойца: штурмуйте Sculk Tomb и добудьте Heart of the Horde."
+			]
+			id: "0000000000000506"
+			rewards: [
+				{
+					count: 4
+					id: "0000000000000523"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:40mm"
+						}
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "0000000000000524"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:rpg_rocket"
+						}
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Боец: штурм гробницы"
+			tasks: [{
+				id: "0000000000000507"
+				item: "sculkhorde:heart_of_the_horde"
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"0000000000000503"
+				"0000000000000506"
+			]
+			description: [
+				"Вместе: объедините Катализаторы Апекса [Тир 5], Heart of the Horde и реагенты очищения в Heart of Purity."
+			]
+			id: "0000000000000509"
+			rewards: [
+				{
+					count: 2
+					id: "0000000000000525"
+					item: "minecraft:enchanted_golden_apple"
+					type: "item"
+				}
+				{
+					id: "0000000000000526"
+					type: "xp"
+					xp: 500
+				}
+			]
+			subtitle: "Вместе: синтез Heart of Purity"
+			tasks: [{
+				id: "000000000000050a"
+				item: "sculkhorde:heart_of_purity"
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000000509"]
+			description: [
+				"Финал кампании: примените Heart of Purity для очищения Ancient Node и окончательной победы над Sculk Gravemind. Карантин снят!"
+			]
+			icon: "minecraft:nether_star"
+			id: "000000000000050c"
+			rewards: [{
+				id: "0000000000000527"
+				type: "xp"
+				xp: 1000
+			}]
+			subtitle: "Финал: Карантин снят"
+			tasks: [{
+				id: "000000000000050d"
+				title: "Очистить Ancient Node и победить Sculk Gravemind"
+				type: "checkmark"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	title: "Глава 5. Финал: Sculk Gravemind"
+}

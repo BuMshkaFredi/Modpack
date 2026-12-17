@@ -22,7 +22,19 @@ hash = "95f7b71ba90087907d06ce9b024437c4dea1f42fc0419c3e35509c51c7237821"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_fortress_and_airship.snbt"
-hash = "da682229e017e5d1a26f35dbcf6f62ae078f36bfac16313ba24dbcced040d747"
+hash = "5e9456b299e0076e079793eafc840bef2834beb22ec35db90b1151d343b46b10"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/03_escalation_and_otherside.snbt"
+hash = "e8a7bdda22055a32732f174d1797b246e7991e53dacc65c337cfbaabf4e22eac"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/04_total_war.snbt"
+hash = "d4bac0b448fb5811c2c8ab0d711fa9529478a3f430fb22d55333075f974ed1c4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/05_gravemind_finale.snbt"
+hash = "33e6f67a9d43a46c28ca0f74b46faac4f83d2740f840d82f3f05c90e1e5b6f8f"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -57,6 +69,14 @@ file = "kubejs/server_scripts/ammo_industry.js"
 hash = "abe602d1e07e7dcf2ca9b79456829131d20c86d0a973d3dbcb3bdc4ab0614ebf"
 
 [[files]]
+file = "kubejs/server_scripts/boss_drops.js"
+hash = "889ce7e27061d68e91f6482457843780ce0068e141228285ef4adeeadd2a47c6"
+
+[[files]]
+file = "kubejs/server_scripts/boss_progression.js"
+hash = "26412d50534869189a1a97db01fa96e43c0e14f1c8eeaace8536d62c659b9aec"
+
+[[files]]
 file = "kubejs/server_scripts/horde_director.js"
 hash = "f215475fd3fc9b2d9b9d6587fd03f0b169288d9f1beeec9fc08e791cfd518443"
 
@@ -82,7 +102,7 @@ hash = "41b9cddb5213a6c46336cbeeb56653e688e3e362e994f70420a43581c1617aee"
 
 [[files]]
 file = "kubejs/startup_scripts/progression_items.js"
-hash = "41f671aa893c1c5ea803ca12658505ddbc9030ac0756167340f3671e6bd1949f"
+hash = "01f71ec59119ef03eac365b0b65284f98c90c0c253c92ee7214d666a68738e5a"
 
 [[files]]
 file = "kubejs/startup_scripts/radar_items.js"
