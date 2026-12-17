@@ -1,0 +1,33 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "square"
+	filename: "00_quarantine_protocol"
+	group: "0000000000000001"
+	id: "0000000000000010"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "0000000000000011"
+			tasks: [{
+				id: "0000000000000012"
+				title: "Протокол Карантина (TODO Этап 6)"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000000011"]
+			id: "0000000000000013"
+			tasks: [{
+				id: "0000000000000014"
+				title: "Объединение в FTB Team (TODO Этап 6)"
+				type: "checkmark"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+	]
+	title: "Глава 0. Протокол Карантина"
+}

@@ -1,0 +1,77 @@
+# Единый серверный конфиг сборки «Ковчег в карантине» (Sculk Horde 0.12.7+)
+# Примечание: Sculk Horde 0.12.7 загружает основной файл из config/sculkhorde_config.toml.
+# Эта копия в defaultconfigs/ служит эталоном единых серверных настроек для новых миров
+# (сюда же на Этапе 2 добавятся *-server.toml и ftbchunks-world.snbt).
+
+["Performance Settings"]
+	#Should the automatic performance system be disabled? (Default False)
+	disable_auto_performance_system = false
+	#How many sculk mobs should be allowed to exist at one time? (Default 200)
+	#Range: 0 ~ 1000
+	max_unit_population = 150
+	#How many nodes can be active at once? (Default 1)
+	#Range: 0 ~ 1000
+	max_nodes_active = 1
+	#How many MINUTES of good performance required before increasing performance mode? (Default 5)
+	minutes_required_for_performance_increase = 5
+	#How many SECONDS of poor performance required before decreasing performance mode? (Default 30)
+	seconds_required_for_performance_decrease = 30
+
+["General Variables"]
+	#Set your difficulty for Sculk Horde. OPTIONS = {AUTO, EASY, NORMAL, HARD} (Default AUTO)
+	#Для «Ковчега в карантине»: NORMAL (рейды активны начиная с NORMAL; при желании можно переключить на HARD)
+	difficulty_mode = "NORMAL"
+	should_all_other_mobs_attack_the_sculk_horde = true
+	should_animals_and_villagers_avoid_the_sculk_horde = true
+	block_infestation_enabled = true
+	chunk_loading_enabled = true
+	disable_defeating_sculk_horde = false
+	sculk_horde_target_blacklist = [""]
+	enable_gpu_compatibility_mode = false
+	#Не давать Орде разрастаться, пока на сервере нет игроков
+	isHordeActiveWithNoPlayers = false
+	hit_squad_event_enabled = true
+	ghast_deployment_event_enabled = true
+
+["Trigger Automatically Variables"]
+	#Управляемое двухфазное пробуждение (Этап 1 — Орда спит)
+	trigger_ancient_node_automatically = false
+	trigger_ancient_node_wait_days = 0
+	trigger_ancient_node_time_of_day = 2000
+
+["Infestation / Purification Variables"]
+	purification_speed_multiplier = 1.0
+	infection_speed_multiplier = 1.0
+	max_infestation_cursor_population = 150
+	purifier_range = 48
+	make_block_infestable = [""]
+
+["Gravemind Variables"]
+	gravemind_mass_goal_for_immature_stage = 5000
+	gravemind_mass_goal_for_mature_stage = 20000
+
+["Sculk Node Variables"]
+	#Снижено с дефолтных 15 до 4 чанков (коридор 3-5) для защиты TPS
+	#Range: 0 ~ 15
+	sculk_node_chunkload_radius = 4
+	sculk_node_spawn_cooldown_minutes = 120
+	enable_node_relocation = true
+
+["Sculk Mite Variables"]
+	should_sculk_mites_spawn_in_deep_dark = false
+
+["Sculk Phantom Variables"]
+	should_phantoms_load_chunks = true
+	should_sculk_nodes_and_raids_spawn_phantoms = true
+	should_ancient_node_spawn_phantoms = true
+
+["Experimental Features"]
+	experimental_features_enabled = false
+	experimental_brood_hatcher_enabled = false
+
+["Sculk Raid Variables"]
+	#Рейды включены (работают на сложности NORMAL / HARD)
+	sculk_raid_enabled = true
+	sculk_raid_enderman_scouting_duration_minutes = 8
+	sculk_raid_global_cooldown_between_raids_minutes = 300
+	sculk_raid_no_raid_zone_duration_minutes = 480

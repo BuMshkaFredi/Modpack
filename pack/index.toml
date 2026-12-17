@@ -1,0 +1,89 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/sculkhorde_config.toml"
+hash = "94bfda9612afe99ead0da85d6d177b9d3b7117f76619c0ad8372ac3f07709b21"
+
+[[files]]
+file = "defaultconfigs/sculkhorde_config.toml"
+hash = "982ae946473fcd16959fe10689b52243a29bfa2c82f5890612fe6cb451520348"
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "4e81241ba2da06f425efc5e09fb6b38470125c1581c39e1310c5843a0b96ec76"
+metafile = true
+
+[[files]]
+file = "mods/embeddium.pw.toml"
+hash = "5ec0c37f3f4ad07a40c10376668bca80334ddb7ad2bab06eb4de8f7aac339c8e"
+metafile = true
+
+[[files]]
+file = "mods/eureka.pw.toml"
+hash = "5c53b040991be07f2fffd63943bfbb9b6a570a0141b8632f6f01063d06067d3f"
+metafile = true
+
+[[files]]
+file = "mods/factions-proper.pw.toml"
+hash = "a6fa7f0a4b896b3aa7a2279f722ab2b10ee4c31bc2fdb50b8d0ba7602028ea3b"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "853f2039732e29bee9d6a2654df5b3e7d24c65f4a2e036e80016391d7d7cc7b8"
+metafile = true
+
+[[files]]
+file = "mods/improved-mobs.pw.toml"
+hash = "5aa379ba6fe1ebdda8bbe5f5af6a333cf9262ec63fd67ca41febcc885ac2d70f"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "3800e75f8e663c44bb5714d3400d0edfb751163494eaf1db05b57ebd7af46e93"
+metafile = true
+
+[[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "4ddbcb4b40cfb767f4b57e031c9e7c2aabd99b3ee172e9639f79367428f1fd0c"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "1ec6404bf7c852cb2c98979ca7e9dfe0db83c88b5a5ac4df4eb62a51b632c6d9"
+metafile = true
+
+[[files]]
+file = "mods/refined-storage.pw.toml"
+hash = "d83c43aa5cd92ee3427f79fcf1d4e4ecf763972aa4a9ea6eac87d865c2fe955f"
+metafile = true
+
+[[files]]
+file = "mods/sculk-horde.pw.toml"
+hash = "bf0df85903a9ff9cf5dae19d32f6e9ddbdbea6b19cd75b6b6da6f22f572084b4"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "0be4976227df8e261fd362889bf8e85b93e224d1b1c3cd2a11b73a9de3b64083"
+metafile = true
+
+[[files]]
+file = "mods/tenshilib.pw.toml"
+hash = "25ac4e21c8f32b8bc174037bb4a6b4e9ca7b03018de859596113022de4906036"
+metafile = true
+
+[[files]]
+file = "mods/timeless-and-classics-zero.pw.toml"
+hash = "a60c348bff2f7e1214cfb9aae908b5abce7c685827c441eb26902db9531604af"
+metafile = true
+
+[[files]]
+file = "mods/turret-simple.pw.toml"
+hash = "17a010a3ab7afb31a237c16a11f43dcecb6ba40946242b0ed0d8ae3a96dee97d"
+metafile = true
+
+[[files]]
+file = "mods/valkyrien-skies.pw.toml"
+hash = "380bacc16e7736fc791bfd34ab38684d69642a93b80da0543cd06b7cee8a36d0"
+metafile = true

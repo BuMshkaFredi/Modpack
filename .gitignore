@@ -1,0 +1,19 @@
+# Исключаем бинарные архивы, кэши и локальные логи (в т.ч. *-run.log в корне)
+*.jar
+*.log
+logs/
+crash-reports/
+saves/
+backups/
+screenshots/
+local/
+.cache/
+.minecraft/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Кэш и скачанные моды Packwiz
+pack/mods/*.jar
+pack/.packwiz-cache/

@@ -1,0 +1,13 @@
+name = "Factions Proper"
+filename = "FactionsProper-3.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/UGhe6FHC/versions/EXpZYHhd/FactionsProper-3.6.jar"
+hash-format = "sha512"
+hash = "1f2db90c1bf7617aac013ef6b1c4aa4df4039839720c63e9247b8a35e85269cd006669e4fd1b0e75c282d9f5ecc349b7e7a78b8a634012878fc15ecc0182b28e"
+
+[update]
+[update.modrinth]
+mod-id = "UGhe6FHC"
+version = "EXpZYHhd"
