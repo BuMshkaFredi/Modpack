@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Утверждённые решения владельца (`2026-12-17`):**
 > 1. **Ветка А (экономика оружия и патронов TaCZ):** утверждён **Вариант А1 — «Жёсткий дефицит»**.
-> 2. **Урон и ТТХ стволов TaCZ:** **НЕ финализируются** до обзора владельцем фактической таблицы [stage2-balance-data.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-balance-data.md).
+> 2. **Урон и ТТХ стволов TaCZ (`2026-12-18`):** утверждены и применены правки пп. 1–5 из матрицы [stage2-ttk-matrix.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-ttk-matrix.md) с хардкорным уклоном в [zz_kovcheg_balance](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/tacz/zz_kovcheg_balance/data/tacz/data/guns/) (33 ствола: перенос `taurus500`/`springfield1873`→T2, `mrad`→T4, нерф дробовиков T1/T2 и `.50 BMG`, ап штурмовых T3 и LMG T4). Кап HP *Improved Mobs* **`5.0×`** оставлен осознанно по решению владельца.
 > 3. **Правило калибров:** `9mm` и `12g` доступны с 1-й минуты из ванильных ресурсов; свинец и сера *Thermal* требуются начиная со средних и тяжёлых калибров (`5.56`, `7.62`, `.50`, `40mm` и др.).
 > 4. **Ветка Б (заражение vs оборона):** утверждён **Вариант Б1 — «Хоррор-осада / Высокое давление `1.0×`»**.
 > 5. **Воровство Improved Mobs:** оставлено для обычных открытых сундуков; `Refined Storage`, `Ender Storage` и `SecurityCraft` защищены (`Steal Block Blacklist`).
@@ -16,7 +16,7 @@
 1. **Ветка А:** экономика оружия и патронов *TaCZ* (в связке с *Thermal Series* и 5-тировой прогрессией).
 2. **Ветка Б:** баланс «заражение vs оборона» (*Sculk Horde* + *Improved Mobs* + *SecurityCraft* / стационарные турели *Turret Simple*).
 
-> Экономика А1 и конфиги Б1 применены в сборке. Финальная корректировка урона/ТТХ стволов *TaCZ* (`data/guns/*.json`) ожидает обзора таблицы [stage2-balance-data.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage2-balance-data.md).
+> Экономика А1, конфиги Б1 и финальные правки ТТХ стволов *TaCZ* (`33` ствола) применены в сборке (`2026-12-18`).
 
 ---
 

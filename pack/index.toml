@@ -288,6 +288,138 @@ file = "tacz/zz_kovcheg_balance/assets/tacz/gunpack_info.json"
 hash = "bbf14c8a10ddfbbc0bd6e554b53ae5a41d5c68c76b558d402d8c085d91db7508"
 
 [[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ai_awp_data.json"
+hash = "ea71b950de0f2f447f1df6e2b289cedd2b7c6519ae52be690397ff4299f98123"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ak12_data.json"
+hash = "8b773dc02a2af20e3bb64651d3d0a2034e59cb10b275ff0dc026415756294ab7"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ak47_data.json"
+hash = "d1d86ba24c89f931ecd5d9c74a146471bcc97f5967703064cd85c2cbf777fb7e"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ak74m_data.json"
+hash = "b1329bb37657bfb06ed37db6f65cdcd96e733be1cdc722b29e69ff78aff01f38"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/aug_data.json"
+hash = "1e31af9f17cc3c43f50169ef2d95b3a43b112f52b9616db39b0fd019416a40cc"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/db_long_data.json"
+hash = "53a81a04908dee6ccaf67ba50f52136347aae926bd2799aabede00036f0dcdba"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/db_short_data.json"
+hash = "d83492f73fb554bb910f7bae09b48bb1a653177cae2ff2a90936440794c4c396"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/fn_fal_data.json"
+hash = "003313cafd32ebd05eaf9496bc79f7e89a44e033c7141a2788abc3e00f7c2506"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/g36k_data.json"
+hash = "57cc949afe51862f98e480b7c595dc62c8bd485bbeff4e3c6223f88590b31705"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/hk416d_data.json"
+hash = "607475d8fa050fc1eb2a874550dd1636b73db2d24ee9b1ccf0e236050d6148f8"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/hk_g3_data.json"
+hash = "0a484b9a8c1e3c8edce1593e653940ff1431efe46c1f838c6319d09980dd5f9d"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/hm50b_data.json"
+hash = "ca5ccdc6c06d2730634b9ad14d6dd8247cbe050e9736b7cde0271c8521f4ec60"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m1014_data.json"
+hash = "60a74da2923f57c1257e2dc68d5df282e169f0087ae6dbcd3166eeffc45e9253"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m107_data.json"
+hash = "34225a9cc6860506483be46848dccd555d29cfd6ce6012f128f38a11ba77d135"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m16a4_data.json"
+hash = "16e24cdcfba3b0213bb149b0f8f570587154906694ec008354b95cc68b747123"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m1897_data.json"
+hash = "5be387bf8351dd3aea506c76c8418a947be5634573248cdf89b6aa582587c308"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m249_data.json"
+hash = "6ad0f7939d42c266dd3baebc4d8bce3f3b49096d677e40c7028fcff206956a82"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m4a1_data.json"
+hash = "83c3cf184c9f547782c5bae8e939bbe807a87ae9839c39a0b71aaa57935a8c69"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m870_data.json"
+hash = "fbc93cc40e2f78ca9ec6e9ad868a652b7962b8a57fecbcb1421cd32c7e316eec"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m95_data.json"
+hash = "2416479fb25f7866bb6b620fd3d57d43149a3698879a377a7648abdd5cb827c7"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/mcx_spear_lt_data.json"
+hash = "3ce0d90e4b50e0f8e38e4c2b99f352fc2173dcab0c00115d17d0f31f49498050"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/minigun_data.json"
+hash = "0452b2436ce67c4c717bac8e90fa1f615e14be6fbf800ab4a52d7f0a0a6e07a0"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/mk18_data.json"
+hash = "75b1b72b075bec6745fd6c8f8f22841403b8d9a22b3af7fdf809b2f23e331aa8"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/mrad_data.json"
+hash = "cdc8054b439bf19da19329817e3ee9305d0703068111cc383667996781092c0b"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/qbz_191_data.json"
+hash = "ff5aab4aeb721dfc91cc7052c87a1f8fc28197779ee5a396101850b5e5a072b2"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/qbz_95_data.json"
+hash = "37fb857c485d36a2f7b61d2f86041d0da536df8f2d9395b4ec17f41cb9d89f7c"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/rpk_data.json"
+hash = "ec95a612e450ace51259d67df8f9d616e3c9fb1df41ae98a55c4ae776e697936"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/scar_h_data.json"
+hash = "170a53ec20cf0d76f7f51a667f910708b14cb4f9bbe4ad5042e727637d999732"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/scar_l_data.json"
+hash = "d2c5c684c4200ebe2cb9b11ea64e6042d248729e44cfa893816db229354fa116"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/spas_12_data.json"
+hash = "276453d09565f4ac6bc734dd5227b0d655ea5cdd273c3be2bd7d7b6b0630b154"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/springfield1873_data.json"
+hash = "469735661c20c67caa7e7dcaf91f35bab48dd8b79a1b762fa1c5e748d1c0fda9"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/taurus500_data.json"
+hash = "d1d8a505e80705246f1d41fac36a749b4a97ccf6f53ced94c2c574544670f847"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/urgi_data.json"
+hash = "49fadf89f8c7e04ffc2929822eff0f797730adc5b96ae224f48e7893e029c47b"
+
+[[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/12g.json"
 hash = "07b30751074f241cc76dcecfd8f3e9f5b6b7617ffc54ae164908e86c23e7e8a4"
 
@@ -561,7 +693,7 @@ hash = "1b7739c2627df74782503c50d1c1d20d4129f32fa59425fb8eada439193ed15e"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/mrad.json"
-hash = "7ee3db9edc48d41b11c3509e13eb2690451d3abb1cad7c5c2d6a18a472e6105b"
+hash = "ad82ffff15ccca75ccfbd82e5b4af2ee3b2cfc72b5779775752d078010d00b6d"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/p320.json"
@@ -625,7 +757,7 @@ hash = "ab7050fa31a1669b8b820837bd415b66ef51ae1890483f018af634bbe7923e05"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/springfield1873.json"
-hash = "9d447b6555789b701898da7abcd7f8ac9bceb48e7d90af5cd54b77b964252237"
+hash = "d40625c140e6446911ef0308772eea90b7266a6b96b7c9f1f4465989fe5aa80c"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/svd.json"
@@ -633,7 +765,7 @@ hash = "bbbe988fbf8ec704ab199835a89d771b260f52097f15d04f688080efc4589dae"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/taurus500.json"
-hash = "586a5ebc87e565cab2dd33c604254ddf0060f3f0bd7dc03612f17d8c753f7fe9"
+hash = "47d5798396b93f6e5aa3304f4f7545ccf585478ca00acaba7a834fbaa919a234"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/taurus943.json"

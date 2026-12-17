@@ -2,21 +2,27 @@
   "materials": [
     {
       "item": {
-        "tag": "forge:ingots/iron"
+        "item": "kubejs:quarantine_chip_t2"
       },
-      "count": 24
+      "count": 1
     },
     {
       "item": {
-        "tag": "forge:ingots/copper"
+        "tag": "forge:ingots/invar"
+      },
+      "count": 16
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/bronze"
       },
       "count": 12
     },
     {
       "item": {
-        "tag": "minecraft:logs"
+        "tag": "forge:ingots/iron"
       },
-      "count": 4
+      "count": 24
     }
   ],
   "result": {

@@ -2,25 +2,25 @@
   "materials": [
     {
       "item": {
-        "item": "kubejs:harbinger_core_t3"
+        "item": "kubejs:otherside_matrix_t4"
       },
       "count": 1
     },
     {
       "item": {
-        "tag": "forge:ingots/signalum"
+        "tag": "forge:ingots/enderium"
       },
       "count": 16
     },
     {
       "item": {
-        "tag": "forge:ingots/electrum"
+        "tag": "forge:ingots/lumium"
       },
       "count": 12
     },
     {
       "item": {
-        "tag": "forge:ingots/invar"
+        "tag": "forge:ingots/signalum"
       },
       "count": 24
     }
