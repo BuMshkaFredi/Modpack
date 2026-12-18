@@ -67,7 +67,7 @@ z=17..21  ......#######......   Верхняя турбина, хвостовы�
 Проверено по `EurekaConfig$Server` (`eureka-1201-1.6.4.jar`):
 - **`maxShipBlocks = 32768`** — корабль `v6b` состоит из **`852` блоков** (укладывается с >38-кратным запасом).
 - **`massPerBalloon = 5000.0`**, **`linearMaxMass = 10000.0`**, **`maxSizeForTurnSpeedPenalty = 16.0`**.
-  - `4× vs_eureka:white_balloon` из сундука/квеста поднимают до `20 000` условной массы; компактный корпус v2 (`698` блоков вместо `1792`) заметно легче v1, но тяжёлые блоки дипслейта всё равно могут потребовать либо добавления нескольких баллонов, либо облегчения части обшивки (при желании владелец может поднять `massPerBalloon` в `world/serverconfig/eureka-server.toml`).
+  - `4× vs_eureka:white_balloon` из сундука/квеста поднимают только **`20 000` кг**, тогда как реальная масса корпуса `v6b` составляет **`2 488 285` кг** — на дефолтных настройках корабль с 4 баллонами **не взлетит** (подробный расчёт и решения — в разделе **11**).
 
 ---
 
@@ -254,3 +254,76 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 - Реальный тест взрыва (`summon minecraft:tnt 320 66 240 {Fuse:5}` с `forceload`): `Cancelled explosion at (320.5, 65.5, 240.5), size=4`.
 - Логи KubeJS (`client.log`, `server.log`, `startup.log`): `0` ошибок.
 - *Не проверялось headless:* живой клик игрока в GUI штурвала Eureka в клиенте и длительный полёт на 1000+ блоков с последующей посадкой и `Disassemble` (поведение при `Disassemble` проверено через `deleteShip` и смену режима трекинга).
+
+---
+
+## 11. Взлёт, масса и скорость (`v6b`, VS2 2.4.11 / Eureka 1.6.4)
+
+### 11.1. Реальная масса `Thunderhawk v6b` (`852` блока)
+
+По данным встроенного реестра `BlockStateInfo` (`VSGameConfig.SERVER.defaultBlockMass = 1000.0` кг и датапаки `vs_mass` в JAR-ах VS2/Eureka) и прямому замеру `ship.inertiaData.mass` на тестовом сервере ([tools/server-smoke-thunderhawk-physics.log](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/tools/server-smoke-thunderhawk-physics.log)):
+
+| Компонент / блок | Кол-во | Масса 1 блока (кг) | Суммарная масса (кг) | Источник в VS2 |
+|---|---:|---:|---:|---|
+| `thermal:lead_block` | 156 | 11 350 | 1 770 600 | тег `forge:storage_blocks/lead` (**71.2%** массы!) |
+| `alexscaves:scrap_metal_plate` | 217 | 1 000 | 217 000 | `defaultBlockMass` |
+| `chisel:rivets/iron_block` | 211 | 1 000 | 211 000 | `defaultBlockMass` |
+| `alexscaves:scrap_metal` | 87 | 1 000 | 87 000 | `defaultBlockMass` |
+| `chisel:simple/iron_block` | 36 | 1 000 | 36 000 | `defaultBlockMass` |
+| `minecraft:anvil` | 5 | 7 000 | 35 000 | тег `minecraft:anvil` |
+| `refinedstorage:machine_casing` | 19 | 1 000 | 19 000 | `defaultBlockMass` |
+| `chisel:plates/iron_block` | 18 | 1 000 | 18 000 | `defaultBlockMass` |
+| `minecraft:iron_trapdoor` | 11 | 1 000 | 11 000 | `defaultBlockMass` |
+| `alexscaves:radon_lamp_cyan` | 10 | 1 000 | 10 000 | `defaultBlockMass` |
+| Прочие 25 типов блоков корпуса/интерьера | 82 | 10–3 000 | 73 685 | `vs_mass` / `defaultBlockMass` |
+| **Итого корпус `v6b`** | **852** | — | **2 488 285** | подтверждено `inertia_mass = 2488285` |
+| `vs_eureka:oak_ship_helm` | 1 | 1 000 | 1 000 | `BlockStateInfo` (`eureka.json` для `ship_helm` = 350, `oak_ship_helm` = 1000) |
+| `vs_eureka:engine` | 1 | 3 200 | 3 200 | `data/vs_eureka/vs_mass/eureka.json` |
+| `vs_eureka:white_balloon` | 1 | 500 | 500 | тег `minecraft:wool` |
+
+**Базовая масса с 1 штурвалом и 1 двигателем (без баллонов):** `2 488 285 + 1 000 + 3 200 = 2 492 485` кг.
+
+### 11.2. Взлетит ли на 4 баллонах (дефолты `EurekaConfig.SERVER`)
+
+По байткоду `EurekaShipControl` (`getBalloonForce`, `GRAVITY = 10.0` м/с²):
+- `massPerBalloon = 5000.0` кг → подъёмная сила 1 баллона `50 000` Н; чистая грузоподъёмность сверх собственного веса (500 кг) = **`4 500` кг/баллон**.
+- **На `4× vs_eureka:white_balloon`:**
+  - Подъём: `4 × 5 000 = 20 000` кг при полной массе `2 494 485` кг (**`0.80%`** от нужного, дефицит **`2 474 485` кг**).
+  - **Вердикт:** **НЕТ, не взлетит** (не оторвётся от земли).
+- **Минимум баллонов на дефолтах:**
+  `N_min = ceil(2 492 485 / (5 000 - 500)) = 554` баллона (тогда `M_total = 2 769 485` кг; для комфортного отрыва с запасом +20% — ~665 баллонов).
+
+### 11.3. Скорость, разгон и поворот (формулы `EurekaShipControl`)
+
+Ключевые параметры `EurekaConfig$Server` (`vs_eureka.toml`):
+- `linearBaseSpeed = 3.0` бл/с (`10.8` км/ч), `maxSpeedFromEngines = 12.0` бл/с (потолок `15.0` бл/с = `54.0` км/ч), `maxReverseSpeedFromEngines = 5.0` бл/с.
+- `enginePowerLinear = 500 000` Н, `engineBoost = 0.2`, `engineBoostOffset = 2.5`, `engineBoostExponentialPower = 1e-6`, `speedMassScale = 1.0`.
+- `linearBaseMass = 50.0`, `linearMassScaling = 2e-4`, `linearMaxMass = 10 000.0`.
+- `baseImpulseElevationRate = 2.0`, `baseImpulseDescendRate = 4.0`, `balloonElevationMaxSpeed = 5.5`.
+- `turnSpeed = 3.0`, `turnAcceleration = 10.0`, `maxSizeForTurnSpeedPenalty = 16.0`.
+
+Штраф за габариты `21×25`: радиус от центра до угла `sqrt(10.5² + 12.5²) = 16.32` → ограничен `maxSizeForTurnSpeedPenalty = 16.0`.
+
+| Конфигурация | `M_total` (кг) | Двигателей (`E`) | Макс. скорость вперёд | Поворот (`omega_max`, `360°`) | Подъём / Спуск (`v_y`) |
+|---|---:|---:|---|---|---|
+| `4` баллона (не взлетит в воздухе) | 2 494 485 | 1 | `3.00` бл/с (`10.8` км/ч) | `0.250` рад/с (`14.3°/с`, `25.1` с) | не взлетит |
+| `554` баллона (`N_min`, `balloonFactor=1`) | 2 769 485 | 0 | `3.00` бл/с (`10.8` км/ч) | `0.188` рад/с (`10.7°/с`, `33.5` с) | `+7.31` / `-4.00` бл/с |
+| `554` баллона | 2 769 485 | 1 | `3.18` бл/с (`11.4` км/ч) | `0.250` рад/с (`14.3°/с`, `25.1` с) | `+7.31` / `-4.00` бл/с |
+| `554` баллона | 2 769 485 | 2 | `3.36` бл/с (`12.1` км/ч) | `0.312` рад/с (`17.9°/с`, `20.1` с) | `+7.31` / `-4.00` бл/с |
+| `554` баллона | 2 769 485 | 4 | `3.78` бл/с (`13.6` км/ч) | `0.438` рад/с (`25.1°/с`, `14.4` с) | `+7.31` / `-4.00` бл/с |
+| `554` баллона | 2 769 485 | 8 | `4.72` бл/с (`17.0` км/ч) | `0.688` рад/с (`39.4°/с`, `9.1` с) | `+7.31` / `-4.00` бл/с |
+
+Время разгона до 90% скорости: ~`1385` физических тиков (60 Гц) ≈ **`23.1` с**.
+
+### 11.4. Headless-замер на сервере
+
+В [tools/server-smoke-thunderhawk-physics.log](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/tools/server-smoke-thunderhawk-physics.log) подтверждены все массы по `BlockStateInfo` и `ship.inertiaData.mass = 2 488 285` кг (`852` блока). Полноценный свободный подъём с активным игроком и симуляцией тиков shipyard-чанка в headless-режиме без клиента не запускался (`dy = 0.000` из-за нетикающего чанка shipyard при отсутствии игрока), поэтому траектория отрыва рассчитана аналитически точно по байткоду `EurekaShipControl`.
+
+### 11.5. Варианты решения для владельца (конфиги пока не менялись)
+
+1. **Вариант А (только `world/serverconfig/valkyrienskies/vs_eureka.toml`):**
+   - Для взлёта на **4 баллонах** (из квеста/сундука): задать `massPerBalloon = 625000.0` (или `315000.0`, если игроки доставят ещё 4 баллона до 8).
+   - Для комфортной скорости **`10.0` бл/с (`36.0` км/ч)** уже на 1 двигателе: снизить `speedMassScale = 0.02` (или поднять `enginePowerLinear = 25000000.0`).
+2. **Вариант Б (облегчение масс через датапак `vs_mass` / замену свинца):**
+   - Замена `156× thermal:lead_block` (`11 350` кг) на `alexscaves:scrap_metal` (`1 000` кг) снижает массу до `873 685` кг (`N_min = 196` баллонов).
+   - Переопределение массы блоков корпуса в `pack/kubejs/data/kovcheg/vs_mass/` до `~15–18` кг/блок позволяет уложиться в `4` баллона даже при дефолтном `massPerBalloon = 5000.0`.
