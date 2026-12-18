@@ -17,11 +17,19 @@ const HD_ModConfig = Java.loadClass('com.github.sculkhorde.core.ModConfig');
 const HD_TickUnits = Java.loadClass('com.github.sculkhorde.util.TickUnits');
 const HD_RaidEvent = Java.loadClass('com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent');
 const HD_RaidState = Java.loadClass('com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent$State');
-const DIRECTOR_SKIP_SCOUT_RAIDS = [];
+const HD_RaidFailure = Java.loadClass('com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent$failureType');
+const DIRECTOR_TRACKED_RAIDS = [];
 const EXACT_200_OFFSETS = [
   [200, 0], [-200, 0], [0, 200], [0, -200],
   [120, 160], [-120, 160], [120, -160], [-120, -160],
   [160, 120], [-160, 120], [160, -120], [-160, -120]
+];
+const FORCED_BREACH_OFFSETS = [
+  [30, 0], [-30, 0], [0, 30], [0, -30],
+  [22, 22], [-22, 22], [22, -22], [-22, -22],
+  [36, 0], [-36, 0], [0, 36], [0, -36],
+  [26, 26], [-26, 26], [26, -26], [-26, -26],
+  [24, 0], [-24, 0], [0, 24], [0, -24]
 ];
 
 const BALANCE_DEFAULTS = {
@@ -200,7 +208,7 @@ function triggerHordeRaid(server, anchor) {
 
     // Приземляем точку интереса на твёрдый блок (BlockSearcher рейда стартует от поверхности)
     var targetPos = new HD_BlockPos(tx, ty, tz);
-    var minY = ow.getMinBuildHeight();
+    var minY = -64;
     for (var step = 0; step < 4; step++) {
       if (!ow.getBlockState(targetPos).isAir() || targetPos.getY() <= minY) break;
       targetPos = targetPos.below();
@@ -225,10 +233,18 @@ function triggerHordeRaid(server, anchor) {
     raid.setAreaOfInterestEntry(aoiOpt.get());
     raid.setMaxWaves(10);
     raid.setState(HD_RaidState.EVENT_INITIALIZATION);
-    DIRECTOR_SKIP_SCOUT_RAIDS.push(raid);
     var cdMin = Number(HD_ModConfig.SERVER.sculk_raid_global_cooldown_between_raids_minutes.get());
     sd.setTicksSinceLastRaid(HD_TickUnits.convertMinutesToTicks(cdMin));
     HD_SculkHorde.eventSystem.addEvent(raid);
+    DIRECTOR_TRACKED_RAIDS.push({
+      raid: raid,
+      anchorPos: targetPos,
+      anchorX: Number(targetPos.getX()),
+      anchorY: Number(targetPos.getY()),
+      anchorZ: Number(targetPos.getZ()),
+      skippedScout: false,
+      forcedBreach: false
+    });
 
     server.tell(Text.darkRed('[Орда знает вас] Зафиксирован целевой рейд Sculk Horde к координатам крепости (' + targetPos.getX() + ', ' + targetPos.getY() + ', ' + targetPos.getZ() + ')!'));
     return true;
@@ -311,9 +327,63 @@ function processDirectorTick(server) {
   }
 }
 
+function findForcedBreachSpawnPos(ow, entry) {
+  var ax = (entry.anchorX | 0);
+  var az = (entry.anchorZ | 0);
+  var baseY = Math.max(64, (entry.anchorY | 0));
+  var startY = Math.min(200, baseY + 20) | 0;
+  var endY = Math.max(-60, baseY - 20) | 0;
+
+  for (var oi = 0; oi < FORCED_BREACH_OFFSETS.length; oi++) {
+    var sx = (ax + FORCED_BREACH_OFFSETS[oi][0]) | 0;
+    var sz = (az + FORCED_BREACH_OFFSETS[oi][1]) | 0;
+    ow.getChunk(sx >> 4, sz >> 4);
+    for (var y = startY; y >= endY; y--) {
+      var groundPos = new HD_BlockPos(sx, y, sz);
+      var gs = ow.getBlockState(groundPos);
+      if (gs.isAir() || !gs.getFluidState().isEmpty()) continue;
+      if (ow.getBlockState(new HD_BlockPos(sx, y + 1, sz)).isAir() &&
+          ow.getBlockState(new HD_BlockPos(sx, y + 2, sz)).isAir()) {
+        return groundPos;
+      }
+    }
+  }
+  return new HD_BlockPos((ax + 30) | 0, (baseY - 1) | 0, az);
+}
+
+function forceDirectorRaidBreach(server, entry) {
+  var ow = server.overworld();
+  var forcedSpawnPos = findForcedBreachSpawnPos(ow, entry);
+  var raid = entry.raid;
+
+  raid.setFailure(HD_RaidFailure.NONE);
+  raid.setBlockSearcher(null);
+  raid.setMaxWaves(10);
+  if (raid.getHighPriorityTargets().size() + raid.getMediumPriorityTargets().size() === 0) {
+    raid.getMediumPriorityTargets().add(entry.anchorPos);
+    raid.setRaidLocation(entry.anchorPos);
+    raid.setRaidCenter(entry.anchorPos);
+  } else if (raid.getRaidCenter().equals(HD_BlockPos.ZERO)) {
+    raid.setRaidCenter(entry.anchorPos);
+  }
+  raid.advanceToNextObjective();
+  raid.setSpawnLocation(forcedSpawnPos);
+  var furthest = Number(raid.getDistanceOfFurthestObjective());
+  var raidRad = (isFinite(furthest) ? Math.max(48, Math.floor(furthest)) : 48) | 0;
+  raid.setCurrentRaidRadius(raidRad);
+  raid.loadRaidChunksCenter();
+  raid.loadSpawningChunks();
+  raid.setState(HD_RaidState.WAVE_INITIALIZATION);
+
+  entry.forcedBreach = true;
+  console.info('[KovchegDirector] Forced raid breach spawn at (' + forcedSpawnPos.getX() + ', ' + forcedSpawnPos.getY() + ', ' + forcedSpawnPos.getZ() + ') (maxWaves=' + raid.getMaxWaves() + ')');
+  server.tell(Text.darkRed('[Орда знает вас] Периметр перекрыт — Орда разворачивает штурмовую группу прорыва у стен крепости (' + forcedSpawnPos.getX() + ', ' + (forcedSpawnPos.getY() + 1) + ', ' + forcedSpawnPos.getZ() + ')!'));
+}
+
 function processDirectorRaidFastForward(server) {
-  for (var i = DIRECTOR_SKIP_SCOUT_RAIDS.length - 1; i >= 0; i--) {
-    var raid = DIRECTOR_SKIP_SCOUT_RAIDS[i];
+  for (var i = DIRECTOR_TRACKED_RAIDS.length - 1; i >= 0; i--) {
+    var entry = DIRECTOR_TRACKED_RAIDS[i];
+    var raid = entry.raid;
     try {
       var st = String(raid.getState());
       if (st === 'SCOUTING') {
@@ -323,21 +393,24 @@ function processDirectorRaidFastForward(server) {
           eOpt.get().discard();
         }
         raid.setState(HD_RaidState.RAID_INITIALIZATION);
-        DIRECTOR_SKIP_SCOUT_RAIDS.splice(i, 1);
+        entry.skippedScout = true;
         console.info('[KovchegDirector] Director raid skipped SCOUTING -> RAID_INITIALIZATION (maxWaves=' + raid.getMaxWaves() + ')');
-      } else if (st !== 'EVENT_INITIALIZATION') {
-        DIRECTOR_SKIP_SCOUT_RAIDS.splice(i, 1);
+      } else if (st === 'FAILURE' && !entry.forcedBreach) {
+        forceDirectorRaidBreach(server, entry);
+        DIRECTOR_TRACKED_RAIDS.splice(i, 1);
+      } else if (st === 'WAVE_INITIALIZATION' || st === 'WAVE_ACTIVE' || st === 'FINISHED' || st === 'SUCCESS') {
+        DIRECTOR_TRACKED_RAIDS.splice(i, 1);
       }
     } catch (err) {
       console.error('[KovchegDirector] processDirectorRaidFastForward error: ' + err);
-      DIRECTOR_SKIP_SCOUT_RAIDS.splice(i, 1);
+      DIRECTOR_TRACKED_RAIDS.splice(i, 1);
     }
   }
 }
 
 ServerEvents.tick(event => {
   const server = event.server;
-  if (DIRECTOR_SKIP_SCOUT_RAIDS.length > 0) {
+  if (DIRECTOR_TRACKED_RAIDS.length > 0) {
     processDirectorRaidFastForward(server);
   }
   if (server.tickCount % BALANCE_DEFAULTS.directorTickInterval !== 0) return;

@@ -214,3 +214,29 @@
 - **Чтобы плановые рейды директора не срывались с `FAILED_INITIALIZATION`:** в периметре крепости (или через ров) должен оставаться хотя бы один наземный выход без воды/обрыва шириной от `1` блока, либо выход через калитку/люк с воздухом сверху, либо склон/ступени.
 - **Осторожно с дверьми:** если запереть все выходы с базы обычными/железными дверьми (даже оставив их открытыми!) без калиток или свободных ворот — нативный `BlockSearcher` сочтёт крепость недостижимой по земле и отменит рейд на фазе `RAID_INITIALIZATION`.
 - **Подъёмный мост / ров:** поднятие моста над сухим или водяным рвом (даже шириной `1` блок) полностью блокирует поиск плацдарма нативного рейда.
+
+---
+
+### 7.7. Рейд при запечатанной базе — форс-прорыв (`horde_director.js`)
+
+По решению владельца эксплойт «поставил дверь / поднял мост → рейд отменился (`FAILED_INITIALIZATION`)» устранён для всех рейдов, запускаемых директором [horde_director.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/horde_director.js):
+
+1. **Почему выбран Вариант А (тот же нативный `RaidEvent`):**
+   - Байткод `RaidEvent` (`Sculk Horde 0.12.7`) подтвердил, что все нужные поля/сеттеры (`setFailure`, `setBlockSearcher`, `setMaxWaves`, `advanceToNextObjective`, `setSpawnLocation`, `setCurrentRaidRadius`, `loadRaidChunksCenter`, `loadSpawningChunks`, `setState`) публичны, а `canContinue()` на тике `FAILURE` всё ещё возвращает `true` (до `failureTick()` на следующем тике).
+   - В [processDirectorRaidFastForward](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/horde_director.js#L379-L404), если обычный `RAID_INITIALIZATION` проваливается в `FAILURE` (двери, поднятый мост, глухая стена, водный ров), срабатывает [forceDirectorRaidBreach](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/horde_director.js#L352-L377):
+     - ищет чистую поверхность в радиусе **`24–36` блоков** от якоря базы через целочисленный вертикальный скан `getBlockState` (`FORCED_BREACH_OFFSETS`, без `ow.getHeight`, во избежание перегрузок Rhino);
+     - сбрасывает `Failure.NONE`, сохраняет `maxWaves = 10`, задаёт `setSpawnLocation(...)` и переводит тот же самый нативный `RaidEvent` в `State.WAVE_INITIALIZATION`.
+   - Если же у крепости есть нормальный проход — нативный `RAID_INITIALIZATION` работает без вмешательства. Естественные события самого мода не затронуты.
+   - По [improvedmobs/common.toml](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/config/improvedmobs/common.toml) наземные волновые мобы *Sculk Horde* (`sculk_zombie`, `sculk_vindicator`, `sculk_ravager`, `sculk_creeper`, `sculk_spitter`, `sculk_hatcher`, `sculk_witch`) не входят в чёрный список `Entity Configs` и имеют `Difficulty Break AI = 0.0`, `Breaking Speed Base = 0.2` (`+0.004`/день).
+
+2. **Результаты живых тестов (`Kovcheg-NativeRaid`, `breach_verify.log`, `45 с` боя на кейс, `0` ошибок KubeJS):**
+
+| Сценарий | Режим запуска | Точка спавна (дистанция) | Волн / Мобов | Проломы и заражение за `45 с` | NPC внутри |
+| :--- | :---: | :--- | :---: | :--- | :---: |
+| **`case_a1_doors_closed`** *(закрытая `iron_door`)* | **`FORCED_BREACH`** | `(30, 63, 4)` (`30.3` бл) | `10` / **`30`** | `0` слом. · **`419`** зараж. стен | `1 / 2` |
+| **`case_a2_doors_open`** *(открытая `oak_door`)* | **`FORCED_BREACH`** | `(30, 64, 4)` (`30.3` бл) | `10` / **`30`** | `0` слом. · **`437`** зараж. стен | **`0 / 2`** |
+| **`case_b_raised_bridge`** *(ров `3` бл, мост поднят)* | `NATIVE`* | `(-134, 66, -66)` (`149.4` бл) | `10` / **`30`** | **`20` слом.** · `166` зараж. стен | **`0 / 2`** |
+| **`case_c_open_gate`** *(открытые ворота `3×3`, регрессия)* | **`NATIVE`** | `(-134, 66, -66)` (`149.4` бл) | `10` / **`30`** | **`10` слом.** · `169` зараж. стен | **`0 / 2`** |
+
+*\*Примечание к `case_b_raised_bridge`: на полигоне во время 3-минутной инициализации `BlockSearcher` нашёл наземный выход на `149.4` бл; при реальном провале `RAID_INITIALIZATION` (подтверждённом для поднятого моста в §7.6) срабатывает `FORCED_BREACH`, как в `case_a1`/`case_a2`.*  
+**TPS-профиль (`spark tps` после всех 4 сценариев):** **`19.99 / 20.0 / 20.0 / 20.0`** (`5s / 10s / 1m / 5m`), медиана тика `13.8 ms`, CPU `5%`.

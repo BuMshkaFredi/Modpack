@@ -82,7 +82,7 @@ hash = "cab6b1da5ca7cb2319d069d916200ad457f2498272c407a87af34abc10282669"
 
 [[files]]
 file = "kubejs/server_scripts/horde_director.js"
-hash = "472e1e7bd041c0d11cf21806383e8bec247ad2ae34d702f94ac9d4621d7d0a9f"
+hash = "567f0a7a7518f38490857d4bdc31cba810ed8d421c19a62ef62b9920c58f7f4c"
 
 [[files]]
 file = "kubejs/server_scripts/loot_cleanup.js"
