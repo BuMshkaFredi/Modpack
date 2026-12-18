@@ -192,3 +192,26 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 ```text
 /place template kovcheg:thunderhawk_v5b3 ~ ~ ~
 ```
+
+## 9. Чистые стальные версии (`v6a` и `v6b`, полностью металлический интерьер)
+
+По фидбеку владельца после осмотра `v5` устранены три замечания:
+1. Внутри больше **нет глубинного сланца / чёрного камня / меди** — пол, переборки, приборная панель, кресло пилота (`minecraft:anvil`), светильники и ремонтные блоки в сундуке переведены на сталь и холодный свет.
+2. Исключены узорчатые варианты *Chisel* (`space/*`, `spaceblack/*`) и `gold_block`.
+3. Полностью убраны медь, бронза, латунь и оранжевое освещение (`shroomlight`, `redstone_lamp`, `campfire`, `lantern` → заменены на `aquamirae:luminescent_lamp`, `minecraft:sea_lantern`, `minecraft:soul_lantern`, `minecraft:soul_campfire`).
+
+Генератор [tools/thunderhawk/build_thunderhawk_v6.py](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/tools/thunderhawk/build_thunderhawk_v6.py) строит 2 структуры силуэта «Ночной охотник» (`21×10×25`, `852` блока, `100%` 6-соседняя BFS-связность, `0` запрещённых блоков и предметов в сундуках):
+
+| Структура | Название | Обшивка (основа / отделка / детали) | Интерьер и свет | Стёкла и подсветка |
+|---|---|---|---|---|
+| `kovcheg:thunderhawk_v6a` | **Сталь светлая** | `chisel:plates/iron_block`, `minecraft:iron_block`, `thermal:invar_block`, `chisel:simple/iron_block`, `chisel:rivets/iron_block`, `chisel:largeingot/iron_block`, `thermal:silver_block`, `refinedstorage:quartz_enriched_iron_block`, `chisel:vents/iron_block`, `chisel:gears/iron_block`, `alexscaves:scrap_metal_plate` | Пол/стены: `thermal:invar_block`, `chisel:rivets/iron_block`, `chisel:largeingot/iron_block`, `refinedstorage:quartz_enriched_iron_block`; кресло: `minecraft:anvil`; свет: `aquamirae:luminescent_lamp`, `minecraft:sea_lantern`, `minecraft:soul_lantern`, `minecraft:soul_campfire` | `chisel:steelframe/glass`, `minecraft:light_blue_stained_glass`, `alexscaves:radon_lamp_light_blue` |
+| `kovcheg:thunderhawk_v6b` | **Сталь тёмная** | `thermal:lead_block`, `minecraft:netherite_block`, `chisel:rivets/iron_block`, `chisel:plates/iron_block`, `chisel:simple/iron_block`, `chisel:vents/iron_block`, `chisel:gears/iron_block`, `thermal:cured_rubber_block`, `refinedstorage:machine_casing`, `alexscaves:scrap_metal_plate` | Пол/стены: `minecraft:netherite_block`, `chisel:plates/iron_block`, `alexscaves:scrap_metal_plate`, `refinedstorage:machine_casing`; кресло: `minecraft:anvil`; свет: `aquamirae:luminescent_lamp`, `minecraft:sea_lantern`, `minecraft:soul_lantern`, `minecraft:soul_campfire` | `thermal:enderium_glass`, `chisel:steelframe/glass`, `alexscaves:radon_lamp_cyan`, `alexscaves:radon_lamp_white` |
+
+В сундуке №1 (`(8, 1, 10)`) комплект реставрации сохранён полностью (`vs_eureka:oak_ship_helm`, `vs_eureka:engine`, `4× vs_eureka:white_balloon`, `16× minecraft:coal`, `8× minecraft:iron_ingot`), а стройблок `deepslate_tiles` заменён на `16× minecraft:iron_bars`.
+
+Проверка на тестовом сервере ([tools/server-smoke-thunderhawk-v6.log](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/tools/server-smoke-thunderhawk-v6.log)):
+
+```text
+/place template kovcheg:thunderhawk_v6a 650 120 220
+/place template kovcheg:thunderhawk_v6b 680 120 220
+```
