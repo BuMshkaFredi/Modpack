@@ -77,6 +77,10 @@ file = "defaultconfigs/securitycraft-server.toml"
 hash = "91a9c142a5a77de6319f04df39d5f970c55a3f584ef8790902d275009168dece"
 
 [[files]]
+file = "defaultconfigs/valkyrienskies/vs_eureka.toml"
+hash = "01990390b3fe839c5a557037cab39461e469960ecfe5af45d0ae7be75c442c3b"
+
+[[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_v3a.nbt"
 hash = "7fb3279d91aa2392b30b2fae009dd587f36648399505a8de970e972fa346cee3"
 
