@@ -345,6 +345,10 @@ file = "kubejs/server_scripts/boss_progression.js"
 hash = "cab6b1da5ca7cb2319d069d916200ad457f2498272c407a87af34abc10282669"
 
 [[files]]
+file = "kubejs/server_scripts/difficulty_scaling.js"
+hash = "5fe8060f8465086aba877e36d71a85e5641528c6742fa5dfb76606c2691905d5"
+
+[[files]]
 file = "kubejs/server_scripts/horde_director.js"
 hash = "567f0a7a7518f38490857d4bdc31cba810ed8d421c19a62ef62b9920c58f7f4c"
 
@@ -387,6 +391,10 @@ hash = "46e2264ce3ffa3a24d9cdcb4e340c9c8eb54b6cacb798ebbab9bca7a410c026f"
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_thruster_fx.js"
 hash = "811c1b2b7507791e7c0c2110abdd29609577110ad38732dc7b513e98291c66d3"
+
+[[files]]
+file = "kubejs/startup_scripts/difficulty_damage_scaling.js"
+hash = "a864d7793a7cbc552dc78f29a60a06b42c82328e2e03101829be64c838a683e3"
 
 [[files]]
 file = "kubejs/startup_scripts/medblock_items.js"

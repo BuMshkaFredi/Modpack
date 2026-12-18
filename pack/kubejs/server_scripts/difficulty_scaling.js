@@ -1,0 +1,419 @@
+// priority: 5
+// Замена дневного скейлинга сложности Improved Mobs (удалённого при переходе на Epic Siege Mod).
+// Формула из старого конфига: "Difficulty Increase" = ["0.0-0.1", "250.0-0.0"] -> +0.1 каждые 2400 тиков = +1.0/день (кап d = 250).
+// Учитывает пропущенное время сна и /time add через overworld.dayTime() (Punish Time Skip = true).
+
+const DS_UUID = Java.loadClass('java.util.UUID');
+const DS_Attributes = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes');
+const DS_AttributeModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
+const DS_ModOp = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
+const DS_Mob = Java.loadClass('net.minecraft.world.entity.Mob');
+const DS_Enemy = Java.loadClass('net.minecraft.world.entity.monster.Enemy');
+const DS_Tamable = Java.loadClass('net.minecraft.world.entity.TamableAnimal');
+const DS_EquipSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot');
+
+const DS_HP_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000001');
+const DS_DMG_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000002');
+const DS_SPD_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000003');
+const DS_KB_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000004');
+
+// Полный чёрный список из старого Entity Configs (Improved Mobs), включая пассивных, нейтральных и 10 мобов Sculk Horde
+const DIFF_BLACKLIST = {
+  'sculkhorde:sculk_stinger': true,
+  'sculkhorde:golem_of_wrath': true,
+  'sculkhorde:sculk_salmon': true,
+  'sculkhorde:sculk_squid': true,
+  'sculkhorde:sculk_pufferfish': true,
+  'sculkhorde:sculk_ghast': true,
+  'sculkhorde:sculk_phantom': true,
+  'sculkhorde:sculk_leech': true,
+  'sculkhorde:infestation_purifier': true,
+  'sculkhorde:sculk_guardian': true,
+  'valkyrienskies:vs_physics_entity': true,
+  'minecraft:glow_squid': true,
+  'minecraft:strider': true,
+  'minecraft:trader_llama': true,
+  'minecraft:parrot': true,
+  'minecraft:horse': true,
+  'minecraft:polar_bear': true,
+  'minecraft:bat': true,
+  'minecraft:wandering_trader': true,
+  'minecraft:llama': true,
+  'minecraft:pig': true,
+  'minecraft:frog': true,
+  'minecraft:iron_golem': true,
+  'minecraft:turtle': true,
+  'minecraft:sheep': true,
+  'minecraft:tadpole': true,
+  'minecraft:goat': true,
+  'minecraft:dolphin': true,
+  'minecraft:cod': true,
+  'minecraft:donkey': true,
+  'minecraft:squid': true,
+  'minecraft:mule': true,
+  'minecraft:skeleton_horse': true,
+  'minecraft:sniffer': true,
+  'minecraft:cow': true,
+  'minecraft:zombie_horse': true,
+  'minecraft:camel': true,
+  'minecraft:bee': true,
+  'minecraft:cat': true,
+  'minecraft:pufferfish': true,
+  'minecraft:salmon': true,
+  'minecraft:fox': true,
+  'minecraft:allay': true,
+  'minecraft:tropical_fish': true,
+  'minecraft:snow_golem': true,
+  'minecraft:mooshroom': true,
+  'minecraft:villager': true,
+  'minecraft:ocelot': true,
+  'minecraft:chicken': true,
+  'minecraft:wolf': true,
+  'minecraft:panda': true,
+  'minecraft:rabbit': true,
+  'minecraft:axolotl': true
+};
+
+const ARMOR_ELIGIBLE = {
+  'minecraft:zombie': true,
+  'minecraft:husk': true,
+  'minecraft:drowned': true,
+  'minecraft:skeleton': true,
+  'minecraft:stray': true,
+  'minecraft:wither_skeleton': true,
+  'minecraft:zombified_piglin': true
+};
+
+const ARMOR_SLOTS = [
+  { slot: DS_EquipSlot.HEAD, suffix: 'helmet' },
+  { slot: DS_EquipSlot.CHEST, suffix: 'chestplate' },
+  { slot: DS_EquipSlot.LEGS, suffix: 'leggings' },
+  { slot: DS_EquipSlot.FEET, suffix: 'boots' }
+];
+
+function getWorldDayTime(server) {
+  const ow = server.overworld();
+  const raw = (typeof ow.dayTime === 'function') ? ow.dayTime() : Number(ow.dayTime);
+  return Math.max(0, Number(raw) || 0);
+}
+
+function getWorldDifficulty(server) {
+  const dayTime = getWorldDayTime(server);
+  const steps = Math.floor(dayTime / 2400);
+  const d = Math.min(250.0, Math.round(steps) * 0.1);
+  return Math.round(d * 10) / 10;
+}
+
+function computeMultipliers(d) {
+  return {
+    d: d,
+    hpMult: Math.min(5.0, 1.0 + d * 0.016),
+    dmgMult: Math.min(3.0, 1.0 + d * 0.008),
+    speedAdd: Math.min(0.1, d * 0.0008),
+    kbAdd: Math.min(0.5, d * 0.002),
+    projMult: Math.min(2.0, 1.0 + d * 0.008),
+    explMult: Math.min(1.75, 1.0 + d * 0.003)
+  };
+}
+
+function isScalableHostile(entity) {
+  if (!entity || !entity.isAlive() || entity.player) return false;
+  if (!(entity instanceof DS_Mob) || !(entity instanceof DS_Enemy)) return false;
+  if (entity instanceof DS_Tamable && entity.getOwnerUUID && entity.getOwnerUUID() !== null) return false;
+  const typeId = String(entity.type);
+  if (DIFF_BLACKLIST[typeId]) return false;
+  return true;
+}
+
+function setAttrModifier(entity, attrKey, uuid, name, value, op) {
+  const attr = entity.getAttribute(attrKey);
+  if (!attr) return;
+  if (attr.getModifier(uuid) !== null) {
+    attr.removeModifier(uuid);
+  }
+  if (value > 0.000001) {
+    attr.addPermanentModifier(new DS_AttributeModifier(uuid, name, value, op));
+  }
+}
+
+function applyDifficultyToEntity(entity, d, isInitialSpawn) {
+  if (!isScalableHostile(entity)) return false;
+  const pdata = entity.persistentData;
+  const hadKey = pdata.contains('kovcheg_diff_applied');
+  if (hadKey) {
+    const prev = Number(pdata.getDouble('kovcheg_diff_applied'));
+    if (Math.abs(prev - d) < 0.001) return false;
+  }
+
+  const m = computeMultipliers(d);
+  const oldMax = Number(entity.maxHealth);
+  const oldHp = Number(entity.health);
+  const ratio = oldMax > 0 ? Math.min(1.0, Math.max(0.01, oldHp / oldMax)) : 1.0;
+
+  setAttrModifier(entity, DS_Attributes.MAX_HEALTH, DS_HP_UUID, 'kovcheg_diff_hp', m.hpMult - 1.0, DS_ModOp.MULTIPLY_TOTAL);
+  setAttrModifier(entity, DS_Attributes.ATTACK_DAMAGE, DS_DMG_UUID, 'kovcheg_diff_dmg', m.dmgMult - 1.0, DS_ModOp.MULTIPLY_TOTAL);
+  setAttrModifier(entity, DS_Attributes.MOVEMENT_SPEED, DS_SPD_UUID, 'kovcheg_diff_spd', m.speedAdd, DS_ModOp.ADDITION);
+  setAttrModifier(entity, DS_Attributes.KNOCKBACK_RESISTANCE, DS_KB_UUID, 'kovcheg_diff_kb', m.kbAdd, DS_ModOp.ADDITION);
+
+  pdata.putDouble('kovcheg_diff_applied', d);
+
+  const newMax = Number(entity.maxHealth);
+  if (isInitialSpawn || !hadKey) {
+    entity.setHealth(newMax);
+  } else {
+    entity.setHealth(Math.min(newMax, Math.max(1.0, newMax * ratio)));
+  }
+  return true;
+}
+
+function tryRollArmor(entity, d) {
+  if (d < 10.0) return;
+  const typeId = String(entity.type);
+  if (!ARMOR_ELIGIBLE[typeId]) return;
+  const pdata = entity.persistentData;
+  if (pdata.getBoolean('kovcheg_diff_armor_rolled')) return;
+  pdata.putBoolean('kovcheg_diff_armor_rolled', true);
+
+  const baseChance = Math.min(0.75, 0.10 + d * 0.003);
+  if (Math.random() > baseChance) return;
+
+  const addChance = 0.30;
+  const enchantChance = Math.min(0.70, 0.20 + d * 0.002);
+  const protLvl = d >= 200 ? 3 : (d >= 100 ? 2 : 1);
+
+  let mat = 'leather';
+  if (d >= 160) {
+    mat = (Math.random() < 0.35) ? 'diamond' : 'iron';
+  } else if (d >= 80) {
+    mat = 'iron';
+  } else if (d >= 40) {
+    mat = (Math.random() < 0.5) ? 'chainmail' : 'golden';
+  }
+
+  for (let i = 0; i < ARMOR_SLOTS.length; i++) {
+    if (i > 0 && Math.random() > addChance) continue;
+    const entry = ARMOR_SLOTS[i];
+    try {
+      const cur = entity.getItemBySlot(entry.slot);
+      if (!cur || cur.isEmpty()) {
+        const pieceMat = (mat === 'diamond' && i > 1) ? 'iron' : mat;
+        const stack = Item.of(`minecraft:${pieceMat}_${entry.suffix}`);
+        if (Math.random() < enchantChance) {
+          stack.enchant('minecraft:protection', protLvl);
+        }
+        entity.setItemSlot(entry.slot, stack);
+        entity.setDropChance(entry.slot, 0.0);
+      }
+    } catch (err) {
+      // Игнорируем возможные ошибки экипировки у нестандартных подтипов
+    }
+  }
+}
+
+function syncAllLoadedEntities(server, d) {
+  let updated = 0;
+  server.allLevels.forEach(lvl => {
+    lvl.entities.forEach(ent => {
+      if (isScalableHostile(ent)) {
+        if (applyDifficultyToEntity(ent, d, false)) {
+          updated++;
+        }
+      }
+    });
+  });
+  return updated;
+}
+
+EntityEvents.spawned(event => {
+  const ent = event.entity;
+  const srv = event.server;
+  if (!srv || !isScalableHostile(ent)) return;
+
+  const d = getWorldDifficulty(srv);
+  applyDifficultyToEntity(ent, d, true);
+  tryRollArmor(ent, d);
+
+  // Повторная синхронизация через 1 тик, чтобы корректно состыковаться с boss_balance.js
+  srv.scheduleInTicks(1, () => {
+    if (ent && ent.isAlive()) {
+      const curD = getWorldDifficulty(srv);
+      applyDifficultyToEntity(ent, curD, true);
+      ent.setHealth(ent.maxHealth);
+    }
+  });
+});
+
+ServerEvents.tick(event => {
+  const srv = event.server;
+  if (!srv || srv.tickCount % 200 !== 0) return;
+
+  const d = getWorldDifficulty(srv);
+  const sdata = srv.persistentData;
+  const prevD = sdata.contains('kovcheg_difficulty') ? Number(sdata.getDouble('kovcheg_difficulty')) : -1.0;
+
+  if (Math.abs(prevD - d) >= 0.05) {
+    sdata.putDouble('kovcheg_difficulty', d);
+    syncAllLoadedEntities(srv, d);
+  }
+});
+
+ServerEvents.commandRegistry(event => {
+  const { commands: Commands } = event;
+  event.register(
+    Commands.literal('kovcheg_diff')
+      .then(
+        Commands.literal('info').executes(ctx => {
+          const srv = ctx.source.server;
+          const dayTime = getWorldDayTime(srv);
+          const day = (dayTime / 24000).toFixed(2);
+          const d = getWorldDifficulty(srv);
+          const m = computeMultipliers(d);
+          ctx.source.sendSuccess(
+            Text.of(
+              `[KovchegDiff] day=${day} (dayTime=${dayTime}) d=${d.toFixed(1)}/250.0 | ` +
+              `HP x${m.hpMult.toFixed(3)} | DMG x${m.dmgMult.toFixed(3)} | ` +
+              `SPD +${m.speedAdd.toFixed(4)} | KB +${m.kbAdd.toFixed(3)} | ` +
+              `Proj x${m.projMult.toFixed(3)} | Expl x${m.explMult.toFixed(3)}`
+            ),
+            false
+          );
+          return 1;
+        })
+      )
+      .then(
+        Commands.literal('sync')
+          .requires(src => src.hasPermission(2))
+          .executes(ctx => {
+            const srv = ctx.source.server;
+            const d = getWorldDifficulty(srv);
+            srv.persistentData.putDouble('kovcheg_difficulty', d);
+            const cnt = syncAllLoadedEntities(srv, d);
+            ctx.source.sendSuccess(
+              Text.of(`[KovchegDiff] Synced d=${d.toFixed(1)} across ${cnt} loaded hostile entities.`),
+              true
+            );
+            return 1;
+          })
+      )
+      .then(
+        Commands.literal('test')
+          .requires(src => src.hasPermission(2))
+          .executes(ctx => {
+            var dsSrv = ctx.source.server;
+            var ow = dsSrv.overworld();
+            var origTime = getWorldDayTime(dsSrv);
+            var spawned = [];
+            var passed = 0;
+            var total = 0;
+
+            function check(label, cond, details) {
+              total++;
+              if (cond) {
+                passed++;
+                console.info('[KovchegDiffTest] OK: ' + label + ' (' + details + ')');
+              } else {
+                console.error('[KovchegDiffTest] FAIL: ' + label + ' (' + details + ')');
+              }
+            }
+
+            function setDayTimeSafe(ticks) {
+              if (typeof ow.setDayTime === 'function') {
+                ow.setDayTime(ticks);
+              } else {
+                dsSrv.runCommandSilent('time set ' + ticks);
+              }
+            }
+
+            function spawnAt(id, x, y, z) {
+              var e = ow.createEntity(id);
+              if (typeof e.setPosition === 'function') {
+                e.setPosition(x, y, z);
+              } else if (typeof e.setPos === 'function') {
+                e.setPos(x, y, z);
+              }
+              if (typeof e.spawn === 'function') {
+                e.spawn();
+              } else {
+                ow.addFreshEntity(e);
+              }
+              spawned.push(e);
+              return e;
+            }
+
+            try {
+              // 1. День 0 (базовые значения)
+              setDayTimeSafe(0);
+              var dsD0 = getWorldDifficulty(dsSrv);
+              var dsZ0 = spawnAt('minecraft:zombie', 10, 80, 10);
+              applyDifficultyToEntity(dsZ0, dsD0, true);
+              var dsZ0Hp = Number(dsZ0.maxHealth);
+              var dsZ0Dmg = Number(dsZ0.getAttributeValue(DS_Attributes.ATTACK_DAMAGE));
+              check('Day 0 zombie HP=20, DMG=3', Math.abs(dsZ0Hp - 20.0) < 0.01 && Math.abs(dsZ0Dmg - 3.0) < 0.01, 'd=' + dsD0 + ', hp=' + dsZ0Hp + ', dmg=' + dsZ0Dmg);
+
+              // 2. День 250 (/time add эквивалент -> dayTime = 6 000 000)
+              setDayTimeSafe(6000000);
+              var dsD250 = getWorldDifficulty(dsSrv);
+              var dsZ250 = spawnAt('minecraft:zombie', 12, 80, 10);
+              applyDifficultyToEntity(dsZ250, dsD250, true);
+              var dsZ250Hp = Number(dsZ250.maxHealth);
+              var dsZ250Dmg = Number(dsZ250.getAttributeValue(DS_Attributes.ATTACK_DAMAGE));
+              var dsZ250SpdMod = dsZ250.getAttribute(DS_Attributes.MOVEMENT_SPEED).getModifier(DS_SPD_UUID);
+              var dsZ250KbMod = dsZ250.getAttribute(DS_Attributes.KNOCKBACK_RESISTANCE).getModifier(DS_KB_UUID);
+              check(
+                'Day 250 zombie HP=100 (x5), DMG=9 (x3), SPD+0.1, KB+0.5',
+                dsD250 === 250.0 && Math.abs(dsZ250Hp - 100.0) < 0.01 && Math.abs(dsZ250Dmg - 9.0) < 0.01 &&
+                dsZ250SpdMod !== null && Math.abs(Number(dsZ250SpdMod.getAmount()) - 0.1) < 0.0001 &&
+                dsZ250KbMod !== null && Math.abs(Number(dsZ250KbMod.getAmount()) - 0.5) < 0.0001,
+                'd=' + dsD250 + ', hp=' + dsZ250Hp + ', dmg=' + dsZ250Dmg
+              );
+
+              // 3. Повторное применение не дублирует множитель
+              applyDifficultyToEntity(dsZ250, dsD250, false);
+              applyDifficultyToEntity(dsZ250, dsD250, false);
+              dsZ250.persistentData.putDouble('kovcheg_diff_applied', 100.0);
+              applyDifficultyToEntity(dsZ250, dsD250, false);
+              var dsZ250HpAfter = Number(dsZ250.maxHealth);
+              var dsZ250DmgAfter = Number(dsZ250.getAttributeValue(DS_Attributes.ATTACK_DAMAGE));
+              check('No duplicate multiplier on re-apply', Math.abs(dsZ250HpAfter - 100.0) < 0.01 && Math.abs(dsZ250DmgAfter - 9.0) < 0.01, 'hp=' + dsZ250HpAfter + ', dmg=' + dsZ250DmgAfter);
+
+              // 4. Живой апгрейд зомби дня 0 -> день 250
+              applyDifficultyToEntity(dsZ0, dsD250, false);
+              var dsZ0UpHp = Number(dsZ0.maxHealth);
+              check('Live entity upgrade Day 0 -> Day 250 HP=100', Math.abs(dsZ0UpHp - 100.0) < 0.01, 'hp=' + dsZ0UpHp);
+
+              // 5. Исключения (корова и sculkhorde:sculk_guardian)
+              var dsCow = spawnAt('minecraft:cow', 14, 80, 10);
+              var dsGuard = spawnAt('sculkhorde:sculk_guardian', 16, 80, 10);
+              applyDifficultyToEntity(dsCow, dsD250, true);
+              applyDifficultyToEntity(dsGuard, dsD250, true);
+              check(
+                'Blacklisted cow & sculk_guardian untouched',
+                !dsCow.persistentData.contains('kovcheg_diff_applied') && !dsGuard.persistentData.contains('kovcheg_diff_applied'),
+                'cow=' + dsCow.persistentData.contains('kovcheg_diff_applied') + ', guard=' + dsGuard.persistentData.contains('kovcheg_diff_applied')
+              );
+
+              // 6. Совместимость с boss_balance.js (sculkhorde:angel_of_reaping)
+              var dsAngel = spawnAt('sculkhorde:angel_of_reaping', 18, 80, 10);
+              applyDifficultyToEntity(dsAngel, dsD250, true);
+              var dsAngelHpAttr = dsAngel.getAttribute(DS_Attributes.MAX_HEALTH);
+              var dsHasBossMod = dsAngelHpAttr.getModifier(DS_UUID.fromString('a1b2c3d4-1111-4000-8000-000000000001')) !== null;
+              var dsHasDiffMod = dsAngelHpAttr.getModifier(DS_HP_UUID) !== null;
+              check('Boss compatibility (angel_of_reaping has both modifiers)', dsHasBossMod && dsHasDiffMod, 'bossMod=' + dsHasBossMod + ', diffMod=' + dsHasDiffMod + ', maxHp=' + dsAngel.maxHealth);
+            } catch (err) {
+              console.error('[KovchegDiffTest] EXCEPTION: ' + err);
+              ctx.source.sendFailure(Text.of('[KovchegDiffTest] EXCEPTION: ' + err));
+            } finally {
+              for (let i = 0; i < spawned.length; i++) {
+                try { spawned[i].discard(); } catch (e) {}
+              }
+              setDayTimeSafe(origTime);
+            }
+
+            const summary = `[KovchegDiffTest] PASS ${passed}/${total}`;
+            console.info(summary);
+            ctx.source.sendSuccess(Text.of(summary), false);
+            return (passed === total) ? 1 : 0;
+          })
+      )
+  );
+});
