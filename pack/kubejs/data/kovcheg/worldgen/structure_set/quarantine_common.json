@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "kovcheg:quarantine_checkpoint",
+      "weight": 3
+    },
+    {
+      "structure": "kovcheg:abandoned_convoy",
+      "weight": 3
+    },
+    {
+      "structure": "kovcheg:watchtower",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 8,
+    "salt": 17420931
+  }
+}

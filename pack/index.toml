@@ -161,6 +161,38 @@ file = "kubejs/assets/kubejs/textures/item/radar_scanner_t4.png"
 hash = "6cb222aa15fe9c583a05f57e70d5a20e5514273b5cff259a17495ab7e83a2752"
 
 [[files]]
+file = "kubejs/data/kovcheg/loot_tables/chests/quarantine_medical.json"
+hash = "49e49bc8910d5d9b80361d9b4ef0beb970669b785df362bb36cb08d4ea4e1af1"
+
+[[files]]
+file = "kubejs/data/kovcheg/loot_tables/chests/quarantine_military.json"
+hash = "748e450d9dd6003bda7ffb12ed3ad3e455d10ab1a6a314583df0e2dbdecc386a"
+
+[[files]]
+file = "kubejs/data/kovcheg/loot_tables/chests/quarantine_supply.json"
+hash = "181b1d6a2b28f9f35c1118f5b3f51e70062ea55623dd713f9610bba7d8e91f56"
+
+[[files]]
+file = "kubejs/data/kovcheg/structures/abandoned_convoy.nbt"
+hash = "93a4f0054ce70a4e3c1fa6c09d9b3c6154deb484172fa16a445fa9f700a0f537"
+
+[[files]]
+file = "kubejs/data/kovcheg/structures/field_hospital.nbt"
+hash = "2cd7a70859a4b58102fe6b5e669ab48610a9dd899ace85cc449ba66d170858f4"
+
+[[files]]
+file = "kubejs/data/kovcheg/structures/field_lab.nbt"
+hash = "2d8d113bd6afc0994bb383d6d01767a5773b55b7e93bfd6cc387ffa7d3df01f5"
+
+[[files]]
+file = "kubejs/data/kovcheg/structures/quarantine_checkpoint.nbt"
+hash = "ed5fdb11367cfe78e4aadc2da82a3aed66ee79979a004184f30ea59a9ac22bd5"
+
+[[files]]
+file = "kubejs/data/kovcheg/structures/ruined_warehouse.nbt"
+hash = "ab478cda76ef27cd27e039e9c0341c98f624aa689f7c1b9f63f3b8e9bd45776f"
+
+[[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_v3a.nbt"
 hash = "7fb3279d91aa2392b30b2fae009dd587f36648399505a8de970e972fa346cee3"
 
@@ -203,6 +235,70 @@ hash = "50e057f863aa4773c5bf9e2a3f48adc17c03c62a42549646c115535057927b8e"
 [[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_wreck.nbt"
 hash = "50e057f863aa4773c5bf9e2a3f48adc17c03c62a42549646c115535057927b8e"
+
+[[files]]
+file = "kubejs/data/kovcheg/structures/watchtower.nbt"
+hash = "82f56965d03342768c5e6300fd5d560f80c77779c4cd932f210b6dba0ff99ebf"
+
+[[files]]
+file = "kubejs/data/kovcheg/tags/worldgen/biome/has_quarantine_poi.json"
+hash = "0035bb9142d99f2aafe1f041731397891a3a4ab72580144b2f98245206251117"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/structure/abandoned_convoy.json"
+hash = "684e534f883eb8bae22b9e44e090fbb38b5a0d4ca8cfdfa17cec9c6e06c295ab"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/structure/field_hospital.json"
+hash = "494cee8e2d3d5deb0712dc266652de6beae3a46def2ebf83648be9ea0ca6ed72"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/structure/field_lab.json"
+hash = "fe8ed275efe9143e30c95e2b01a154546045b7635cb33e0c2031b1a18e6682aa"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/structure/quarantine_checkpoint.json"
+hash = "ee2cfbbdb5eec0ecb39248c28787c60347ec0d7c7ffdda2c4b7d884a75a1c52f"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/structure/ruined_warehouse.json"
+hash = "c029e41a0f4ca2823193ea482dced1348fc5cd07d94dcddb5a404e7cc44bd89f"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/structure/watchtower.json"
+hash = "1b9dde82e233106573b6ebf797353f4a5d70b364dfceda045bae128123e9c405"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/structure_set/quarantine_common.json"
+hash = "09dd7d52c3da193e1fbdf991af6ce0ec854575cdcc48824c9f6898ef8c8ab5a2"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/structure_set/quarantine_major.json"
+hash = "cf2cbbdebf3258e9f255ff73316ab86c72155be3143d201f4fd078aa0a3f6f14"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/template_pool/abandoned_convoy.json"
+hash = "5e7cecc7166699156026c412feb20fa73352eb58df879e6ba66c37c1fb53dda8"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/template_pool/field_hospital.json"
+hash = "91118e230bd86bf9b5df5a5913d8121260e9c2d387f663620a6fd4c32e2630a5"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/template_pool/field_lab.json"
+hash = "890133a386900d7ad7577c5e263f1e71c354c9c64d3492de6dbbc7aed74811c3"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/template_pool/quarantine_checkpoint.json"
+hash = "d50e0c7e96eb66c048ac9ae2f063a51dd20a1bbd3d2e4cd828fde4dadd54c5c7"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/template_pool/ruined_warehouse.json"
+hash = "1ae0b90b4f673582dd0a3b9da63fb8d2f7f210ee68221f755ba5b0e7f715347a"
+
+[[files]]
+file = "kubejs/data/kovcheg/worldgen/template_pool/watchtower.json"
+hash = "103d67e562d6fc4a781f88c27c56a36b6669abd4747b9ab1358b5f8b08b004ec"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_industry.js"
@@ -421,6 +517,11 @@ hash = "5c53b040991be07f2fffd63943bfbb9b6a570a0141b8632f6f01063d06067d3f"
 metafile = true
 
 [[files]]
+file = "mods/explorify.pw.toml"
+hash = "133a8fa53146424351e19d604b1d47a100797a3361b8cb3c2ee8971ee84f63b4"
+metafile = true
+
+[[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "902bac905b93271f02bd0951a22bac06a3da24f5c237fcaeb469e14a7679e508"
 metafile = true
@@ -631,6 +732,16 @@ hash = "0be4976227df8e261fd362889bf8e85b93e224d1b1c3cd2a11b73a9de3b64083"
 metafile = true
 
 [[files]]
+file = "mods/structory-towers.pw.toml"
+hash = "2d5fddc37293f33e8967e4687a69fb98126a8c4f79194547d1ab6e2941007910"
+metafile = true
+
+[[files]]
+file = "mods/structory.pw.toml"
+hash = "d0b06ed3c01796837223764708bafdc354ca271083f29700aa2de1c5e1b4ff89"
+metafile = true
+
+[[files]]
 file = "mods/tacz-turrets.pw.toml"
 hash = "cb64da5f6af3142dabf598826c70a33f448c250d39feedcde11d41254a702165"
 metafile = true
@@ -678,6 +789,26 @@ metafile = true
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
 hash = "5290b1a5c4624ba20a080385052eb55cfdc42170dfc5cd5aeecd570115d5f947"
+metafile = true
+
+[[files]]
+file = "mods/yungs-api.pw.toml"
+hash = "152c6732da180e958fb29f492bae2e468d4dfd423ce4d3d0d31ef31c2eec6c61"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-dungeons.pw.toml"
+hash = "3b896ddf7389ad7d403b354cd94966c65f4989c9675ec245681b5c78d5208317"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-mineshafts.pw.toml"
+hash = "4ce517d9069d08501f48e928692dc2f4617980683a2c4521f22c1ec538f34dcc"
+metafile = true
+
+[[files]]
+file = "mods/yungs-bridges.pw.toml"
+hash = "2c40cfe9099281acc57efa8d168dc685fd739cc067afce92c8d4a0697a00b67a"
 metafile = true
 
 [[files]]

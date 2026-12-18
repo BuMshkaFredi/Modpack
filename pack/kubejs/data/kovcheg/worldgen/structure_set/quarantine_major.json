@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "kovcheg:field_lab",
+      "weight": 2
+    },
+    {
+      "structure": "kovcheg:ruined_warehouse",
+      "weight": 2
+    },
+    {
+      "structure": "kovcheg:field_hospital",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 14,
+    "salt": 88310472
+  }
+}

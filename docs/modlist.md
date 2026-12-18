@@ -1,4 +1,4 @@
-# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 80 модов: 79 клиент, 65 сервер)
+# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 87 модов: 86 клиент, 72 сервер)
 
 **Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
 **Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **78 JAR**). Ни один мод не потребовал отката — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
@@ -143,8 +143,15 @@
 | 79 | **Simple Backups** | `1.20.1-3.1.24` (`SimpleBackups-1.20.1-3.1.24.jar`) | `simple-backups` (`fzSKSXVK`) | `server` | Автобэкапы мира на сервере (раз в 45 мин, хранить 8 копий, `noPlayerBackups = false`); на клиент не ставится |
 | 80 | **Chisel Reborn** | `forge-1.20.1-2.0.0` (`chisel-forge-2.0.0+mc1.20.1.jar`) | `chisel-reborn` (`4KWv7wbN`) | `both` | Декоративные металлические и индустриальные блоки (`plates/rivets/vents/gears/space/spaceblack`); требует `cryonicconfig`, `architectury-api` |
 | 81 | **Cryonic Config** | `forge-1.20.1-1.0.0` (`cryonicconfig-forge-1.0.0+mc1.20.1.jar`) | `cryonicconfig` (`oEhQIkOs`) | `both` | Обязательная библиотека *Chisel Reborn* (`MIT`) |
+| 82 | **Structory** | `1.3.5` (`Structory_1.20.x_v1.3.5.jar`) | `structory` (`aKCwCJlY`) | `both` | Руины, лагеря, кладбища, развалины (Вариант A, см. [world-structures.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/world-structures.md)) |
+| 83 | **Structory: Towers** | `1.0.7` (`Structory_Towers_1.20.x_v1.0.7.jar`) | `structory-towers` (`j3FONRYr`) | `both` | Сторожевые и заброшенные башни по биомам |
+| 84 | **Explorify** | `v1.6.6` (`Explorify v1.6.6.mod.jar`) | `explorify` (`HSfsxuTo`) | `both` | Небольшие придорожные руины и данжи |
+| 85 | **YUNG's API** | `1.20-Forge-4.0.6` (`YungsApi-1.20-Forge-4.0.6.jar`) | `yungs-api` (`Ua7DFN59`) | `both` | Обязательная библиотека серии *YUNG's* |
+| 86 | **YUNG's Better Mineshafts** | `1.20-Forge-4.0.4` (`YungsBetterMineshafts-1.20-Forge-4.0.4.jar`) | `yungs-better-mineshafts` (`HjmxVlSr`) | `both` | Переработанные подземные шахты |
+| 87 | **YUNG's Bridges** | `1.20-Forge-4.0.3` (`YungsBridges-1.20-Forge-4.0.3.jar`) | `yungs-bridges` (`Ht4BfYp6`) | `both` | Мосты через реки и ущелья |
+| 88 | **YUNG's Better Dungeons** | `1.20-Forge-4.0.4` (`YungsBetterDungeons-1.20-Forge-4.0.4.jar`) | `yungs-better-dungeons` (`o1C1Dkj5`) | `both` | Переработанные подземные данжи |
 
 ### Сводка разделения клиент / сервер (`0.7.0-stage8`)
-- **Всего в `pack/mods/`:** `81` мод (`65 both`, `15 client`, `1 server`) + `1` шейдерпак (`side = "client"`).
-- **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `80` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
-- **Выделенный сервер (`server/build_server.py`):** `66` модов (`65 both` + `Simple Backups`). Полная таблица «мод → клиент/сервер» и правила исключения: [stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md).
+- **Всего в `pack/mods/`:** `87` модов (`71 both`, `15 client`, `1 server`; `Improved Mobs` + `TenshiLib` заменены на `Epic Siege Mod`) + `1` шейдерпак (`side = "client"`).
+- **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `86` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
+- **Выделенный сервер (`server/build_server.py`):** `72` мода (`71 both` + `Simple Backups`). Полная таблица «мод → клиент/сервер» и правила исключения: [stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md).
