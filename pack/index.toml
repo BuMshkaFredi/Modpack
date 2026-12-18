@@ -26,7 +26,7 @@ hash = "3947eabd93d501d073e63d1551f05d1cb74333249924c666640da7614c5bb52a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_fortress_and_airship.snbt"
-hash = "02ac28785febe66fc1620e151d5960ea1933d4aaf6948727b53fd5576d2bb49a"
+hash = "619ef9050eaf8096334732e030aed68670f4888613f93bf0a2b7d414ca088204"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_escalation_and_otherside.snbt"
@@ -77,6 +77,10 @@ file = "defaultconfigs/securitycraft-server.toml"
 hash = "91a9c142a5a77de6319f04df39d5f970c55a3f584ef8790902d275009168dece"
 
 [[files]]
+file = "kubejs/data/kovcheg/structures/thunderhawk_wreck.nbt"
+hash = "68efbfa88a7907b97ee08660305cc7df4096318e70b6701bfb9f7b761b445adf"
+
+[[files]]
 file = "kubejs/server_scripts/ammo_industry.js"
 hash = "abe602d1e07e7dcf2ca9b79456829131d20c86d0a973d3dbcb3bdc4ab0614ebf"
 
@@ -123,6 +127,10 @@ hash = "8ae683a6559ca0b8a917f40343828ce5d655bd43054cfaa3e50c7b175dbff7b2"
 [[files]]
 file = "kubejs/server_scripts/tags_and_protection.js"
 hash = "12f63146e69128b160688c6f7c162fea9955ec88543e85576abed888ba5b7535"
+
+[[files]]
+file = "kubejs/server_scripts/thunderhawk_spawn.js"
+hash = "13e9b45ac681c5ac05f4363be3a8226eb1d9cb89c00d8fc35e2e82c1ff09c5e3"
 
 [[files]]
 file = "kubejs/startup_scripts/medblock_items.js"

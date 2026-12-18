@@ -1,3 +1,4 @@
 pack/** text eol=lf
 *.sh text eol=lf
 *.bat text eol=crlf
+*.nbt binary

@@ -19,4 +19,5 @@ pack/mods/*.jar
 pack/.packwiz-cache/
 
 # Локальные портативные инструменты (Prism Launcher, Temurin JDK 17, smoke-test сервер)
-tools/
+tools/*
+!tools/thunderhawk/
