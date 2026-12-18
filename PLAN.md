@@ -362,7 +362,7 @@ flowchart TD
 
 ---
 
-## Этап 8. Упаковка, серверная сборка и распространение на двух игроков
+## Этап 8. Упаковка, серверная сборка и распространение на двух игроков — ⏸ Технически реализован (`0.7.0-stage8`), D7 и живой кооп-прогон с Глебом ожидают владельца
 
 ### Точки принятия решений владельцем
 - **D7 (хостинг):**
@@ -373,17 +373,18 @@ flowchart TD
   - либо экспорт готового `.mrpack` из *Prism Launcher* и отправка архива Глебу.
 
 ### Конкретные действия
-1. **Разделение клиент/сервер:**
-   - Составить серверный набор модов, исключив строго клиентские моды (*Oculus*, *Embeddium*, *Dynamic Lights*, *True Darkness*, *Sound Physics Remastered*, *Presence Footsteps*, *AmbientSounds*, *AppleSkin*, *Mouse Tweaks*, *Controlling* и т.д.).
-   - Добавить на сервер *Simple Backups* (автобэкапы мира каждые 30–60 минут, хранить последние 5–10 копий — **обязательная страховка** при игре с физикой *VS2* и заразой!).
-2. **Подготовка конфигурации сервера:**
-   - В `server.properties`: `difficulty=hard` (или `normal` — с *Improved Mobs* и заразой даже `normal` ощущается жёстко), `allow-flight=true` (**обязательно**, иначе античит кикнет при полёте на корабле *VS2*!), `view-distance=10`, `simulation-distance=8`, `max-tick-time=120000` (чтобы сервер не убивал себя при долгой генерации пещер *Alex's Caves*).
-   - Проверить перенос всех папок на сервер: `mods/`, `config/`, `defaultconfigs/`, `kubejs/`, `config/tacz/custom/kovcheg_balance/`.
-   - Настроить JVM-аргументы запуска сервера (Java 17, **8–9 ГБ RAM**, G1GC / флаги Aikar).
-3. **Сборка клиентского пакета для Глеба:**
-   - Включить в клиентский пакет: список модов, все `config/`, `kubejs/`, `config/tacz/custom/kovcheg_balance/`, пресет шейдера и `options.txt` (только базовые настройки, не перезаписывая управление при обновлениях!).
-   - Если используется *Packwiz* — прописать в настройках инстанса Prism Launcher pre-launch команду автообновления из вашего GitHub-репозитория (или выдать Глебу один готовый `.mrpack` файл на импорт в Prism).
-4. **Премьерный прогон (Smoke-test вдвоём, 30–60 минут):**
+1. **Разделение клиент/сервер — ✅ выполнено (`0.7.0-stage8`):**
+   - Составлен серверный набор из **64** модов (единый источник `pack/`, сборщик [server/build_server.py](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/server/build_server.py)), исключены **15** строго клиентских модов (*Oculus*, *Embeddium*, *RyoamicLights*, *True Darkness*, *Sound Physics Remastered*, *Presence Footsteps*, *AmbientSounds*, *AppleSkin*, *Mouse Tweaks*, *Controlling*, *Better Advancements*, *Entity Culling* и их клиентские библиотеки) и клиентские конфиги. Полная таблица: [stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md).
+   - На сервер добавлен *Simple Backups* `1.20.1-3.1.24` (`side = "server"`, автобэкап каждые **45 минут**, хранить **8 копий**, `noPlayerBackups = false` в [simplebackups-common.toml](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/config/simplebackups-common.toml)) — **обязательная страховка** при игре с физикой *VS2* и заразой.
+2. **Подготовка конфигурации сервера — ✅ выполнено и проверено реальным запуском (`tools/server-smoke.log`):**
+   - В [server/server.properties](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/server/server.properties): `difficulty=hard`, `allow-flight=true` (**обязательно**, иначе античит кикнет при полёте на корабле *VS2*!), `view-distance=10`, `simulation-distance=8`, `max-tick-time=120000`, `online-mode=true`, [server/eula.txt](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/server/eula.txt) (`eula=true`).
+   - Настроен перенос всех папок из `pack/` на сервер: `mods/`, `config/`, `defaultconfigs/`, `kubejs/`, `tacz/zz_kovcheg_balance/`.
+   - Настроены JVM-аргументы запуска сервера (Java 17, **8–9 ГБ RAM**, G1GC / флаги Aikar в [server/user_jvm_args.txt](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/server/user_jvm_args.txt), скрипты [server/run.bat](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/server/run.bat) и [server/run.sh](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/server/run.sh)).
+   - Выделенный сервер `Forge 47.4.0` запущен локально (`Done (6.929s)!`, `0` крашей, `0` ошибок KubeJS, `6 chapters / 58 quests` FTB Quests, `20.0 TPS`, рабочий бэкап `Simple Backups`).
+3. **Сборка клиентского пакета для Глеба — ✅ выполнено (`dist/` + `docs/gleb-install.md`):**
+   - В `pack/` включены: манифест `78` клиентских модов, `config/`, `defaultconfigs/`, `kubejs/`, `tacz/zz_kovcheg_balance/`, пресет шейдера `ComplementaryReimagined_r5.10.1.zip.txt`; `options.txt` не включается, чтобы не перезаписывать управление при обновлениях.
+   - Оформлены шаблоны [dist/](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/dist/README.md) (`mmc-pack.json`, `instance.cfg.template` с pre-launch командой *Packwiz* и заглушкой GitHub URL, `install-bootstrap.ps1`), инструкция [gleb-install.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/gleb-install.md) (вкл. запасной экспорт `.mrpack`) и проверена установка `packwiz-installer-bootstrap` в тестовом инстансе Prism (`245/245` файлов).
+4. **Премьерный прогон (Smoke-test вдвоём, 30–60 минут) — ⏳ ожидает владельца и Глеба (после выбора D7 и публикации на GitHub):**
    - Оба игрока подключаются к реальному серверу, создают *FTB Team*, проверяют квестбук, крафтят тестовый предмет, запускают короткий вылет на корабле и проверяют пинг, звук, тьму и «Медблок» (1 тестовая смерть + аптечка).
    - После успешного теста сгенерировать **чистый боевой мир** с автобэкапами и начать кампанию!
 
@@ -418,4 +419,5 @@ flowchart TD
 - **Этап 0** и **Этап 1** (`0.1.0-slice`, стресс-тест `2026-12-17` в `Kovcheg-Test-Arena`) **завершены с вердиктом `GO`** ([отчёт](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stress-test-report-2026-12-17.md), [чек-лист](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stress-test-checklist.md)).
 - **Этапы 2–7 (`0.6.0-stage7-wip`):** реализованы технически (индустрия, баланс А1/Б1, боссы *Aquamirae*/*Alex's Caves*/*Deeper & Darker*, 4-тировый радар, Медблок **D6=А**, аудит лута Этапа 4, **6 глав FTB Quests (`58` квестов + `10` лор-книг)**, клиентский атмосферный пак **Этапа 7 (`78` модов)** с шейдером *Complementary Reimagined `r5.10.1`*, мрачным пресетом и *True Darkness* «чуть мягче»). Серверное 60-секундное профилирование *Spark* под рейдом пройдено (`20.0 TPS`, `0.4/0.7/1.0/4.3 мс`, `https://spark.lucko.me/sA7QsuFTSG`). **Требуется живая приёмка:** кооп-тест Этапов 2–6 на новом мире + клиентская проверка FPS и визуала шейдеров (*Oculus + VS2 + TaCZ + Alex's Caves*).
 - **Раунд 2 — Нативный рейд и воздушный десант (`2026-12-18`, мир `Kovcheg-NativeRaid`):** проверены нативные `RaidEvent` (4 волны × 30 мобов по `300 с`, ПВО-перехват разведчика за `44–55 с`, ядро `5/5`, турели `6→1`, `20.0 TPS`) и `GhastDeploymentEvent` (`TACZ Turrets` сбили `SculkGhastEntity` на `Y=193.9` за `56` патр., `0` капсул; без ПВО сброшено `6× sculk_metamorphosis_pod`). Выявленный P0-баг в [horde_director.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/horde_director.js) (`/shd raid` не существует в *Sculk Horde 0.12.7*) **исправлен и верифицирован** переводом `triggerHordeRaid` на нативный Java API `RaidEvent` (`/kovcheg_horde test_raid` → `WAVE_ACTIVE`). По решению владельца реализованы Вариант Б (пропуск `SCOUTING` → `RAID_INITIALIZATION` с `maxWaves=10`) и **форс-прорыв при запечатанной базе** (§7.7 [basedefense-report.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/basedefense-report.md): при провале `RAID_INITIALIZATION` из-за дверей/рва рейд запускается в `24–36` бл от базы, `19.99 / 20.0 TPS`). Проведено `20` живых тестов проходимости `BlockSearcher` (§7.6 [basedefense-report.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/basedefense-report.md)) и подготовлен полный гайд по очищению заражения [infection-cleansing.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/infection-cleansing.md).
-- **Следующий шаг:** пакетная живая приёмка Этапов 2–7 на новом мире (кооп FTB Teams, боссы, клиентский FPS и визуал шейдеров) и переход к Этапу 8 (выбор хостинга **D7** и сборка серверного/клиентского пакета).
+- **Этап 8 (`0.7.0-stage8`, инфраструктура сервера и дистрибуции):** технически подготовлен и проверен ([stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md), [gleb-install.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/gleb-install.md)). Выделенный сервер (`64` мода, `Simple Backups` раз в 45 мин / 8 копий, Java 17 + Aikar 8–9 ГБ) прошёл реальный запуск (`Done (6.929s)!`, `0` ошибок KubeJS, `6/58` FTB Quests, `20.0 TPS`, рабочий бэкап `8,0 MB`), а клиентский пакет `Packwiz` (`78` модов + шейдер) проверен в тестовом инстансе `Kovcheg-Test-Packwiz` (`245/245`).
+- **Следующий шаг:** принять решение **D7** (выделенный хостинг/ПК vs запасной LAN), заменить плейсхолдер GitHub URL в `dist/` и `docs/gleb-install.md` после пуша, и провести пакетный живой кооп-прогон вдвоём (Этапы 2–8) перед стартом боевого мира.

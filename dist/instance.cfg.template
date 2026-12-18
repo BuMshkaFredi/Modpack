@@ -1,0 +1,10 @@
+[General]
+InstanceType=OneSix
+name=Kovcheg v Karantine
+iconKey=default
+ConfigVersion=1.3
+MinMemAlloc=4096
+MaxMemAlloc=8192
+OverrideMemory=true
+OverrideCommands=true
+PreLaunchCommand="\"$INST_JAVA\" -jar \"$INST_MC_DIR/packwiz-installer-bootstrap.jar\" https://raw.githubusercontent.com/<GITHUB_OWNER>/<GITHUB_REPO>/main/pack/pack.toml"

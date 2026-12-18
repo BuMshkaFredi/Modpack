@@ -1,14 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = ".packwizignore"
-hash = "f1e814280f8cdc43bf2afabeee1c8e1e66e57e41e2eb83a62da31d5177857502"
-
-[[files]]
-file = "README.md"
-hash = "b929b3d9232e2394abaafa3531656e1810609b87782664eb7e45bd57d4833ca0"
-
-[[files]]
 file = "config/apotheosis/adventure.cfg"
 hash = "b63f1c73c028014127ca85b2485c4f6102a6fcef274e8f3219bdc0256d9f6d2e"
 
@@ -26,27 +18,27 @@ hash = "c8aaec62d634cc777e004b41d4d58f4c8ad35ef7f34d34e9c4e8aafbbf950e20"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/00_quarantine_protocol.snbt"
-hash = "492e41672eb2cda8b399ee5924d0adbb03f800e3e8f49af5d7918e47c5dee9e7"
+hash = "f2f5e4e3187c2e44e361c82c305d3a9785905d18e77ad78ecab3e93a1324056f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_quarantine_foundation.snbt"
-hash = "7848436b5c25cdadce119a6066f61b6f379b7edda8a86c24a88b67b0e84b2ac2"
+hash = "3947eabd93d501d073e63d1551f05d1cb74333249924c666640da7614c5bb52a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_fortress_and_airship.snbt"
-hash = "7c61af9757fcf1636551c879c3aeb6cc2baa4f959c10829f4de19b6a02188cdc"
+hash = "02ac28785febe66fc1620e151d5960ea1933d4aaf6948727b53fd5576d2bb49a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_escalation_and_otherside.snbt"
-hash = "2db8df5d027425e8c668af6f43637d5cd6a112ea899a916e959f214abc8c180d"
+hash = "37393996a6729c10a374ff9d4df1166f69c9a2dbfa996ac90a7b7471cd5621b6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_total_war.snbt"
-hash = "7cd3297b5e0ac250050e6b2b3b2627cb33e079eb5ff4a75160556719dc74289c"
+hash = "f8427532c1e0940018db82865e47173a46a1eb31f67fb3622a01678f31c7ac0d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_gravemind_finale.snbt"
-hash = "34a89f07ac77d1a3edb191f8475f10b70064a3af2f0242d99fe0002c92fd20ca"
+hash = "d2b8c86dbb4fc430413ca1957b6bb9c5e1506f1beafb8c6ab9798ecb6e3ec1b0"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -54,7 +46,7 @@ hash = "f23169c213b6ef3be5db9ad02afe7ab0264a822138fe8e3614b3c58e2d752c5f"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
-hash = "ae240ffc3425281d11b85861c84a2b6a0e81949344023f817443dde574fe4eed"
+hash = "3d7857bc57aeb9322d816751534e88959e7d830611212c9c9ef200c1804eb748"
 
 [[files]]
 file = "config/oculus.properties"
@@ -65,12 +57,16 @@ file = "config/sculkhorde_config.toml"
 hash = "c8f76cd7388f576986cddccaedc4b57bcecd08044a9b403dfec4ec606d8dd7e5"
 
 [[files]]
+file = "config/simplebackups-common.toml"
+hash = "6af4751a7c5556097bd8397e13f1155e3aaf2fca2ebd6e8a2a1c63cdda959c18"
+
+[[files]]
 file = "config/tacz_turrets-common.toml"
-hash = "88aedaa1bf2ce1885f29effaea575a748a7f8b0c89b692de755683ae3b1a7f9c"
+hash = "1bb0e864830451dfa1d995d36f3993164ad006a8c6fddd682fd1737d678f288f"
 
 [[files]]
 file = "defaultconfigs/ftbchunks-world.snbt"
-hash = "3a3490bf541c66f14cadae8e0a96d90b93605c679e17b4c046b5c5c7cd8ae3cd"
+hash = "a7ce331fd8fe9e4f8b537853d5966ff6968ea9c10a4377893df7e002702653e0"
 
 [[files]]
 file = "defaultconfigs/sculkhorde_config.toml"
@@ -78,7 +74,7 @@ hash = "072c48e596c06f360755a0f480f6a4493126d1d875279fa6b09078b9262cb365"
 
 [[files]]
 file = "defaultconfigs/securitycraft-server.toml"
-hash = "95ba3da671429c2e596c59b641983991cd22771774621ad817b1dfe4bbd1e1c5"
+hash = "91a9c142a5a77de6319f04df39d5f970c55a3f584ef8790902d275009168dece"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_industry.js"
@@ -142,37 +138,37 @@ hash = "3e1e253dbbdc1e5241c63071090cf2da4e9d04ca1ba6fa85e93febfa23eac36f"
 
 [[files]]
 file = "mods/ai-improvements.pw.toml"
-hash = "ce8ee00131f296fedd9a4e99434650b72a71240379d3df311d8274cf6438e0d1"
+hash = "a2c8b09b27514ebbf069afb6b28e5adb643c333dda0668b118e54bd949910ec5"
 metafile = true
 
 [[files]]
 file = "mods/alexs-caves.pw.toml"
-hash = "97c7bb52f05ded32ce64a4c9df083d59e0d17943bba28b213edfd341f10a6ae9"
+hash = "0cbc4b2c6b58b7a94f030ae84f18057e5dc78a17bad429f40b8884926a6ab233"
 metafile = true
 
 [[files]]
 file = "mods/ambientsounds.pw.toml"
-hash = "e43abf4c3d3c78235148f5e7ead533cac11e12c98327bf542bdeea3be2df722a"
+hash = "c0148946bfd16c961be6592a048726d15cceb04d0de33d121f121d3c959dc4e2"
 metafile = true
 
 [[files]]
 file = "mods/apotheosis.pw.toml"
-hash = "6943993659fd2b5e14fa35963fd2bb80c8717ec906ff726586b29102efdf960a"
+hash = "9879628ffc31444830369bca2acb00ce0bde37a092ac2ee3f53447b28a6f6f04"
 metafile = true
 
 [[files]]
 file = "mods/apothic-attributes.pw.toml"
-hash = "7d00e89a114df44a68585293d9375fdcd70fd2c5c28af87dd340376f9cafff18"
+hash = "1dc9e1a184ade4918dad17ef20de026053c841bd5a50f122fb783bb3f9185b89"
 metafile = true
 
 [[files]]
 file = "mods/appleskin.pw.toml"
-hash = "da797ae9c5ae9ff26a8d54262e1b54be209acd63a38d0e97d00a8a01cb72c9e7"
+hash = "e6f41277fe8e850cee0d1e9e554f54312a67206fc9b45eeac9905cc55c03e5ee"
 metafile = true
 
 [[files]]
 file = "mods/aquamirae.pw.toml"
-hash = "c3adff382466195af8f3a1a4d44efa485036da6813a534d3493fbf3bda89e982"
+hash = "a7fd2f5b6c173e0a6fe5aa0e49dbd7cb39821b052cee6441898ad58b6a1170a0"
 metafile = true
 
 [[files]]
@@ -182,67 +178,67 @@ metafile = true
 
 [[files]]
 file = "mods/artifacts.pw.toml"
-hash = "626732aa0020f1f5ae812b3f2be81a599e5138ff764b8cb2055e00ca8824d505"
+hash = "f2cfd748f6563a086f3194561b54e02728d26d1d53584fbb5ca0901baa4c229e"
 metafile = true
 
 [[files]]
 file = "mods/better-advancements.pw.toml"
-hash = "6c1eb3b0f1b0eef9f2bd8daafd9bee1ae4db53824700ddc18db38fcc4ca6041a"
+hash = "23fdf44b148ca550c78d1125d24ed0a6c04b0d47a3c391d0b9a1567a50ffd58a"
 metafile = true
 
 [[files]]
 file = "mods/better-combat.pw.toml"
-hash = "55de0e4189b0dff4e449658f14c6cd73499e0dfcb2d7095ae38445aba99faab7"
+hash = "52b4f29eb4a4392ef085617292842dc9fc84d86c318da5ce470b24eab77f6bdc"
 metafile = true
 
 [[files]]
 file = "mods/citadel.pw.toml"
-hash = "ddce444854aa66a1faaaac512fd40dccaa30c62d05677e1d9c7f8b9cd9524f1c"
+hash = "c7ac7f84731a0ca1fefb3491c3f65c2767afd4be207e094fcb65c4cea99c9549"
 metafile = true
 
 [[files]]
 file = "mods/cloth-config.pw.toml"
-hash = "7c15aeb87280169cb666628495e329c46560da1bfae3c1159cb3986841114aea"
+hash = "053abf86370543c8a257205ee12332db38ab0d856782cd7cbd7193d4a2974d06"
 metafile = true
 
 [[files]]
 file = "mods/clumps.pw.toml"
-hash = "1339de8f4cab5df9d953ce0bc0bc07b5a35e7aba65fb92191539b98eb40fbf8e"
+hash = "903352ffbd84d4b95fed905893f4715d9c3f88ec9fff6fb06f6e359e0b839dc3"
 metafile = true
 
 [[files]]
 file = "mods/codechicken-lib.pw.toml"
-hash = "870f85090007904f1950f994099e5214337840fc1b9e6f44b78d3efb750cf128"
+hash = "5d5049e9d4a886b2fa84215fc2bd8a38a8e0c0395c2e753d92907e4a30888d2a"
 metafile = true
 
 [[files]]
 file = "mods/cofh-core.pw.toml"
-hash = "ac620d0295f8b7188860a5600bfb5858123bc4f82308d386b0517fd07276c0bd"
+hash = "2851d6afaaef7a6295ad252746fd4d200e96f7e85c24f11dca9be06ad221b41b"
 metafile = true
 
 [[files]]
 file = "mods/construction-wand.pw.toml"
-hash = "e5d249d789a4a40f139d84e526b0c445529ad99d647cc5a5de39a23d23400848"
+hash = "f0a3b2a75840024a3dfc03dc073b20e61aa41cf939cef2698308029a5f870c35"
 metafile = true
 
 [[files]]
 file = "mods/controlling.pw.toml"
-hash = "ae0a3a2ada91088822989239b896b1ab0e4b870537bdcf46b2c7c0a5eea46e1f"
+hash = "4063abe583282834b2f78e3b3e6b9ee4d231a680f74c020e405a4ef196f21ee4"
 metafile = true
 
 [[files]]
 file = "mods/creativecore.pw.toml"
-hash = "9b9a3ee86d95c354a27c6b75a7ac6303e5784966b9cd8e38430f2f9d7a2c2079"
+hash = "a66d95294e89450cda9b824b03ed92e9b72376aeb6190adeb17d9752a7ee7653"
 metafile = true
 
 [[files]]
 file = "mods/curios.pw.toml"
-hash = "0c36aaee77acc61474ca5b509e18c09dae3a6a28766134d8b7ac6150dc3bb9e8"
+hash = "9eefd607e0d54ec444e798ccdeede1a09a3939440bd1e11c11b84c07a5134be2"
 metafile = true
 
 [[files]]
 file = "mods/deeperdarker.pw.toml"
-hash = "5e86d34887cab92c3a394f2ab4248ea04fa517dc45361c40c2f9ca0423aa71b1"
+hash = "eb60f70cc84efa111a51c35311a44ae352b3b9c98ec7ba4e64595ae627e33006"
 metafile = true
 
 [[files]]
@@ -252,12 +248,12 @@ metafile = true
 
 [[files]]
 file = "mods/ender-storage.pw.toml"
-hash = "5f44d91bb4d9da56a63ba0ab734be534d97a356c54931ea98a737bb36509ca7b"
+hash = "3f4594bfb481b9a2c6ed86e7449039477658be2301ae06b463c02fc4930947d2"
 metafile = true
 
 [[files]]
 file = "mods/entityculling.pw.toml"
-hash = "b8be914495e1a2ea7d27915a5803300ae4c3085c5db4a82886447ead49b565ef"
+hash = "0b1fe390c21461432aa4fbd4a7f861b6d7c9c53d5f1797aec3b6ed31c9c58472"
 metafile = true
 
 [[files]]
@@ -267,37 +263,37 @@ metafile = true
 
 [[files]]
 file = "mods/ferrite-core.pw.toml"
-hash = "3b026ffc2963974cc8252d83e91587b5ac357ab2b59eb1e77e74e82eb3d635d6"
+hash = "902bac905b93271f02bd0951a22bac06a3da24f5c237fcaeb469e14a7679e508"
 metafile = true
 
 [[files]]
 file = "mods/fragmentum.pw.toml"
-hash = "15633de78b0906b567d6212cdeb7010f6e876cdae66317b45cefc1660e09706a"
+hash = "30fdfebd69586a1ccad63720bf885341977de93b75624088175e3006dcf0950b"
 metafile = true
 
 [[files]]
 file = "mods/ftb-chunks.pw.toml"
-hash = "4b7a63f4f4f200e59f057e4be257e2bf57340eadb37758f8200407cccff992b5"
+hash = "8f44dfd36ea248f7612fd216137a8211c6fa399e4478ac0dd5dcded6475d04e5"
 metafile = true
 
 [[files]]
 file = "mods/ftb-library.pw.toml"
-hash = "3869d78ca7354c5376dfe7456ccc0dfb60c6a4126ff695d166e1449d0032139c"
+hash = "fca2018997cbe58996a9af5b721ed01bf26b5d4332cb768664c11057a9b55d36"
 metafile = true
 
 [[files]]
 file = "mods/ftb-quests.pw.toml"
-hash = "cd666690997ef1714691a20c260480627575b5628346254350873c3d2a139ab6"
+hash = "3662a34d6ca7b1a10fc4675c29fc41ad9551b9fee70595cdd686e0fa300eb30c"
 metafile = true
 
 [[files]]
 file = "mods/ftb-teams.pw.toml"
-hash = "691f03ccbd725ac5ad4114eed566eacb36ecf0f0921b89a9938038fda5e0b515"
+hash = "4f9cc79f3fc356e12efd6d623b07c445bb7827328e7b6ae6a02f7bbe04a50269"
 metafile = true
 
 [[files]]
 file = "mods/fzzy-config.pw.toml"
-hash = "8217085146b47512256c492211ad1108c60204ea2f728683b21112ebb03a0df2"
+hash = "dd18fd6bae21df582b4fffc3dd18a4972e783a859c0295e5ea8582a6617dceb5"
 metafile = true
 
 [[files]]
@@ -312,17 +308,17 @@ metafile = true
 
 [[files]]
 file = "mods/in-control.pw.toml"
-hash = "e5734232028f01d212f79a6b6f9bb948c53b902a9b9a3a02f4e82b2e6389e212"
+hash = "0fc381c21255dd798502f3ed441c78f06fda470bd04f3af6bb4009ef8617d63a"
 metafile = true
 
 [[files]]
 file = "mods/item-filters.pw.toml"
-hash = "6f0a65c7e37bcf83f4b897daf02f249ad2fbcac89ddf53aa41e6520a1b77481b"
+hash = "ee7e97e4dd67901cfbd353fd04f647d6f45eff7ea4ebe02f5e10aa5c9e783b93"
 metafile = true
 
 [[files]]
 file = "mods/jade.pw.toml"
-hash = "02430a331d1dc0c8dc5821b772bdbb56a2bf7e169f276166a59ba79a99e9f3d0"
+hash = "c4f7ed51a3ae247dbc909e59c6d2faf35a8b6989325ff984fed82d1c652be9c3"
 metafile = true
 
 [[files]]
@@ -337,12 +333,12 @@ metafile = true
 
 [[files]]
 file = "mods/kubejs.pw.toml"
-hash = "645ac59bea5dbfa39e5c34c1e278d4e10b6bb08f3fc90b0572c5c08cc193495c"
+hash = "9ec37ad87c0c174bdafe7d52fc98f96b83aaef0ad42ae59e196655d3d784f31f"
 metafile = true
 
 [[files]]
 file = "mods/lootjs.pw.toml"
-hash = "98366b18f27436ffa24d589eece3f4d4d0e3ec4e29aebd609ae823d3f18aa1bf"
+hash = "3e33e0b6b8e3344678161758972264b069d8dbed72ae2ac3791843aa661bde5b"
 metafile = true
 
 [[files]]
@@ -352,42 +348,42 @@ metafile = true
 
 [[files]]
 file = "mods/modernfix.pw.toml"
-hash = "33afbaa8785745c0e835a568de04e3e840409cc062d102d6b77e4f2b65edfd9c"
+hash = "e816f935027e4cfec653bb7428bf268bb29addda04f4a868a9df33b38d29b2d1"
 metafile = true
 
 [[files]]
 file = "mods/mouse-tweaks.pw.toml"
-hash = "919300e0236bdad52e6951ab20a6d2b529af3614d9ccfe491c2b44dfe39f6daf"
+hash = "679fa8f3b49b9ed3fbcb29d6ccdb99bce465faa01f9cec000464ac8d4fbe134f"
 metafile = true
 
 [[files]]
 file = "mods/obsidianui.pw.toml"
-hash = "9cf8d81ecbaa711a3507b0e97cf3da1e9d5fed11715d54fc61d073e3d1f057b8"
+hash = "fba2939765b7b4fdeaf0f01589ab562c806859ba10924c2dc2a9cdb8b05852b2"
 metafile = true
 
 [[files]]
 file = "mods/oculus.pw.toml"
-hash = "ea0949d24e6f1861d818def09246e20302a2ac2fa6038aa2089eea3567588956"
+hash = "f83b253ca6a8e6f2f847952704da0e1fb00e65cbb10b7c9cb15d1a1780618da0"
 metafile = true
 
 [[files]]
 file = "mods/patchouli.pw.toml"
-hash = "408bf5ebc6210026d0bc3ae6606d497b0ba635d8c1c37becbd4fffce51cea304"
+hash = "2242b76f7c4ee6d7f396a2d1380bee615d78408d00bff5cca38e4df777b18dc5"
 metafile = true
 
 [[files]]
 file = "mods/placebo.pw.toml"
-hash = "96a1bb3cca9dd78c763b0f88a28b48563992580d634840b4b4b79c1eacb9b3c4"
+hash = "969078b157cd783f7c38ac33407abc4f532c244c973d52810d559f02be06db90"
 metafile = true
 
 [[files]]
 file = "mods/playeranimator.pw.toml"
-hash = "aefb7caf7025ca19c5a701703155197ad62de258b1fccd214aa46c757f83779c"
+hash = "765987a78e5d8c782d0da2de99998b43b5907d6c41347d3804045ad109e4a586"
 metafile = true
 
 [[files]]
 file = "mods/presence-footsteps-forge.pw.toml"
-hash = "bf4480f07debe89216d2cddcc959ddafc121b0a05698ddcc23a911f6a269484d"
+hash = "54936963c5dd1d34a4b6539fedd9200e4520ebb1a78d55fd55448b6a99955630"
 metafile = true
 
 [[files]]
@@ -397,22 +393,22 @@ metafile = true
 
 [[files]]
 file = "mods/relics-mod.pw.toml"
-hash = "211362c77448d6d2bf3cb93b34503869fb747942fbd362740731405f361da668"
+hash = "0e268e1e7bee1258a7bdb9f9920a62f99b61fac3cc2aacabf0c8ab907420a28c"
 metafile = true
 
 [[files]]
 file = "mods/rhino.pw.toml"
-hash = "3426d4f4061466c7379b0f7f76a2bb2a582ce8362e07ea9412b9a69bb9e0c339"
+hash = "5b92406160d9ea8a61ddf111caaecb7f6283678e2c40b08b72dce3eeaf20dc96"
 metafile = true
 
 [[files]]
 file = "mods/rsinfinitybooster.pw.toml"
-hash = "e1ce030ebe6fd78243ece0514c7f68634150a0f16c5bd0935978e7c5902f527e"
+hash = "bafdc8992c8870391ff61e8adc9ebe06bd0862c93f4620a3977673624ee03426"
 metafile = true
 
 [[files]]
 file = "mods/ryoamiclights.pw.toml"
-hash = "5f627751330496f457dbb9bc25b5b119b2c0b918787edf78a94446b100937f6d"
+hash = "eb3e0a0e6ce67ec6164900d16a1ad9a6b72b5a3dcae42ef66a5ba2b75f8ececc"
 metafile = true
 
 [[files]]
@@ -422,52 +418,57 @@ metafile = true
 
 [[files]]
 file = "mods/searchables.pw.toml"
-hash = "b453964c97825e80e139bcbac6c61f6b2bbddd1a2a898b807499e12b55e19c98"
+hash = "b8c7497acbf4890b4609b6b20de7affdd3482fc99af975d9ff6b29c075e1d8a7"
 metafile = true
 
 [[files]]
 file = "mods/security-craft.pw.toml"
-hash = "40cc155aa37f15d344888543215507a292577ed6f9318df7ff8a50a60f8a1715"
+hash = "e0d0d32c780841642264e3cdb5b3b9fb23a21a97f55f0cd30c250638b4ab8c43"
 metafile = true
 
 [[files]]
 file = "mods/shatterbyte-lib.pw.toml"
-hash = "4d056d3dcae21fe58ad63870328eb75465d3baf9113afa291f2983c14a2ec3d8"
+hash = "cf7a74f1dc2b92c23430582584f52ed813e989ca924df89b7c80e47abed59fbc"
+metafile = true
+
+[[files]]
+file = "mods/simple-backups.pw.toml"
+hash = "3543f749de0ee25c381abe2ad5b6f23fe7e3c72f1375907a2927214670244795"
 metafile = true
 
 [[files]]
 file = "mods/simple-night-vision-goggles.pw.toml"
-hash = "4e5644b738660e1f545c3835fe7ab95ab3bc3cfab2018702cc28275c994b8bae"
+hash = "26a0a649053a5d9df66f78d19fd62e9898a324290947e00aa3b81810b8bddd1d"
 metafile = true
 
 [[files]]
 file = "mods/simply-swords.pw.toml"
-hash = "b0d709c52ee662abfaad68d3350ed8bd1fdefcdaaee23ffb73943238c6f00fe9"
+hash = "29068859ba1ef7215264705703de009d57730c059ad963ec5d54bedfa65c5861"
 metafile = true
 
 [[files]]
 file = "mods/simply-tooltips.pw.toml"
-hash = "2ec5bb57d5f677e997907e8901c67f4bd0c880889d9c999dc1c8e530a1d4114e"
+hash = "ea509d33d41d755192ff201ccc5bd4c8e9afd9975867558aae674b7de2992568"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-backpacks.pw.toml"
-hash = "a275d64beb2d445d14e048d7dba67dc745b8c123f76db6a3ad6360a84df84e78"
+hash = "86a8342a11a6d7a0d5333ea6a2c80ff3d6aafc61ac4c950ba8313f950f74bf42"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-core.pw.toml"
-hash = "eaa3cda9d57257ec7bad59f466e2f02d1fc7b06231511c992e2c814d4f3d2d87"
+hash = "be28847a25d31cddc4bf0ab97d1495178e91c15b2c713f8cd365f60ca450fd0d"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-storage.pw.toml"
-hash = "f984be07cc1defd5a00dcfeab03df381da8689e718928065f7edb5ad0f512513"
+hash = "c8905e18986496fe07c28732e44b3d9fe678e9e3cf636fbbcc6db4fb967dd8fa"
 metafile = true
 
 [[files]]
 file = "mods/sound-physics-remastered.pw.toml"
-hash = "f3e549c9bf475158e3a631abf1cbcec1bcdb2009ea69e9640c2b4956228d0ad7"
+hash = "aa662713661e95a7fdd6bd4fc3bb8231a615dc144b7825fde504355dc0698a31"
 metafile = true
 
 [[files]]
@@ -487,22 +488,22 @@ metafile = true
 
 [[files]]
 file = "mods/thermal-core.pw.toml"
-hash = "db16d927ad0e098a2aa521d12726ab2c41729a87e402ed47d95f0c8d31bde953"
+hash = "a4e4278cc50dc3d006c416fc664252359bcaaa5e6ddfdeb50e5c39bcc7fed620"
 metafile = true
 
 [[files]]
 file = "mods/thermal-dynamics.pw.toml"
-hash = "f04522329f9dc4f534274dfadc36ac43b83717756bd3e22993e2b1f1fbe84917"
+hash = "b09197b44ec72d27d10aae73a731314993a7e5b5137c247256c79b1a4128048b"
 metafile = true
 
 [[files]]
 file = "mods/thermal-expansion.pw.toml"
-hash = "ffa83320ff1d9554d599e11af3d3561999ae33421b7216b811b0ba08313ccdb4"
+hash = "21ef66049ba994e620e34e2fab8e99ca27ceef5882f76dbd6c31afed66de89c4"
 metafile = true
 
 [[files]]
 file = "mods/thermal-foundation.pw.toml"
-hash = "54bad387768ddf110b98efc74a504a57e3a20f8faa787e27160d2ade6fb84ee3"
+hash = "876d11fe425ab32015927d63b35fa99b0cc24623916b4ba1951958c8fde5aacd"
 metafile = true
 
 [[files]]
@@ -512,7 +513,7 @@ metafile = true
 
 [[files]]
 file = "mods/true-darkness-biomes.pw.toml"
-hash = "a741926b247fec0cf8814d730ae6eb0fe067d70d35288ff4a88c6df6810151c9"
+hash = "9e1f88d0839d4d87024a043044dbc147b45c59d66424fc3fced223a9773c3fdf"
 metafile = true
 
 [[files]]
@@ -522,12 +523,12 @@ metafile = true
 
 [[files]]
 file = "mods/xaeros-minimap.pw.toml"
-hash = "586ccdb28192160579dfe91528a9e53562b4a47b5b659df95456388d9f08f480"
+hash = "7f87fe777d2f09bf5f19f06dc69b60023bc8caf34cba74ab6b62005cf184b348"
 metafile = true
 
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
-hash = "dffcfe9761e2bf7b766759e52ab802a35deb7d45b5688a5d6ce403024c980d81"
+hash = "5290b1a5c4624ba20a080385052eb55cfdc42170dfc5cd5aeecd570115d5f947"
 metafile = true
 
 [[files]]
@@ -536,525 +537,525 @@ hash = "6ff3c640b9e5f8b25504d02cc75ec4fa79cedf07aeffbde3561816d52c640a77"
 
 [[files]]
 file = "shaderpacks/complementary-reimagined.pw.toml"
-hash = "a8367ce789d61bda7d6fde6b75061d4044670bd34f1cf9b9f079c9bca7c9d924"
+hash = "49a78441f92ca290d17cbbb288c96e058f5cf34950b459eef79f92d002d7b80a"
 metafile = true
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/assets/tacz/gunpack_info.json"
-hash = "bbf14c8a10ddfbbc0bd6e554b53ae5a41d5c68c76b558d402d8c085d91db7508"
+hash = "5efb451adfe87644f37b66ba33899fcc1095d48bcc907db0231aa3e69f7bb666"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ai_awp_data.json"
-hash = "b4dafa39365288bc16f63f96f6d68bd32f05d5d82104a4997bb1e18d8ba3c995"
+hash = "dc46a6d12af5aee4c1e8cc84474f199c5bb326edcb5c2bd97a78995d8e25f6ce"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ak12_data.json"
-hash = "8b773dc02a2af20e3bb64651d3d0a2034e59cb10b275ff0dc026415756294ab7"
+hash = "af8df78c69516c0493a19d12842f98f75d108521300e4667a5cf30c1951ced75"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ak47_data.json"
-hash = "d1d86ba24c89f931ecd5d9c74a146471bcc97f5967703064cd85c2cbf777fb7e"
+hash = "dc2fad90cd677fd490983d9e788f65939d9e5ded4e71f16af895b7172608ce08"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ak74m_data.json"
-hash = "b1329bb37657bfb06ed37db6f65cdcd96e733be1cdc722b29e69ff78aff01f38"
+hash = "b25cb046cb71f283fb1ffec1c04dabf3c12d54a167b97de134f9ec18e48b865f"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/aug_data.json"
-hash = "1e31af9f17cc3c43f50169ef2d95b3a43b112f52b9616db39b0fd019416a40cc"
+hash = "4afa78719b062f5162fd8809953ab1d2b774afeb8a66dc95b14e91455ad541b8"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/db_long_data.json"
-hash = "53a81a04908dee6ccaf67ba50f52136347aae926bd2799aabede00036f0dcdba"
+hash = "8e4949fa94dd079becbdce0bc543f807b26b3cdfa07c0d99e78bdd2295bea525"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/db_short_data.json"
-hash = "d83492f73fb554bb910f7bae09b48bb1a653177cae2ff2a90936440794c4c396"
+hash = "983a956c19ae7bf570dd2994469a18757a15454826583efb228012957d943c9a"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/fn_fal_data.json"
-hash = "003313cafd32ebd05eaf9496bc79f7e89a44e033c7141a2788abc3e00f7c2506"
+hash = "030686c9f63fc7a6edadba0bf87b3ca91c3de47768605e9f19a08f69ec9746e7"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/g36k_data.json"
-hash = "57cc949afe51862f98e480b7c595dc62c8bd485bbeff4e3c6223f88590b31705"
+hash = "86975524e0251eb8f067ac695ff5028c71420b068f4739b72686bb5c99d58893"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/hk416d_data.json"
-hash = "607475d8fa050fc1eb2a874550dd1636b73db2d24ee9b1ccf0e236050d6148f8"
+hash = "58554ef191d43d7e993a4414888dbeca2d198cbb7ffaa68789dd46a6303a615c"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/hk_g3_data.json"
-hash = "0a484b9a8c1e3c8edce1593e653940ff1431efe46c1f838c6319d09980dd5f9d"
+hash = "c86183de9bf0940e45fd185fead90c88828972a20a87bea17f26c641d76f1ba3"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/hm50b_data.json"
-hash = "ca5ccdc6c06d2730634b9ad14d6dd8247cbe050e9736b7cde0271c8521f4ec60"
+hash = "782c56bc82d358da538b868b2d25985ba124e4576d909ecb4d2b8c9dbbe2913f"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m1014_data.json"
-hash = "60a74da2923f57c1257e2dc68d5df282e169f0087ae6dbcd3166eeffc45e9253"
+hash = "3039d92065c00586055f498601e402d95cdff2cc0275175536395ea6b9ee0d96"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m107_data.json"
-hash = "34225a9cc6860506483be46848dccd555d29cfd6ce6012f128f38a11ba77d135"
+hash = "01de347b6064a3620bf0a18da8ac2142f108b291bea84e5bc3d9daf9a027a371"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m16a4_data.json"
-hash = "16e24cdcfba3b0213bb149b0f8f570587154906694ec008354b95cc68b747123"
+hash = "7ee2d641d7782d2c475c298ddcc3c751b3c33bac2a28829ffe9fc815136f8e1d"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m1897_data.json"
-hash = "5be387bf8351dd3aea506c76c8418a947be5634573248cdf89b6aa582587c308"
+hash = "1bc559fc10f68fba4a64c2f2b1a856852c4014655d51c8c332d874bc4d720235"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m249_data.json"
-hash = "6ad0f7939d42c266dd3baebc4d8bce3f3b49096d677e40c7028fcff206956a82"
+hash = "88da52ef62dc00621ec5a758c717a32545584bbac363c9b29e9e78406b17c333"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m4a1_data.json"
-hash = "83c3cf184c9f547782c5bae8e939bbe807a87ae9839c39a0b71aaa57935a8c69"
+hash = "059feceb40b4f09b79bcce0b0bea34bfeea0499e631a4f42c2c3c98ee5b6a1b9"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m870_data.json"
-hash = "fbc93cc40e2f78ca9ec6e9ad868a652b7962b8a57fecbcb1421cd32c7e316eec"
+hash = "2ebf79bfb6b40681a83a5662ec4b8b4583c062f63a86464a72c78ea16b5a1f72"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/m95_data.json"
-hash = "0092be03788a155779366cd566ac66240343252efced7662c91f95932e47166c"
+hash = "bead2d3fa6cc03dee7f4614a7664c49edb35472c5b8c4a3867bcb70e3a3c3f96"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/mcx_spear_lt_data.json"
-hash = "3ce0d90e4b50e0f8e38e4c2b99f352fc2173dcab0c00115d17d0f31f49498050"
+hash = "05ef240a0c3d2fed081d10310c35f80126c38c92c9d0e5d6ade89860f8ffbe18"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/minigun_data.json"
-hash = "0452b2436ce67c4c717bac8e90fa1f615e14be6fbf800ab4a52d7f0a0a6e07a0"
+hash = "814969d1a5e4f33c6fba9eaab0102a56aac325c543fd59040003ed0e88b4bfe1"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/mk18_data.json"
-hash = "75b1b72b075bec6745fd6c8f8f22841403b8d9a22b3af7fdf809b2f23e331aa8"
+hash = "a28986b6b1d4c55d734f72ca5d1eb6b7b03d37ca8370c6d0554ed3b0b080d4bf"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/mrad_data.json"
-hash = "cdc8054b439bf19da19329817e3ee9305d0703068111cc383667996781092c0b"
+hash = "3eedfad323ddc332a9f7007d520f50042b961b710d2108f4b5e486d03b085110"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/qbz_191_data.json"
-hash = "ff5aab4aeb721dfc91cc7052c87a1f8fc28197779ee5a396101850b5e5a072b2"
+hash = "cc5721aaf4146033f824cb9ab2cefc80748253d3beaa70c85d9d781ccbb5ba46"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/qbz_95_data.json"
-hash = "37fb857c485d36a2f7b61d2f86041d0da536df8f2d9395b4ec17f41cb9d89f7c"
+hash = "359b01ab6b9805d9a004315aa1abeb700946d618d6b75fe5bfa3578ee04ad118"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/rpk_data.json"
-hash = "ec95a612e450ace51259d67df8f9d616e3c9fb1df41ae98a55c4ae776e697936"
+hash = "8194c9bf1d7c0c77b0d33e3ef9a8a2c039f1be9b6bd952e56bc6fa01ab35691d"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/scar_h_data.json"
-hash = "170a53ec20cf0d76f7f51a667f910708b14cb4f9bbe4ad5042e727637d999732"
+hash = "c2165a89766a313b3a3add8716e836daf6e39bbaf1bd234cb1033985483840b2"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/scar_l_data.json"
-hash = "d2c5c684c4200ebe2cb9b11ea64e6042d248729e44cfa893816db229354fa116"
+hash = "85edf7d3dc128334fc74f57661c32f6550e7f157deccb1a1324b5df570bef8f5"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/spas_12_data.json"
-hash = "276453d09565f4ac6bc734dd5227b0d655ea5cdd273c3be2bd7d7b6b0630b154"
+hash = "8931b75e1557a5c5b1d5ff3bbf5d3d59af5d775adbd91604d521bd3b7d39759f"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/springfield1873_data.json"
-hash = "469735661c20c67caa7e7dcaf91f35bab48dd8b79a1b762fa1c5e748d1c0fda9"
+hash = "3bc6e8ddcc85ed364e62d9b042689ae7eb86bf87769f6b8eb7fc679c36ab0abd"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/taurus500_data.json"
-hash = "d1d8a505e80705246f1d41fac36a749b4a97ccf6f53ced94c2c574544670f847"
+hash = "ac1ff49bc522fdd4b22e65b5cce42f71d194778d94a7ac892bae1c1b973a1b91"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/urgi_data.json"
-hash = "49fadf89f8c7e04ffc2929822eff0f797730adc5b96ae224f48e7893e029c47b"
+hash = "8f91f6927761ac42c3589e75132135842b4e12fdc767896ba36a9e4584cd8694"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/12g.json"
-hash = "07b30751074f241cc76dcecfd8f3e9f5b6b7617ffc54ae164908e86c23e7e8a4"
+hash = "238b6f850df1ff00fdbdfabe630c7f7c5068dc4fd7cce3297691da7155a69978"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/22wmr.json"
-hash = "29fa28b4147ddab23db6606309907e02b2817f7ac4f34030a2f30f5e49b8ce57"
+hash = "f7d35d7a617f9765cce96289a1fd568fe3eb7e317aec78d9e1b882a82def5f2c"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/300blk.json"
-hash = "bcc7f0985047e3cc7025751a01a4e36fa9a2026c8ee6f2cd0581cd627221c274"
+hash = "8c52788e57cb28dea55139fa315454c28ce21b230deb8ebe10021c4673c93425"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/308.json"
-hash = "c1236594cc85ef0906540075f72dba0fd9e972234979579ba8a7a4d5c964e647"
+hash = "b78328fb283820d8c28c1dab22ac855feff996812c65749093829413a45bbe5d"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/30_06.json"
-hash = "42ef2833cb9a7bfc5d23a4d077a9e35fbe50fcf0dd7cbd237dbd62aaa7789a77"
+hash = "c36f149b985232d49f7ff3ceb5b8851951597111fb77500254badfa86857e2c4"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/338.json"
-hash = "ec8c1c14d03440f4a3eb64f93741a5910bb00adf6cd79c102dd7e92a4484066c"
+hash = "3ee5f2ef924f9e8d4eaf6be7cccdcb84ef36167b56f8c3b3656c1e7cd4f2a9d0"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/357mag.json"
-hash = "31555dc0fe96931b684069b451e27526faa62be9e175fadb1059895f3c482de8"
+hash = "e6e90d69af41ff4fc4ae8ecf431910609b8b552d57fd5553e435595185ba4abc"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/40mm.json"
-hash = "0f589bf4f5bbaf8ebc1e3273b3ff8b6fbefe2cfeeb6e57f7f05ec7a9f1807923"
+hash = "a89bb4809a7a03c7ce96e4d46cdb9fbf3198ab0dfc6a76ae60b2efe5e668e1a7"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/45_70.json"
-hash = "e0f6732563f2d699ec97efb46685e875f2d4a656b299ee8687cee4e96fad2abe"
+hash = "e27bc50bc89b22d2e4d44dfc6daaab8f3f3d11343d143eb25603cd8291d3bc4c"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/45acp.json"
-hash = "426561a554db352c1d3c389c2fa97ca829f8c34c05c9eb8a5d7a8c8cea016db8"
+hash = "a62d11870602076f00671beb119fa3cae465865785145204dd309bfb4a30ddd5"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/46x30.json"
-hash = "2ad241be5fb234812084b5d036d1339b064fd4e046aafc2e0322145cc7b3483f"
+hash = "4020378c41d28b8732480eae967a300b40409bf35fcbcbc91d1057e808858813"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/500mag.json"
-hash = "0fa81c32e9f38039cb5e2cfebe1b705d38b2eb6ab4362f6df9e3943a9a5d0e27"
+hash = "51c2b8727dcd2d8b9b8a4827559e3053da05bb6b6334cf63940c59c771c603cf"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/50ae.json"
-hash = "fb20f875867f88e9a44a4f631fd7e9b4161dab8e0d2a6660567cc7e8bf6d136d"
+hash = "bf2ad5577013a9af546dc577a49a0762b8fe48db46193739c2ccb8d46faeaeba"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/50bmg.json"
-hash = "b79ce3d0b3fd1ab6a13a09ca59ef2ffbecabd108b3fe4c57d9386b9a019a2039"
+hash = "996e1cd3f1e5a1777e38b612321374c496d166db145d318b7faa3fbc00d4e919"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/545x39.json"
-hash = "ea8621aa2476300f50a64cf455f87f558fc7fedcd4e051ecb1bea6d64cda15e2"
+hash = "bc96d6051dd1530e149047243818ec841c6ba8f69ccfe8ecd392dce59f2cb4c2"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/556x45.json"
-hash = "376f7a85bd0039dd98e843d320da13e934101ac7394a2db657448a4938b9400f"
+hash = "6169761b9575c5999dffca54d6bfb97f75789b128cfd9fc73ff86273c712660a"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/57x28.json"
-hash = "f3d3da81da4c8094af20ac80e743da45ee2876bfaca00aa71b05dbb2451c731c"
+hash = "1195c7a9b939a8e0950156a949073c30494c773893681fe73b4f9cc1413ae5d8"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/58x42.json"
-hash = "d00c8de7d7f6f71e4d3d5b1400b0591760d4c7784447ef28db671768e2cbfa60"
+hash = "d0fd1e2acb78827166ed78c20425d292ffd2602e54a795a000efbdb75172301c"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/68x51fury.json"
-hash = "634bc18216cfa5a6740035ac6e2dd0d43fbfdbeb92ea4bfaa7cc127520b5b87e"
+hash = "eef40cf8089007b5d0efc6babd62c674e5dd33bd9e0cf6ce564cd54702b041f9"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/762x25.json"
-hash = "438f3d6d4777cae530eb051868d9dec858a78998e9fa08540514a3fd2d779b90"
+hash = "c67b24d1755acb8d378b974e11312c3aeef74fc941c54b823f5dc38617932af4"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/762x39.json"
-hash = "4dfb8d4a6d57cd81ba850520581aa4d5a11b47cf6dad7909bea73fea9aca84cd"
+hash = "3fefdf23399e82b7defdf37160bd20826df6ffc54f8bccf67740ea664ddc9d49"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/762x54.json"
-hash = "e7ce9a24799e9a351157001fbea8181084509bf0b77025f94fd55b9df8f0c58f"
+hash = "40bedac5fafcb98578001659de7b2872613098354ced854bf331b2c8f6348b5b"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/792x57.json"
-hash = "062a7a9ce602298fd0ef8f0fecbb4c3d3d628e650cb51426bc702a8c52be345b"
+hash = "d7ac49f0f53287f096746d19bdf4346b7443ef549f9a13227e998ae918b6f8b1"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/9mm.json"
-hash = "4f9845db8c368dd377d63428f53661139e6906550486ca94d87bd4621a802a97"
+hash = "c19a21eaeb84bffe564c3b996b6fa89302fe79c37ed523c00588a1cbc5eb49fe"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/ammo/rpg_rocket.json"
-hash = "4fc4aaddc8f7bd84d9dfcd0c9baef362aeedb1671756edf24570830dc2315227"
+hash = "f5642f4215ec23d5830d0d5dee83b0c6745f8b7527096def57f9620557f36e37"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/aa12.json"
-hash = "877c2a711ff25f9635a3d23daaaf5e5f1ff7c268e48a0c30b1d41f9a0172ef19"
+hash = "1d22aa84abf02089d1f1d10b8955c1acae4e0b470a9bc3587871f0886dadb09b"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ai_awp.json"
-hash = "a8df8310bfa8e2e51cee7f088c1d6b2431abeadc0571d74f7f605d145c9ff4c0"
+hash = "b310247f65767c1b7111b050e46286bae33f253e384fefd94c224946f2e65a71"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ak12.json"
-hash = "bfcbeab8ab74cc20985c662b3ba34595f6704437ec8baf46abe081729c9a8aa3"
+hash = "d24ac0f9303d0e9a573a61bae287004ba3e65059f8e0269453b835c6656ecff6"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ak47.json"
-hash = "acbb44921c65051f3e88aa3e00bbafbfa8135c6722f4cd1c53514583d36b966c"
+hash = "c28c5fee78581bc9ca03dbcf80afced31512d15916a8fc85f8de61519b690786"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ak74m.json"
-hash = "5b5160af0806c0c5145e61b577ad9046fdeadc9f9678c5c04dee6acf31bbf4e7"
+hash = "65d681ec358444bf0cf308e58c8c9c6584c06423910b5d549b8dc54e4cd60d1f"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/aug.json"
-hash = "83488227d3f2b42e5fea1285f734abac6678ef03e4933be65ec750032a6e0e26"
+hash = "a5f6b3569053eac2e75bd35be273bfb47a45743fc2137ade8d7afc38174005fb"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/b93r.json"
-hash = "29aeaad9115fc150360b09578e3720d00e3c5a481d5d9dd291928cd2d11f8f95"
+hash = "5cc9c0cb785fa5f2157033c199ccb23bbbc81bb720a699e4ac86fe1f89cdb243"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/cz75.json"
-hash = "2132c4a67ec837788e97330618d0b20586eb5f5b243ec2aa5a3cf06edba8be92"
+hash = "f96670b5596f503f76b5340e0331b5f3f924697bfdee65e848ab585f6147de96"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/db_long.json"
-hash = "b482652413f2938785da3d0ec1c87b9327e2d4fa61c922f5e666b43ced21edcb"
+hash = "92b2c5cb853134bf34fd4590078ffccaad2a6fd3d32acedc0a5299aa7eb04e18"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/db_short.json"
-hash = "d9c09fa2bb7bd97ede133f516a6d342ccb8668a5dfc051d40e0ae29bf79bc01a"
+hash = "068ce2753b076aeaed83370c9328791aee97b6b4c61a95f632e04cd1c78f250b"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/deagle.json"
-hash = "f86c6743c7f6042af266c0e8f25cca8401c21e8f5e538796485c711949bec73a"
+hash = "6942fb6b67a8e2ffc3f84a00ee2ae6f1aa6193bfff917928d21eeb646e4ee72b"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/deagle_golden.json"
-hash = "f248216570d8a06a8f183c7b14ceb0d0031a4c49c1b73c87a32a2b1b6d25f9d7"
+hash = "6520958d17520ec237074de75f753b85e7feaa96ee7ee060ef3075a45489cab8"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/fn_evolys.json"
-hash = "fec6182c1289bed016040d7c96fa6a52631a79a4c0ef483c071b8ae91f88e028"
+hash = "9e6d773bfd917bdc8d267aab3b51373a464ce342979b3c66ed4c48a9eb38573f"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/fn_fal.json"
-hash = "b2496f2f07f7d83b49ce19e7368739f83c931a631e565f22a16a945fc32068bb"
+hash = "b10fc3f1e63c6a5fcd20a5340cf69b1a61179f0351637baf743eeebc144c5ca8"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/g36k.json"
-hash = "6bab14052b798d021da19b66d2dea22bd36743d456e17870994ebde4011fed4e"
+hash = "0fe5f72ed2806250b7d1f45b991e5d0f69a707a950d38adfe69e64c299b2ac4a"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/glock_17.json"
-hash = "00c422fe9655d649a93b46c1f91c5f8cf62424fc9ddb0bc6b9f4c2660abe3424"
+hash = "683eea870505d177aa8673134c6c24571a84d88a1e95e471f59684b645803540"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hcar.json"
-hash = "655bfe53755d8aa2b92ac650b6b2c4d4c54d847e2b9829ac88e9b179f3d21b16"
+hash = "784522169e2ac44ff05ea568c2c204a2772e1e8fc122cc327c3a8f85dc404c57"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk416d.json"
-hash = "3f2e15cef8caa8735175d794f0872de4f7827f3b05e9eba7728823a95a3c0a8e"
+hash = "c3e6079d05f54d48f45293de246782d4c10adfe8470c58745d03207dd846b3d2"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk_g3.json"
-hash = "e1b7cde8f45e569972f219a915307c13d26ecda21f30137f02d42cb4f659a22e"
+hash = "580bbfca93913be9976fd117a38c988f633f93e887d7017b18827a95a4ea5389"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk_mk23.json"
-hash = "fbd6729bbaeafd47118dc41957179c9868d072ea50d8717a9b3eb3f94016e185"
+hash = "708222248f078f07421ac7610ff335caeafe62340a4975179136545ba880d874"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk_mp5a5.json"
-hash = "e11448b8ce64ef1a54f1382fe576fd48ced9d6700679020243b438cb14968dae"
+hash = "672631bfbe498cee4f1ea279051bb4b1fac96c23b317e33be4dbe5bda6dc6fde"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hk_mp7a1.json"
-hash = "22e068f6490271981e10fb1dfd4d51dfc8d23ee67bfe0cf4957abe4ad7cf6fab"
+hash = "ee69c74bc2a71b77e5a218e9409b449ee47fcf23843b084bf6226b246b972b27"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/hm50b.json"
-hash = "e557cf169c913ae54e9aaacb30df16213d09b4f99cdbdb5681e4a404d972af5d"
+hash = "3c643452287b1ab07edd1160a19105eceeac9a836f2af77b514d7304cab4e92c"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/kar98.json"
-hash = "8e6422d5975e1d1c13397200ba31ee17506aa7d73d9d53863056f8e2401360da"
+hash = "496153b6216317adf1a0cbaca2301a18511801e9882580e9c09f40b0be16fdee"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/lonetrail.json"
-hash = "559ef46903dbad30cf53ce66533cb4ef1839c93f23bab4a782aad5e21d4285b6"
+hash = "753d42cc3291a6cb0b5bd65bc8477ba693c5e3f7ededaf919c07fd48ecd99994"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m1014.json"
-hash = "6de3ba537a4abc212951748a7a5411ebf12777b0a612ac5e88b52187490285a1"
+hash = "6e6f56e097c63a05f3acd7857286b437541be3377387b71107d07ab823a79502"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m107.json"
-hash = "3b2a43e2699b5afb6f31801aa8c6f769114a9a89bc0beb2b1d7b0e1d4f8b1c66"
+hash = "c47ed4fa5a11ff722d5050fb5200873009155884fa47eb09a17fc070751e3b31"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m16a1.json"
-hash = "facc083ca11613ce53b6a1d72ea91834e02efae04a2bef3f2e23f90acd612345"
+hash = "7a88a2f618c82b00d99c7a3d937f17fffa974b611751bad1b641dea03de85fec"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m16a4.json"
-hash = "d3427c4433ba74cfd0dc92843d271ec213dcdf2ee7d4c71f13fa2be602feb458"
+hash = "3861d6b0d9f54460b93c31a47a5ab613aad06ffe9f035a68d848f33d4905bd93"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m1866.json"
-hash = "831e816ead5185c8144bc77c2e89e1d7601f01cff637ad0c591ea7151a5ff242"
+hash = "563d762ae9b99a0ffc34305165b9305221d31021b3f5ccbaf183bcee335338c3"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m1897.json"
-hash = "b2ec04d2528834c02d091fcd7430c16a221f1cede3d5a94fcfe4af99fedf12af"
+hash = "a41b36b476c200288ead5725cf4ea15321053d7be14bca1bd395b88d6e8ab12c"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m1911.json"
-hash = "2759a378eedc6eae49034b9dda19c64749d8c9303930636314d987259afd1c6a"
+hash = "f5344d5f7bfbecd8b2007228067244e617cd9145565faa0042cb0c83200d1f01"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m249.json"
-hash = "ead6504e5aff4e363a12f22c7e0e62a961a8889eddaa28d31fc90e8b8560ebfa"
+hash = "1c5e0b4bfc42ce02a93e0c3eaef6d91ee567e629d6e258904cf9a5235f3f9b4b"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m320.json"
-hash = "6a7d13120116e1c869c2fa43e0593d017b9558a2a76c20ff92826d4e66953e93"
+hash = "1b8e69443b28a7cb2a07a3f9efc2c5b04dbd25cdd6ea535847de7531ec7529e8"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m4a1.json"
-hash = "e4a78d488b729bc7b59b0ccc8168db23a5b835174f23381b741d95151234f357"
+hash = "14375ad11b9f07a08ea575321d9b4fa27901a3a32d836caad950d04693be5206"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m700.json"
-hash = "0f09ad11fe235501770ef7bbd71df7961cd9e9127f6f6f21498b33de979d9474"
+hash = "e8692775c9dcc972d87951cce143972c076df56d0206b135a8f425fc0675abaa"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m870.json"
-hash = "92383e7660fc2348904c4b6054fc9d434f0f1d8773c96c07f52f8a12940d9a18"
+hash = "be44c7eb378709d53243d18b913c0b0a14b5dd0b932d5658537e059c35e12f13"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m95.json"
-hash = "b3230864a4c4ec24f05e7810e4935c4d79803a84715bb50fdb1719ba8fa4d147"
+hash = "fc0bca97f6ae523d28abe1afcccc90c7146351ccd146c818ffe5b34e82564b50"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/m9a4.json"
-hash = "92e8214d32fc0ceca6e9815f7994733a50624367de6186470f4eabff8de3b31e"
+hash = "625449816a1c0c68e818e09edceef885960a26ec6ab9c335b57ff3a25d41e130"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/mcx_spear_lt.json"
-hash = "9ca186c6648f90699224c15b5c91e225687803f49d2bd5ec4e08bc53cb2e630e"
+hash = "958e81bfb51827a6b82a55dfe63beafe118584775e9ad7ebe174dcf8a6ea0a30"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/minigun.json"
-hash = "cc8e195b5d042db95134c42931df6ba272b3455a61fe55077e8ecba21cfd7e8c"
+hash = "b56266c582aaf534db3deb7df44ed7bcd2ee3267963ffad4038c593f8277af4a"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/mk14.json"
-hash = "5104ae4d2bc8bbd037ae8c151efed124613e3770eb248e374846868071798212"
+hash = "0e986f298b99fbf072e6ff4399afd37c4679bd5b625de0c785515efc308719c6"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/mk18.json"
-hash = "26dbfc0936fef73b4929f1cae57d863f1a2c317f2beba3ab3506b878effb5cd0"
+hash = "f296b72067b08b88fe42c0e63699fd21c81a695921db1a80bb40e975c18065c8"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/mrad.json"
-hash = "ad82ffff15ccca75ccfbd82e5b4af2ee3b2cfc72b5779775752d078010d00b6d"
+hash = "a92de5a10ff014973359dcbef2efa92752f1e54e55bbdf3d89641f2da8bce4c8"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/p320.json"
-hash = "4638333fdc912a61c1bd37f9c47444a52e9427e4c774e42e393aba2bf2f221b0"
+hash = "b0bed56ca7e74294cde450c63860a5320ca3d234572b089ab79a6b895591e376"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/p90.json"
-hash = "b90ea1e5b379ca04f3ddcb7fd3e0266cc43822129dbc1a297615001529460534"
+hash = "cffb659ffa7d9614d2fc256acac78f37f62005535fb12fe995b82b5be87bd0c1"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/pkm.json"
-hash = "e3618105d47ba4de49629e46c8039b592d87f60b4b0d645408c62bab4fdbd739"
+hash = "4ea264ada9081e572b45efa5e7bc9971c4188be920ec4963a4e45bc226b31118"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/qbz_191.json"
-hash = "1699ade06a47bd395020f2303e0eaca563dab44773c6422dca514acbb55f2201"
+hash = "f3a40c4323c727a10d36ace8eb89289213a2219957c8912b040771546eb8a4f9"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/qbz_95.json"
-hash = "a8586bde26e43e70f92e59428d8a107ed807b9ec39012701db07adb2b973f4f5"
+hash = "2857b6cbbd3b3b14b87ad86f8fdbf61cf5646f00213bd761bcaa683a84b3cdf3"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/qr_24.json"
-hash = "4793b905fd8f6fc53bc6ebab6fc3d8479cb7fefaebf3f596f66fb8b5f105c68e"
+hash = "4ca493b32f0e216c68d923d75cf778b328a3c47c43bdbd1d2b30c4702feaea9a"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/rhino357.json"
-hash = "a5e643b79e99e8edea498f55074dfd90a4283be546e74280486b5cdbf148ac99"
+hash = "f87b021871054571efbe8f21c6e4c6c8032ade3dbbd095345524c5e7ebb22bb8"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/rpg7.json"
-hash = "c205f97b3e57e55563efc886fde6f5bbe8ba636b0fcf20df62623ff33f99c316"
+hash = "e2dbb49c027d3f2f2405292b3a56d20ead64e926df6f795c732d4542076d1aae"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/rpk.json"
-hash = "aa3a8014a6bbb8fb0c4e1a6ebb548bffaaaa760b90f0a4420f7de17e09e2dff3"
+hash = "244374a61f8f69e7265db1701f64366b1a0b34f758480239f1eb4728e02f2b36"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/scar_h.json"
-hash = "530c7b8ee7099edaff6b4982de1777672ef05a1b3f4e9804b75447c56cf96a13"
+hash = "31c6ac7769848e67296fb392244914b9d80b907ca0de2a8978f29ee0c6fd0d61"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/scar_l.json"
-hash = "bcd34779d7e64faeb352ae15fd907021ae6787f54f26b902a479a198a0a9df5a"
+hash = "93b8a0e471606be9a78cf595d0f4ea9abb93b633c64d9f77a1d4b33052f0ba11"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/scar_mk20.json"
-hash = "f7c43b8c7b9492988ee994bbfc0baa4f39258a49b01d0ac6f3402f199410a04d"
+hash = "b403ca8aac0f282894b0f3830ae9e3ca4bba764c9a76eb24c8a6786531bb877b"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/sks_tactical.json"
-hash = "ab8f85574745011302dfdaecbfe990ded3ee82d4219ccc1383df00116bf589e2"
+hash = "54185709045857891ba45c21b71f78b7beed9c88e94335fcbd972c7acac8db83"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/spas_12.json"
-hash = "a18a5b1eeda6277adde24b61f2155b3a7ca80e9586e8e28443e9dde92f947c11"
+hash = "2d5acb1523b4507670957745b9558de50930acd7287bab0709c966576c52ee80"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/spr15hb.json"
-hash = "1b7cc1c06abe56413d357a689b3cea2840d44d69cc6df1460fb59521fe010fc6"
+hash = "909ea5d3a57427e68f85242e6439e0481dfecf29a68387869b2e5f0ce4dcd1ab"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/springfield1873.json"
-hash = "d40625c140e6446911ef0308772eea90b7266a6b96b7c9f1f4465989fe5aa80c"
+hash = "004b551b42b2ea0bc89053e21a703e3445f23f29966475f7906a85eea9c0ce29"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/svd.json"
-hash = "6983eea2b676ddf08f27ede44957f7cd92dd3dfeb91da1d625aee60fd738649f"
+hash = "dc8259de58625ab2a1ebf66d44a39ac390eb747298e35328350b5126a30ede4f"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/taurus500.json"
-hash = "47d5798396b93f6e5aa3304f4f7545ccf585478ca00acaba7a834fbaa919a234"
+hash = "b8e1a40b8bcb308df0686348a3332ed453a70718747dde5b4ad17f0fd7ce9260"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/taurus943.json"
-hash = "1a746a2de35908e2566040e00b939b3dfda179ef09f53465653a52bced5cc821"
+hash = "99e4d6319ca14a0af178097b566a8ae8d3a788784b0138d4e16e8d02d8125514"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/tec_9.json"
-hash = "5a9549561cd2272a964e9fb1daf1ca5a5e33cf1737eabfcd5effc3c2a62477b8"
+hash = "81c5529de133d3f074ca74d6bd4c4353c16fab3743f8dd2f8c043d1b221b2491"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/timeless50.json"
-hash = "395fe43eef200c7ffe16e16a490ecb81f25e79369ff252f3e1a7e57971eae2fd"
+hash = "ed1fbbde39b479a0d00c34fec4eca4abc7b9cef454ab6b8e39c4a04ed28aad9b"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/type_81.json"
-hash = "1742836cdb99d83af05e6ccbee73df5f43cab4a72700c2a6490dabdbcb012dea"
+hash = "609006a407ac4adb69620f8f522185d89c0cea477ede1c869b84732ef1ec9c24"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/ump45.json"
-hash = "6b42cfc27dac897c2ad33d9b21dc11704cc6cfead543afcd0497e4985b92945c"
+hash = "5c50567693da10ee7351746794f545b8261ae74400f8c9d6b8544f88de700064"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/urgi.json"
-hash = "014e97cca0228be1ef8a1d80e1be74c060fcb39e3bb95bd7ce9d58e23c35fb3c"
+hash = "f8e05f9b3cd06e5c0e8cef84d2c4a206aafa612d93274177fbdcc86bc77627f2"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/uzi.json"
-hash = "e2ab875814845f1fc51554d1512e36af7bf9a0bea334dbacbb74519bdf2ed71f"
+hash = "a28cc5eb6ee989a2b9cdb957d9d5f443b48c01b9395ac468d701b2c618729816"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/recipes/gun/vector45.json"
-hash = "6ec47975556dcb6b6da47c751f060dfb8ed6491458f4e4b1725fe1465c4ea819"
+hash = "6a6a48e224146f44a273a4c0fbf8c8eb23015528656cf4ad075c0644c82de8ec"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/gunpack.meta.json"
-hash = "1b22aec5075327b3104e23fbf1a25ce1c2453e2fec7ae2808af3357435b96be2"
+hash = "d4f30e835327aa006b0a0ad7b58022cd55139b8a40183f4a3d9d6fe131e4878e"

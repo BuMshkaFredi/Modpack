@@ -1,4 +1,4 @@
-# Список модов сборки «Ковчег в карантине» (`0.6.0-stage7-wip`, 78 модов)
+# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 79 модов: 78 клиент, 64 сервер)
 
 **Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
 **Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **78 JAR**). Ни один мод не потребовал отката — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
@@ -133,3 +133,16 @@
 ### Зафиксированные заметки Этапа 7
 - **Выделенный сервер (для Этапа 8):** 4 строго клиентских JAR (`oculus`, `darkness`, `ryoamiclights`, `presencefootsteps`) не содержат `clientSideOnly=true` в `mods.toml` и падают на `DEDICATED_SERVER` при загрузке `Screen`/`Toast` — на выделенном сервере их необходимо исключать (в манифестах `pack/mods/` у всех стоит `side = "client"`).
 - **Живая клиентская приёмка (не проверяется headless):** FPS с шейдерами, совместимость `Oculus 1.8.0` + `Embeddium 0.3.31` + `VS2 2.4.11` (корабли), PiP-прицелы `TaCZ`, небо *Alex's Caves* и динамический свет *RyoamicLights* требуют запуска живого клиента.
+
+---
+
+## Добавлено на Этапе 8 (+1 JAR, итого 79 модов: 78 клиент, 64 сервер)
+
+| # | Мод | Версия / Файл | Источник (Modrinth slug) | Сторона | Обязательные зависимости / Примечание |
+| :-: | :--- | :--- | :--- | :---: | :--- |
+| 79 | **Simple Backups** | `1.20.1-3.1.24` (`SimpleBackups-1.20.1-3.1.24.jar`) | `simple-backups` (`fzSKSXVK`) | `server` | Автобэкапы мира на сервере (раз в 45 мин, хранить 8 копий, `noPlayerBackups = false`); на клиент не ставится |
+
+### Сводка разделения клиент / сервер (`0.7.0-stage8`)
+- **Всего в `pack/mods/`:** `79` модов (`63 both`, `15 client`, `1 server`) + `1` шейдерпак (`side = "client"`).
+- **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `78` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
+- **Выделенный сервер (`server/build_server.py`):** `64` мода (`63 both` + `Simple Backups`). Полная таблица «мод → клиент/сервер» и правила исключения: [stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md).

@@ -1,7 +1,7 @@
 # Шаблон серверных настроек для «Ковчег в карантине» (Minecraft 1.20.1 Forge)
-difficulty=normal
+difficulty=hard
 allow-flight=true
 view-distance=10
 simulation-distance=8
 max-tick-time=120000
-motd=Kovcheg v Karantine - Vertical Slice
+motd=Kovcheg v Karantine (0.7.0-stage8)
