@@ -17,6 +17,7 @@ const HD_ModConfig = Java.loadClass('com.github.sculkhorde.core.ModConfig');
 const HD_TickUnits = Java.loadClass('com.github.sculkhorde.util.TickUnits');
 const HD_RaidEvent = Java.loadClass('com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent');
 const HD_RaidState = Java.loadClass('com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent$State');
+const DIRECTOR_SKIP_SCOUT_RAIDS = [];
 const EXACT_200_OFFSETS = [
   [200, 0], [-200, 0], [0, 200], [0, -200],
   [120, 160], [-120, 160], [120, -160], [-120, -160],
@@ -222,7 +223,9 @@ function triggerHordeRaid(server, anchor) {
 
     var raid = new HD_RaidEvent(HD_Level.OVERWORLD);
     raid.setAreaOfInterestEntry(aoiOpt.get());
+    raid.setMaxWaves(10);
     raid.setState(HD_RaidState.EVENT_INITIALIZATION);
+    DIRECTOR_SKIP_SCOUT_RAIDS.push(raid);
     var cdMin = Number(HD_ModConfig.SERVER.sculk_raid_global_cooldown_between_raids_minutes.get());
     sd.setTicksSinceLastRaid(HD_TickUnits.convertMinutesToTicks(cdMin));
     HD_SculkHorde.eventSystem.addEvent(raid);
@@ -308,8 +311,35 @@ function processDirectorTick(server) {
   }
 }
 
+function processDirectorRaidFastForward(server) {
+  for (var i = DIRECTOR_SKIP_SCOUT_RAIDS.length - 1; i >= 0; i--) {
+    var raid = DIRECTOR_SKIP_SCOUT_RAIDS[i];
+    try {
+      var st = String(raid.getState());
+      if (st === 'SCOUTING') {
+        raid.setMaxWaves(10);
+        var eOpt = raid.getEndermanEntity();
+        if (eOpt && eOpt.isPresent()) {
+          eOpt.get().discard();
+        }
+        raid.setState(HD_RaidState.RAID_INITIALIZATION);
+        DIRECTOR_SKIP_SCOUT_RAIDS.splice(i, 1);
+        console.info('[KovchegDirector] Director raid skipped SCOUTING -> RAID_INITIALIZATION (maxWaves=' + raid.getMaxWaves() + ')');
+      } else if (st !== 'EVENT_INITIALIZATION') {
+        DIRECTOR_SKIP_SCOUT_RAIDS.splice(i, 1);
+      }
+    } catch (err) {
+      console.error('[KovchegDirector] processDirectorRaidFastForward error: ' + err);
+      DIRECTOR_SKIP_SCOUT_RAIDS.splice(i, 1);
+    }
+  }
+}
+
 ServerEvents.tick(event => {
   const server = event.server;
+  if (DIRECTOR_SKIP_SCOUT_RAIDS.length > 0) {
+    processDirectorRaidFastForward(server);
+  }
   if (server.tickCount % BALANCE_DEFAULTS.directorTickInterval !== 0) return;
   processDirectorTick(server);
 });

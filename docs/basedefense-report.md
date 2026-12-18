@@ -132,7 +132,7 @@
      - добавлена тестовая подкоманда `/kovcheg_horde test_raid`.
    - **Результат живой проверки (`Kovcheg-NativeRaid`, `verify_hd_raid.log`):** `13/13` скриптов KubeJS (`0` ошибок), `/kovcheg_horde phase2` + `/kovcheg_horde test_raid` (без онлайн-игроков, `sculk_lure` безопасно пропущен) → `[KovchegDirector] test_raid -> started`, в `SculkHorde.eventSystem` создан `RaidEvent`, прошёл все фазы `EVENT_INITIALIZATION → SCOUTING → RAID_INITIALIZATION → WAVE_INITIALIZATION → WAVE_ACTIVE` со спавном 1-й волны (`30` мобов), TPS `19.72 / 19.98` (`5s / 1m`), выход сервера с кодом `0`.
    - **Оговорка по нативному моду:** баг внутри JAR *Sculk Horde 0.12.7* (`RaidEvent.waveInitializationTick()` перезаписывает `State.SUCCESS` обратно в `WAVE_ACTIVE` при исчерпании целей базы) намеренно **не трогался** (мод не модифицируется).
-2. **[P1 — ОЖИДАЕТ РЕШЕНИЯ ВЛАДЕЛЬЦА] Турели срывают фазу `SCOUTING`:** см. подробный разбор механики ниже в **§7.5**. Поведение нативного `SCOUTING` пока не менялось.
+2. **[P1 — РЕАЛИЗОВАНО — Вариант Б, `2026-12-18`] Пропуск `SCOUTING` для рейдов директора:** по решению владельца рейды, запускаемые через `triggerHordeRaid` (`horde_director.js`), пропускают фазу разведчика и стартуют штурм напрямую с гарантированными `10` волнами (естественные события самого мода не затронуты). Механизм и результаты живой проверки описаны ниже в **§7.5**.
 3. **[P1 — НЕ ПРИМЕНЕНО] Выживаемость турелей против `sculk_spitter` + `sculk_creeper`:** в 1-й волне нативного рейда доминируют `20× sculk_spitter` + `10× sculk_creeper`, которые за одну волну сносят `4/6` открытых турелей (`6 → 2 → 1`). Рекомендуется в гайде (Глава 2–3) советовать приподнятые бойницы (`+3..4` блока, полублоки) и мины/ловушки в `5–6` блоках перед воротами.
 4. **[P2 — НЕ ПРИМЕНЕНО] Учёт бага `RaidEvent.waveInitializationTick` в `Sculk Horde 0.12.7`:** при необходимости можно добавить в `horde_director.js` принудительное завершение зависшего рейда через `/shd raid end` по таймауту.
 
@@ -159,6 +159,14 @@
    - `SUCCESS` (победа Орды) — исчерпаны цели базы. *(Примечание: в 0.12.7 из-за бага `waveInitializationTick` переход в `SUCCESS` на старте волны перезаписывается обратно в `WAVE_ACTIVE`.)*
    - При победе/завершении рейда на координаты ставится временная `NoRaidZone` (в `triggerHordeRaid` очищается перед новым плановым рейдом, как в `DevRaidWand`).
 
-**Варианты решения для владельца по п.2:**
-- **Вариант А (текущее поведение по умолчанию):** оставить старт с `EVENT_INITIALIZATION → SCOUTING` (`8` мин). Плюс: игрок и его ПВО/турели реально вознаграждаются за перехват разведчика срывом рейда. Минус: при плотном кольце турелей вокруг базы плановые рейды от `horde_director.js` часто будут срываться на этапе Эндермена, не доходя до 10 волн.
-- **Вариант Б (гарантированный штурм):** в `triggerHordeRaid` запускать плановый рейд сразу с `RaidEvent$State.RAID_INITIALIZATION` (минуя `SCOUTING`), чтобы рейды «Орда знает вас» (раз в 3 дня) гарантированно выводили волны на осаду.
+**Решение владельца по п.2 (`2026-12-18`) — РЕАЛИЗОВАН Вариант Б (для рейдов директора):**
+- **Почему нельзя сразу задать `State.RAID_INITIALIZATION` без `EVENT_INITIALIZATION`:** байткод `RaidEvent.initializationTick()` показал, что именно `EVENT_INITIALIZATION` через `BlockSearcher` заполняет списки целей базы (`high_priority_targets` + `medium_priority_targets`), выставляет `setRaidLocation(...)` и поднимает `setMaxWaves(10)` (в конструкторе дефолт равен `2`). Если пропустить `EVENT_INITIALIZATION`, списки целей пусты и `raidInitializationTick()` мгновенно падает с `FAILED_INITIALIZATION`.
+- **Как реализован безопасный пропуск `SCOUTING` в `pack/kubejs/server_scripts/horde_director.js`:**
+  1. `triggerHordeRaid` создаёт `RaidEvent(Level.OVERWORLD)`, задаёт `setAreaOfInterestEntry(...)`, явно вызывает `raid.setMaxWaves(10)`, ставит `State.EVENT_INITIALIZATION` и добавляет экземпляр в список `DIRECTOR_SKIP_SCOUT_RAIDS`.
+  2. `processDirectorRaidFastForward(server)` на каждом серверном тике проверяет активные рейды из `DIRECTOR_SKIP_SCOUT_RAIDS`: как только `EVENT_INITIALIZATION` завершает поиск целей и переключает состояние на `SCOUTING`, директор **в том же тике** (до первого вызова `scoutingTick()`) повторно фиксирует `raid.setMaxWaves(10)`, зачищает возможного `endermanEntity` и переводит рейд в `RaidEvent$State.RAID_INITIALIZATION`.
+  3. Естественные рейды самого *Sculk Horde* в `DIRECTOR_SKIP_SCOUT_RAIDS` не попадают и продолжают работать нативно со своим разведчиком.
+- **Результат живой проверки Варианта Б (`Kovcheg-NativeRaid`, `verify_hd_raid.log` с реальным 8-мин конфигом `sculk_raid_enderman_scouting_duration_minutes = 8`):**
+  - `13/13` скриптов KubeJS загружены с `0` ошибок;
+  - `/kovcheg_horde phase2` + `/kovcheg_horde test_raid` → `EVENT_INITIALIZATION (t=0.5s, wave=1/10)` → `[KovchegDirector] Director raid skipped SCOUTING -> RAID_INITIALIZATION (maxWaves=10)` (`t=201.0s`) → `WAVE_INITIALIZATION (t=205.0s)` → `WAVE_ACTIVE (t=205.5s)`;
+  - **`scoutingSeen = 0`**, **`endermanSeen = 0`** (разведчик не заспавнился, 8-минутного ожидания не было);
+  - **`maxWaves = 10` (`wave=1/10`)**, 1-я волна заспавнилась в составе `30` мобов (`sculk_creeper:12, sculk_spitter:5, sculk_zombie:4, sculk_mite_aggressor:3, sculk_ravager:3, sculk_sheep:3`); выход сервера с кодом `0`.
