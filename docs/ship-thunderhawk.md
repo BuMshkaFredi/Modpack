@@ -162,3 +162,33 @@ python tools/thunderhawk/build_thunderhawk_v4.py
 ```text
 /place template kovcheg:thunderhawk_v4b3 ~ ~ ~
 ```
+
+---
+
+## 8. Металлические версии с *Chisel Reborn* (`v5b1`, `v5b2`, `v5b3`)
+
+По фидбеку владельца (убрать камень/кирпич/сланец из экстерьера, сделать корпус **полностью металлическим** с блоками **Chisel Reborn `2.0.0`**) созданы **3 металлические версии** на базе силуэта «Ночного охотника» (`21 × 10 × 25`, **`852`** блока, интерьер v2, 100% BFS-связность и проверка опор, **0 каменных блоков в обшивке**; генератор: [tools/thunderhawk/build_thunderhawk_v5.py](../tools/thunderhawk/build_thunderhawk_v5.py)):
+
+| Вариант | ID структуры | Габариты | Блоков | Состояний | Обшивка (только металл) | Подсветка и стёкла |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| **v5b1 «Сталь светлая»** | `kovcheg:thunderhawk_v5b1` | `21×10×25` | `852` | `53` | `chisel:plates/iron_block`, `simple/iron_block`, `rivets/iron_block`, `vents/iron_block`, `gears/iron_block`, `largeingot/iron_block`, `space/iron_block`, `minecraft:iron_block`, `thermal:invar_block`, `silver_block`, `refinedstorage:quartz_enriched_iron_block`, `alexscaves:scrap_metal_plate` | `chisel:steelframe/glass`, `thermal:lumium_glass`, `radon_lamp_light_blue/white`, `sea_lantern` |
+| **v5b2 «Тёмный металл»** | `kovcheg:thunderhawk_v5b2` | `21×10×25` | `852` | `54` | `chisel:spaceblack/iron_block`, `space/iron_block`, `rivets/iron_block`, `vents/iron_block`, `gears/iron_block`, `minecraft:netherite_block`, `thermal:lead_block`, `enderium_block`, `alexscaves:scrap_metal_plate`, `rusty_scrap_metal_plate`, `waxed_oxidized_copper` + `cut_copper_slab` | `thermal:enderium_glass`, `obsidian_glass`, `radon_lamp_cyan/light_blue`, `aquamirae:luminescent_lamp` |
+| **v5b3 «Бронза/латунь»** | `kovcheg:thunderhawk_v5b3` | `21×10×25` | `852` | `52` | `thermal:bronze_block`, `constantan_block`, `electrum_block`, `chisel:plates/gold_block`, `rivets/gold_block`, `spaceblack/gold_block`, `waxed_copper_block`, `waxed_exposed/weathered/oxidized_copper`, `waxed_exposed_cut_copper_slab`, `alexscaves:rusty_scrap_metal_plate` | `thermal:lumium_glass`, `obsidian_glass`, `radon_lamp_orange`, `shroomlight` |
+
+### Команды для просмотра v5b1 / v5b2 / v5b3 и пересборки
+
+```powershell
+python tools/thunderhawk/build_thunderhawk_v5.py
+```
+
+```text
+/place template kovcheg:thunderhawk_v5b1 ~ ~ ~
+```
+
+```text
+/place template kovcheg:thunderhawk_v5b2 ~ ~ ~
+```
+
+```text
+/place template kovcheg:thunderhawk_v5b3 ~ ~ ~
+```

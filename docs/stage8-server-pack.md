@@ -15,11 +15,11 @@
 
 ---
 
-## 2. Разделение клиент / сервер (79 модов)
+## 2. Разделение клиент / сервер (81 мод)
 
-- **Всего в `pack/mods/`:** **79** модов (+ 1 шейдерпак `ComplementaryReimagined_r5.10.1.zip`, `side = "client"`).
-- **Клиентский набор:** **78** модов (`63 both + 15 client`) + шейдерпак.
-- **Серверный набор:** **64** мода (`63 both + 1 server`: добавлен `Simple Backups 1.20.1-3.1.24`).
+- **Всего в `pack/mods/`:** **81** мод (+ 1 шейдерпак `ComplementaryReimagined_r5.10.1.zip`, `side = "client"`).
+- **Клиентский набор:** **80** модов (`65 both + 15 client`) + шейдерпак.
+- **Серверный набор:** **66** модов (`65 both + 1 server`: `Simple Backups 1.20.1-3.1.24`, плюс добавлены `Chisel Reborn 2.0.0` и `Cryonic Config 1.0.0`, см. [modlist.md](modlist.md)).
 - **Исключены с сервера (`15` клиентских модов):**
   - **4 мода с `side = "client"` без `clientSideOnly=true` в `mods.toml`** (мгновенно крашат выделенный сервер на загрузке `Screen`/`Toast`): `oculus`, `true-darkness-biomes`, `ryoamiclights`, `presence-footsteps-forge`.
   - **Прочие клиентские моды и их клиентские библиотеки (`11`):** `embeddium`, `entityculling` (`clientSideOnly=true`), `sound-physics-remastered`, `ambientsounds`, `creativecore`, `obsidianui`, `appleskin`, `mouse-tweaks`, `controlling`, `searchables`, `better-advancements`.

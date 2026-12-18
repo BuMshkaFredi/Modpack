@@ -1,4 +1,4 @@
-# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 79 модов: 78 клиент, 64 сервер)
+# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 81 мод: 80 клиент, 66 сервер)
 
 **Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
 **Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **78 JAR**). Ни один мод не потребовал отката — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
@@ -141,8 +141,10 @@
 | # | Мод | Версия / Файл | Источник (Modrinth slug) | Сторона | Обязательные зависимости / Примечание |
 | :-: | :--- | :--- | :--- | :---: | :--- |
 | 79 | **Simple Backups** | `1.20.1-3.1.24` (`SimpleBackups-1.20.1-3.1.24.jar`) | `simple-backups` (`fzSKSXVK`) | `server` | Автобэкапы мира на сервере (раз в 45 мин, хранить 8 копий, `noPlayerBackups = false`); на клиент не ставится |
+| 80 | **Chisel Reborn** | `forge-1.20.1-2.0.0` (`chisel-forge-2.0.0+mc1.20.1.jar`) | `chisel-reborn` (`4KWv7wbN`) | `both` | Декоративные металлические и индустриальные блоки (`plates/rivets/vents/gears/space/spaceblack`); требует `cryonicconfig`, `architectury-api` |
+| 81 | **Cryonic Config** | `forge-1.20.1-1.0.0` (`cryonicconfig-forge-1.0.0+mc1.20.1.jar`) | `cryonicconfig` (`oEhQIkOs`) | `both` | Обязательная библиотека *Chisel Reborn* (`MIT`) |
 
 ### Сводка разделения клиент / сервер (`0.7.0-stage8`)
-- **Всего в `pack/mods/`:** `79` модов (`63 both`, `15 client`, `1 server`) + `1` шейдерпак (`side = "client"`).
-- **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `78` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
-- **Выделенный сервер (`server/build_server.py`):** `64` мода (`63 both` + `Simple Backups`). Полная таблица «мод → клиент/сервер» и правила исключения: [stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md).
+- **Всего в `pack/mods/`:** `81` мод (`65 both`, `15 client`, `1 server`) + `1` шейдерпак (`side = "client"`).
+- **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `80` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
+- **Выделенный сервер (`server/build_server.py`):** `66` модов (`65 both` + `Simple Backups`). Полная таблица «мод → клиент/сервер» и правила исключения: [stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md).
