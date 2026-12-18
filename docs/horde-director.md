@@ -81,3 +81,13 @@
 - `StructurePlacer` вызывается **только** из `StructureCoreBlockEntity` (и dev-инструментов `DevWand` / `DevStructureTesterBlockEntity`), **не из `RaidEvent`**.
 - Сообщение появляется, когда `StructureTemplate$Palette.blocks()` возвращает пустой список при попытке разместить внутреннюю структуру *Sculk Horde* — после этого `StructurePlacer` переходит в `FINISHED`.
 - **На рейды это не влияет**; отдельной настройки для отключения в конфиге *Sculk Horde* нет (особенность самой версии `0.12.7`).
+
+---
+
+## 6. Перенос очага на 128 блоков, `HordeState.ACTIVE` и живой прогон
+
+- Радиус развёртывания передового *Sculk Node* уменьшен с `200` (`150–300`) до **`128` блоков** (`EXACT_128_OFFSETS`, переброска **`112–144`** блоков).
+- В `activatePhaseOne`, `activatePhaseTwo` и `triggerHordeRaid` добавлена функция `ensureHordeActive()`, выставляющая `ModSavedData.setHordeState(HordeState.ACTIVE)` (иначе `EventSystem.canExecute()` в свежем мире без найденного Ancient Node оставался `false`).
+- В `triggerHordeRaid` и `forceDirectorRaidBreach` гарантируется `raid.setEventActive(true)`.
+- Добавлены диагностические команды `/kovcheg_horde sim_anchor on|off` и `/kovcheg_horde probe`.
+- Подробный таймлайн 18.5-минутного живого прогона свежего мира: [horde-director-live-run.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/horde-director-live-run.md).

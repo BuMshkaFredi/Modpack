@@ -60,7 +60,7 @@
 ## 4. Уничтожение мировых и передовых `Sculk Nodes`
 
 - **Как находить:**
-  1. Уведомления директора [horde_director.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/horde_director.js) указывают примерную дистанцию при высадке/перемещении узла (`150–300` бл, а при `0` узлов fallback ставится ровно в `200` бл и выводит точные координаты `(x, y, z)`).
+  1. Уведомления директора [horde_director.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/horde_director.js) указывают примерную дистанцию при высадке/перемещении узла (`112–144` бл, а при `0` узлов fallback ставится ровно в `128` бл и выводит точные координаты `(x, y, z)`).
   2. Нативный **`sculkhorde:eye_of_purity`** указывает направление на ближайший узел.
   3. Финальный **`Sculk Tomb`** (с `Ancient Node`) пеленгуется крафтовым радаром **Тира 4** (`kubejs:radar_scanner_t4`, режим «Очаг Орды — Финал»).
 - **Как уничтожать и что падает:**
