@@ -9,7 +9,7 @@ OUT_NBT = ROOT / "pack" / "kubejs" / "data" / "kovcheg" / "structures" / "thunde
 EUREKA_JAR = ROOT / "tools" / "stage8-server" / "mods" / "eureka-1201-1.6.4.jar"
 
 DATA_VERSION = 3465  # Minecraft 1.20.1
-SIZE_X, SIZE_Y, SIZE_Z = 27, 12, 32
+SIZE_X, SIZE_Y, SIZE_Z = 19, 9, 22
 
 FORBIDDEN_PREFIXES = ("securitycraft:", "tacz_turrets:")
 FORBIDDEN_EXACT = {
@@ -22,9 +22,11 @@ FORBIDDEN_EXACT = {
     "minecraft:tuff",
     "minecraft:netherrack",
     "minecraft:basalt",
+    "minecraft:blackstone",
     "minecraft:dirt",
     "minecraft:grass_block",
     "minecraft:coarse_dirt",
+    "minecraft:moss_block",
     "minecraft:gravel",
     "minecraft:sand",
     "minecraft:sandstone",
@@ -35,7 +37,6 @@ FORBIDDEN_EXACT = {
     "minecraft:water",
     "minecraft:lava",
 }
-
 
 # --- Pure-Python NBT writer (big-endian) ---
 TAG_END = 0
@@ -108,6 +109,22 @@ def _item_nbt(slot: int, item_id: str, count: int = 1, extra_tag: dict | None = 
     return d
 
 
+def _sign_nbt(lines: list[str]) -> dict:
+    padded = (lines + ["", "", "", ""])[:4]
+    msgs = [json.dumps({"text": line}, ensure_ascii=False) for line in padded]
+    return {
+        "is_waxed": (TAG_BYTE, 1),
+        "front_text": (
+            TAG_COMPOUND,
+            {
+                "color": (TAG_STRING, "yellow"),
+                "has_glowing_text": (TAG_BYTE, 1),
+                "messages": (TAG_LIST, (TAG_STRING, msgs)),
+            },
+        ),
+    }
+
+
 class ShipGrid:
     def __init__(self, sx: int, sy: int, sz: int) -> None:
         self.sx, self.sy, self.sz = sx, sy, sz
@@ -172,172 +189,246 @@ def validate_palette(blocks: dict[tuple[int, int, int], tuple[str, dict | None, 
 
 def build_thunderhawk() -> ShipGrid:
     g = ShipGrid(SIZE_X, SIZE_Y, SIZE_Z)
-    cx = 13
 
     HULL = "minecraft:deepslate_tiles"
     ARMOR = "minecraft:polished_deepslate"
+    BRICK = "minecraft:deepslate_bricks"
+    CHISELED = "minecraft:chiseled_deepslate"
     TRIM = "minecraft:polished_blackstone_bricks"
     DARK = "minecraft:polished_blackstone"
+    CHISELED_BLK = "minecraft:chiseled_polished_blackstone"
+    GRAY = "minecraft:gray_concrete"
+    CYAN_T = "minecraft:cyan_terracotta"
     STRIPE = "minecraft:yellow_concrete"
+    BLACK_C = "minecraft:black_concrete"
     METAL = "minecraft:iron_block"
     COPPER = "minecraft:copper_block"
+    EXP_COPPER = "minecraft:exposed_copper"
+    OX_COPPER = "minecraft:oxidized_copper"
     CRACKED = "minecraft:cracked_deepslate_tiles"
     CRACKED_BRICK = "minecraft:cracked_polished_blackstone_bricks"
+    MOSSY_BRICK = "minecraft:mossy_stone_bricks"
     CHARRED = "minecraft:coal_block"
+    GILDED = "minecraft:gilded_blackstone"
 
-    # 1. Главный корпус (десантный отсек + машинное отделение), z = 8..25, x = 8..18, y = 0..6
-    g.fill(8, 0, 8, 18, 5, 22, HULL)
-    g.fill(9, 6, 9, 17, 6, 22, ARMOR)
-    # Нижняя броня/лыжи
-    g.fill(9, 0, 4, 17, 0, 26, DARK)
-    # Вырезка внутреннего пространства десантного отсека (x=10..16, y=1..4, z=8..19)
-    g.carve(10, 1, 8, 16, 4, 19)
-    # Вырезка машинного отделения (x=10..16, y=1..4, z=21..25) и проём 3x3 в переборке z=20
-    g.fill(9, 0, 23, 17, 5, 26, HULL)
-    g.fill(10, 6, 23, 16, 6, 26, ARMOR)
-    g.carve(10, 1, 21, 16, 4, 25)
-    g.carve(12, 1, 20, 14, 3, 20)
+    # 1. Основной бронекорпус (десантный отсек + машинное отделение), x = 6..12, z = 4..18, y = 1..5
+    g.fill(6, 1, 4, 12, 4, 18, HULL)
+    g.fill(7, 5, 6, 11, 5, 18, ARMOR)
+    # Днище: центральный киль-балка y=0 под корпусом, посадочные опоры
+    g.fill(7, 0, 3, 11, 0, 17, DARK)
+    # Вырезка внутреннего пространства (десант z=4..12, переборка z=13, машинное z=14..17)
+    g.carve(7, 1, 4, 11, 3, 12)
+    g.carve(7, 1, 14, 11, 3, 17)
+    g.carve(8, 1, 13, 10, 2, 13)  # проём 3x2 в машинное отделение
+    g.set(8, 3, 13, "minecraft:polished_blackstone_slab", {"type": "top"})
+    g.set(10, 3, 13, "minecraft:polished_blackstone_slab", {"type": "top"})
 
-    # Внешние рёбра жёсткости и жёлтая маркировка бортов
-    for z in (9, 13, 17, 21, 25):
-        for x in (8, 18):
-            g.fill(x, 1, z, x, 5, z, TRIM)
-    g.fill(8, 3, 10, 8, 3, 12, STRIPE)
-    g.fill(18, 3, 10, 18, 3, 12, STRIPE)
+    # Панельные швы и рёбра жёсткости на бортах (комбинация deepslate/blackstone/chiseled)
+    for z in (5, 9, 13, 17):
+        for x in (6, 12):
+            g.fill(x, 1, z, x, 4, z, TRIM)
+            g.set(x, 2, z, CHISELED)
+    for x in (6, 12):
+        g.fill(x, 3, 6, x, 3, 8, ARMOR)
+        g.fill(x, 3, 10, x, 3, 12, ARMOR)
+        g.fill(x, 2, 6, x, 2, 8, BRICK)
+        g.fill(x, 1, 14, x, 1, 17, MOSSY_BRICK)
+        # Жёлтые/чёрные тактические полосы
+        g.set(x, 3, 7, STRIPE)
+        g.set(x, 3, 11, STRIPE)
+        # Молдинги-ступени вдоль верхнего края бортов
+        for z in (6, 7, 8, 10, 11, 12, 14, 15, 16):
+            side_face = "west" if x == 6 else "east"
+            g.set(x, 4, z, "minecraft:deepslate_tile_stairs", {"facing": side_face})
 
-    # 2. Нос и приоткрытая/повреждённая аппарель (z = 0..7)
-    # Клиновидное сужение к носу
-    g.fill(9, 0, 4, 17, 4, 7, HULL)
-    g.fill(10, 0, 2, 16, 3, 3, HULL)
-    g.fill(11, 0, 0, 15, 2, 1, ARMOR)
-    g.fill(10, 4, 5, 16, 4, 7, ARMOR)
-    # Внутренний проход от носовой рампы в десантный отсек (высота >= 2..3 блока)
-    g.carve(11, 1, 0, 15, 3, 7)
-    # Повреждённая опущенная рампа (вход пешком с земли)
-    g.fill(12, 0, 0, 14, 0, 2, DARK)
-    g.set(11, 1, 0, "minecraft:polished_blackstone_stairs", {"facing": "south"})
-    g.set(15, 1, 0, "minecraft:polished_blackstone_stairs", {"facing": "south"})
-    # Носовые маркировочные полосы и курсовые пушки
-    g.set(10, 2, 2, STRIPE)
-    g.set(16, 2, 2, STRIPE)
-    g.fill(9, 2, 2, 9, 2, 4, "minecraft:iron_bars")
-    g.fill(17, 2, 2, 17, 2, 4, "minecraft:iron_bars")
-    g.set(9, 2, 5, METAL)
-    g.set(17, 2, 5, METAL)
+    # Вентиляционные решётки на бортах и корме
+    g.set(6, 2, 15, "minecraft:iron_trapdoor", {"facing": "west", "half": "top", "open": "true"})
+    g.set(12, 2, 15, "minecraft:iron_trapdoor", {"facing": "east", "half": "top", "open": "true"})
+    g.set(6, 2, 16, "minecraft:iron_bars")
+    g.set(12, 2, 16, "minecraft:iron_bars")
 
-    # 3. Бронекабина («козырёк» пилота) z = 7..11, y = 4..7
-    g.fill(10, 5, 7, 16, 7, 11, ARMOR)
-    g.carve(11, 4, 8, 15, 6, 10)
-    # Остекление-визор кабины
-    g.fill(11, 5, 7, 15, 6, 7, "minecraft:cyan_stained_glass")
-    g.set(10, 5, 8, "minecraft:light_blue_stained_glass")
-    g.set(16, 5, 8, "minecraft:light_blue_stained_glass")
-    # Козырёк над стеклом
-    g.fill(10, 7, 6, 16, 7, 7, DARK)
-    # Интерьер кабины: кресло пилота и приборы (доступно через проход z=8..10)
-    g.set(13, 3, 9, METAL)  # приподнятый пол-подиум мостика
-    g.fill(12, 3, 8, 14, 3, 9, DARK)
-    g.set(13, 4, 9, "minecraft:polished_blackstone_stairs", {"facing": "north"})
-    g.set(13, 4, 8, "minecraft:observer", {"facing": "south"})
-    g.set(12, 4, 8, "minecraft:redstone_lamp", {"lit": "true"})
-    g.set(14, 4, 8, "minecraft:lever", {"face": "floor", "facing": "south"})
-    g.set(11, 4, 8, "minecraft:stone_button", {"face": "floor", "facing": "south"})
+    # 2. Нос и приоткрытая аппарель (z = 0..3)
+    g.fill(7, 1, 1, 11, 3, 3, HULL)
+    g.carve(8, 1, 1, 10, 2, 3)  # внутренний проход высотой 2 блока от носа в десант
+    # Клиновидные скосы носа
+    g.set(7, 3, 1, "minecraft:polished_deepslate_stairs", {"facing": "south"})
+    g.set(11, 3, 1, "minecraft:polished_deepslate_stairs", {"facing": "south"})
+    g.fill(8, 3, 2, 10, 3, 3, ARMOR)
+    g.set(9, 3, 1, "minecraft:polished_blackstone_slab", {"type": "bottom"})
+    # Аппарель/рампа (z=0..1) + hazard-полосы
+    g.fill(8, 0, 0, 10, 0, 2, DARK)
+    g.set(8, 1, 0, STRIPE)
+    g.set(10, 1, 0, BLACK_C)
+    g.set(7, 1, 1, STRIPE)
+    g.set(11, 1, 1, STRIPE)
+    # Эмблема-инсигния на носу (Gilded Blackstone + плита)
+    g.set(9, 3, 2, GILDED)
+    g.set(9, 4, 3, "minecraft:light_weighted_pressure_plate")
+    # Две носовые курсовые пушки
+    g.set(7, 2, 1, "minecraft:dispenser", {"facing": "north"})
+    g.set(11, 2, 1, "minecraft:dispenser", {"facing": "north"})
+    g.set(7, 2, 0, "minecraft:end_rod", {"facing": "north"})
+    g.set(11, 2, 0, "minecraft:end_rod", {"facing": "north"})
 
-    # 4. «Горб» и верхняя башня-орудие (Thunderhawk Battle Cannon)
-    g.fill(11, 7, 11, 15, 9, 19, ARMOR)
-    g.fill(12, 10, 12, 14, 10, 18, DARK)
-    g.set(12, 8, 11, STRIPE)
-    g.set(14, 8, 11, STRIPE)
-    # Длинный ствол над кабиной (z = 4..11, x = 13, y = 8..9)
-    g.fill(13, 8, 6, 13, 9, 11, DARK)
-    g.set(13, 8, 5, "minecraft:anvil", {"facing": "north"})
-    g.set(13, 8, 4, "minecraft:dispenser", {"facing": "north"})
-    g.set(13, 9, 5, "minecraft:iron_bars")
-    g.set(13, 8, 10, "minecraft:grindstone", {"face": "floor", "facing": "north"})
+    # 3. Передние канард-крылья (z = 5..7, x = 3..5 и 13..15, y = 4)
+    g.fill(4, 4, 5, 5, 4, 6, "minecraft:deepslate_tile_slab", {"type": "bottom"})
+    g.fill(13, 4, 5, 14, 4, 6, "minecraft:deepslate_tile_slab", {"type": "bottom"})
+    g.set(3, 4, 6, "minecraft:polished_blackstone_slab", {"type": "bottom"})
+    g.set(15, 4, 6, "minecraft:polished_blackstone_slab", {"type": "bottom"})
+    g.set(4, 4, 7, "minecraft:iron_trapdoor", {"facing": "south", "half": "bottom", "open": "false"})
+    g.set(14, 4, 7, "minecraft:iron_trapdoor", {"facing": "south", "half": "bottom", "open": "false"})
 
-    # 5. Передние канард-крылья (z = 7..10, x = 5..8 и 18..21, y = 5)
-    g.fill(6, 5, 8, 9, 5, 10, ARMOR)
-    g.fill(17, 5, 8, 20, 5, 10, ARMOR)
-    g.set(5, 5, 9, DARK)
-    g.set(5, 5, 10, DARK)
-    g.set(21, 5, 9, DARK)
-    g.set(21, 5, 10, DARK)
+    # 4. Бронекабина («козырёк» пилота, z = 4..7, y = 4..6)
+    g.fill(7, 4, 4, 11, 5, 7, ARMOR)
+    g.carve(8, 3, 5, 10, 4, 6)
+    # Рама и остекление визора
+    g.fill(8, 4, 4, 10, 4, 4, "minecraft:cyan_stained_glass")
+    g.set(7, 4, 5, "minecraft:light_blue_stained_glass")
+    g.set(11, 4, 5, "minecraft:light_blue_stained_glass")
+    # Нависающий бронекозырёк над стеклом
+    g.fill(7, 5, 4, 11, 5, 4, "minecraft:polished_blackstone_stairs", {"facing": "south", "half": "top"})
+    g.fill(8, 5, 5, 10, 5, 6, CHISELED_BLK)
+    g.set(7, 5, 6, "minecraft:iron_trapdoor", {"facing": "west", "half": "bottom", "open": "false"})
+    g.set(11, 5, 6, "minecraft:iron_trapdoor", {"facing": "east", "half": "bottom", "open": "false"})
 
-    # 6. Бортовые спонсоны тяжёлых болтеров (z = 11..14, x = 6..7 и 19..20, y = 2..3)
-    for sx in (7, 19):
-        g.fill(sx, 2, 12, sx, 3, 14, TRIM)
-    g.set(6, 2, 12, METAL)
-    g.set(6, 2, 11, "minecraft:iron_bars")
-    g.set(20, 2, 12, METAL)
-    g.set(20, 2, 11, "minecraft:iron_bars")
+    # 5. «Горб» и верхняя башня-орудие (Thunderhawk Battle Cannon, y = 6..8)
+    g.fill(8, 6, 8, 10, 7, 13, CHISELED_BLK)
+    g.set(8, 6, 9, EXP_COPPER)
+    g.set(10, 6, 9, EXP_COPPER)
+    g.set(8, 6, 11, "minecraft:iron_trapdoor", {"facing": "west", "half": "bottom", "open": "false"})
+    g.set(10, 6, 11, "minecraft:iron_trapdoor", {"facing": "east", "half": "bottom", "open": "false"})
+    g.set(9, 7, 8, "minecraft:grindstone", {"face": "floor", "facing": "north"})
+    g.set(9, 7, 12, "minecraft:anvil", {"facing": "north"})
+    g.set(9, 8, 10, "minecraft:heavy_weighted_pressure_plate")
+    g.set(9, 8, 11, "minecraft:polished_blackstone_slab", {"type": "bottom"})
+    # Длинный ствол над кабиной (z = 2..7, x = 9, y = 6..7)
+    g.fill(9, 6, 5, 9, 6, 7, "minecraft:polished_blackstone_wall")
+    g.set(9, 6, 4, "minecraft:dispenser", {"facing": "north"})
+    g.set(9, 6, 3, "minecraft:end_rod", {"facing": "north"})
+    g.set(9, 6, 2, "minecraft:lightning_rod", {"facing": "north"})
 
-    # 7. Основные крылья (x = 0..8 и 18..26, z = 15..22, y = 4..5)
+    # 6. Бортовые спонсоны с тяжёлыми болтерами (z = 8..10, x = 5 и 13, y = 2..3)
+    for sx in (5, 13):
+        face = "west" if sx == 5 else "east"
+        g.set(sx, 2, 9, "minecraft:observer", {"facing": "north"})
+        g.set(sx, 2, 8, "minecraft:end_rod", {"facing": "north"})
+        g.set(sx, 2, 10, TRIM)
+        g.set(sx, 3, 9, "minecraft:polished_blackstone_slab", {"type": "bottom"})
+        g.set(sx, 3, 10, "minecraft:dark_oak_trapdoor", {"facing": face, "half": "top", "open": "false"})
+
+    # 7. Основные крылья (x = 0..5 и 13..18, z = 11..16, y = 3..4)
     # Левое крыло
-    g.fill(4, 4, 15, 8, 5, 21, HULL)
-    g.fill(2, 4, 17, 3, 5, 22, ARMOR)
-    g.fill(0, 3, 18, 1, 4, 22, DARK)  # опущенная законцовка
+    g.fill(3, 3, 11, 5, 3, 15, HULL)
+    g.fill(1, 3, 12, 2, 3, 15, "minecraft:polished_deepslate_slab", {"type": "top"})
+    g.fill(0, 2, 13, 0, 2, 16, DARK)  # опущенная законцовка
+    g.set(2, 4, 13, "minecraft:polished_blackstone_pressure_plate")
+    g.set(3, 4, 14, STRIPE)
     # Правое крыло
-    g.fill(18, 4, 15, 22, 5, 21, HULL)
-    g.fill(23, 4, 17, 24, 5, 22, ARMOR)
-    g.fill(25, 3, 18, 26, 4, 22, DARK)  # опущенная законцовка
-    # Жёлтая маркировка на крыльях
-    g.fill(3, 5, 18, 3, 5, 20, STRIPE)
-    g.fill(23, 5, 18, 23, 5, 20, STRIPE)
+    g.fill(13, 3, 11, 15, 3, 15, HULL)
+    g.fill(16, 3, 12, 17, 3, 15, "minecraft:polished_deepslate_slab", {"type": "top"})
+    g.fill(18, 2, 13, 18, 2, 16, DARK)  # опущенная законцовка
+    g.set(16, 4, 13, "minecraft:polished_blackstone_pressure_plate")
+    g.set(15, 4, 14, STRIPE)
+    # Заклёпки и антенны на крыльях
+    g.set(4, 4, 11, "minecraft:polished_blackstone_button", {"face": "floor", "facing": "north"})
+    g.set(14, 4, 11, "minecraft:polished_blackstone_button", {"face": "floor", "facing": "north"})
+    g.set(1, 4, 15, "minecraft:lightning_rod", {"facing": "up"})
+    g.set(17, 4, 15, "minecraft:lightning_rod", {"facing": "up"})
+    # Внешние кабели-цепи от крыльев к фюзеляжу
+    g.set(5, 4, 13, "minecraft:chain", {"axis": "x"})
+    g.set(13, 4, 13, "minecraft:chain", {"axis": "x"})
 
-    # 8. Три двигателя: 2 боковые гондолы + 1 верхняя центральная турбина
-    for gx in (6, 18):
-        g.fill(gx, 3, 14, gx + 2, 6, 23, ARMOR)
-        g.carve(gx + 1, 4, 15, gx + 1, 5, 22)
-        g.set(gx + 1, 4, 14, "minecraft:iron_bars")
-        g.set(gx + 1, 5, 14, "minecraft:iron_bars")
-        # Сопло сзади (z = 23..24)
-        g.set(gx + 1, 4, 23, "minecraft:magma_block")
-        g.set(gx + 1, 5, 23, "minecraft:shroomlight")
-        g.fill(gx, 3, 24, gx + 2, 6, 24, DARK)
-        g.carve(gx + 1, 4, 24, gx + 1, 5, 24)
+    # 8. Три двигателя (2 боковые гондолы + 1 верхняя центральная турбина)
+    for gx in (4, 13):
+        g.fill(gx, 2, 10, gx + 1, 4, 16, ARMOR)
+        # Воздухозаборник спереди (z = 10)
+        g.set(gx, 3, 10, "minecraft:hopper", {"facing": "south"})
+        g.set(gx + 1, 3, 10, "minecraft:iron_bars")
+        # Медная обвязка и сопло (z = 15..17)
+        g.set(gx, 3, 14, EXP_COPPER)
+        g.set(gx + 1, 3, 14, OX_COPPER)
+        g.set(gx, 3, 16, "minecraft:magma_block")
+        g.set(gx + 1, 3, 16, "minecraft:shroomlight")
+        g.set(gx, 2, 17, "minecraft:polished_blackstone_stairs", {"facing": "south"})
+        g.set(gx + 1, 2, 17, "minecraft:polished_blackstone_stairs", {"facing": "south"})
+        g.set(gx, 4, 17, "minecraft:polished_blackstone_slab", {"type": "bottom"})
+        g.set(gx + 1, 4, 17, "minecraft:polished_blackstone_slab", {"type": "bottom"})
 
-    # Верхняя центральная турбина (x = 11..15, y = 6..8, z = 20..26)
-    g.fill(11, 6, 20, 15, 8, 25, DARK)
-    g.carve(12, 7, 21, 14, 7, 24)
-    g.fill(12, 7, 20, 14, 7, 20, "minecraft:iron_bars")
-    g.set(13, 7, 25, "minecraft:shroomlight")
-    g.fill(12, 6, 26, 14, 8, 26, TRIM)
-    g.clear(13, 7, 26)
+    # Верхняя центральная турбина (x = 8..10, y = 5..7, z = 14..18)
+    g.fill(8, 5, 14, 10, 6, 17, DARK)
+    g.set(9, 6, 14, "minecraft:iron_bars")
+    g.set(8, 6, 15, COPPER)
+    g.set(10, 6, 15, COPPER)
+    g.set(9, 6, 17, "minecraft:shroomlight")
+    g.set(9, 6, 18, "minecraft:blast_furnace", {"facing": "south"})
+    g.set(9, 7, 15, "minecraft:heavy_weighted_pressure_plate")
 
-    # 9. Хвост и высокий киль (z = 25..31)
-    g.fill(11, 1, 27, 15, 4, 29, HULL)
-    g.fill(12, 2, 30, 14, 4, 31, DARK)
+    # 9. Посадочные опоры (y = 0)
+    for lx, lz in ((7, 3), (11, 3), (5, 12), (13, 12)):
+        g.set(lx, 0, lz, "minecraft:anvil", {"facing": "north"})
+    g.set(5, 1, 12, "minecraft:deepslate_tile_wall")
+    g.set(13, 1, 12, "minecraft:deepslate_tile_wall")
+
+    # 10. Хвост и высокий киль (z = 18..21)
+    g.fill(8, 1, 19, 10, 3, 20, HULL)
+    g.set(9, 2, 21, DARK)
     # Горизонтальные стабилизаторы
-    g.fill(8, 5, 27, 18, 5, 30, ARMOR)
-    g.carve(8, 5, 27, 9, 5, 27)
-    g.carve(17, 5, 27, 18, 5, 27)
-    # Вертикальный киль (x = 13, y = 5..11, z = 26..31)
-    for step, y in enumerate(range(6, 12)):
-        z_start = 26 + min(step, 3)
-        g.fill(13, y, z_start, 13, y, 31, DARK if y >= 10 else ARMOR)
-    g.set(13, 9, 30, STRIPE)
+    g.fill(6, 4, 19, 12, 4, 21, "minecraft:polished_deepslate_slab", {"type": "bottom"})
+    g.set(6, 4, 19, "minecraft:iron_trapdoor", {"facing": "west", "half": "bottom", "open": "false"})
+    g.set(12, 4, 19, "minecraft:iron_trapdoor", {"facing": "east", "half": "bottom", "open": "false"})
+    # Вертикальный киль (x = 9, y = 4..8, z = 18..21)
+    g.fill(9, 4, 18, 9, 5, 21, ARMOR)
+    g.fill(9, 6, 19, 9, 7, 21, DARK)
+    g.set(9, 7, 20, STRIPE)
+    g.set(9, 8, 20, "minecraft:polished_blackstone_slab", {"type": "bottom"})
+    g.set(9, 8, 21, "minecraft:lightning_rod", {"facing": "up"})
 
-    # 10. Интерьер десантного и машинного отсеков
-    # Скамьи десанта вдоль бортов (проход по центру x=11..15 остаётся 5 блоков шириной и 4 высотой)
-    for z in (12, 13, 14, 15, 17, 18):
-        g.set(10, 1, z, "minecraft:oak_stairs", {"facing": "east"})
-        g.set(16, 1, z, "minecraft:oak_stairs", {"facing": "west"})
-    # Аварийное освещение внутри
-    g.set(13, 4, 12, "minecraft:soul_lantern", {"hanging": "true"})
-    g.set(13, 4, 17, "minecraft:lantern", {"hanging": "true"})
-    g.set(13, 4, 23, "minecraft:soul_lantern", {"hanging": "true"})
-    # Имитация реактора в машинном отделении (z = 22..25)
-    g.fill(12, 1, 24, 14, 3, 25, COPPER)
-    g.set(13, 2, 24, "minecraft:shroomlight")
-    g.set(12, 2, 24, "minecraft:blast_furnace", {"facing": "north"})
-    g.set(14, 2, 24, "minecraft:blast_furnace", {"facing": "north"})
-    g.set(13, 1, 23, "minecraft:observer", {"facing": "south"})
-    g.set(11, 2, 22, "minecraft:iron_bars")
-    g.set(15, 2, 22, "minecraft:iron_bars")
-    g.set(11, 3, 23, "minecraft:chain", {"axis": "y"})
-    g.set(15, 3, 23, "minecraft:chain", {"axis": "y"})
+    # 11. Детализация интерьера (кабина, десант, машинное)
+    # Кабина: подиум и кресло пилота + панель приборов + табличка
+    g.set(9, 2, 6, METAL)
+    g.set(9, 3, 6, "minecraft:polished_blackstone_stairs", {"facing": "north"})
+    g.set(9, 3, 5, "minecraft:observer", {"facing": "south"})
+    g.set(8, 3, 5, "minecraft:redstone_lamp", {"lit": "true"})
+    g.set(10, 3, 5, "minecraft:lever", {"face": "floor", "facing": "south"})
+    g.set(
+        8,
+        2,
+        5,
+        "minecraft:dark_oak_wall_sign",
+        {"facing": "south"},
+        _sign_nbt(["БОРТ КОВЧЕГ-07", "КОНТУР: АВАРИЯ", "VS2: ГОТОВ", ""]),
+    )
 
-    # 11. Два сундука с квестовым комплектом реставрации и аварийным БК
+    # Десантный отсек (z = 6..12, x = 7..11, проход по центру x = 8..10 высотой 2..3)
+    for z in (7, 9, 10):
+        g.set(7, 1, z, "minecraft:dark_oak_stairs", {"facing": "east"})
+        g.set(11, 1, z, "minecraft:dark_oak_stairs", {"facing": "west"})
+    g.set(7, 1, 6, "minecraft:barrel", {"facing": "east"})
+    g.set(11, 1, 6, "minecraft:barrel", {"facing": "west"})
+    g.set(9, 3, 8, "minecraft:soul_lantern", {"hanging": "true"})
+    g.set(9, 3, 11, "minecraft:lantern", {"hanging": "true"})
+    g.set(7, 3, 12, "minecraft:chain", {"axis": "z"})
+    g.set(11, 3, 12, "minecraft:chain", {"axis": "z"})
+
+    # Машинное отделение (z = 14..17, x = 7..11)
+    g.fill(8, 1, 16, 10, 2, 17, COPPER)
+    g.set(9, 2, 16, "minecraft:shroomlight")
+    g.set(8, 1, 16, "minecraft:blast_furnace", {"facing": "north"})
+    g.set(10, 1, 16, "minecraft:blast_furnace", {"facing": "north"})
+    g.set(9, 1, 15, "minecraft:observer", {"facing": "south"})
+    g.set(7, 2, 15, "minecraft:chain", {"axis": "y"})
+    g.set(11, 2, 15, "minecraft:chain", {"axis": "y"})
+    g.set(9, 3, 15, "minecraft:soul_lantern", {"hanging": "true"})
+    g.set(
+        7,
+        2,
+        14,
+        "minecraft:dark_oak_wall_sign",
+        {"facing": "east"},
+        _sign_nbt(["РЕАКТОР VS2", "ТЯГА: 0%", "УСТАНОВИТЕ", "ДВИГАТЕЛЬ"]),
+    )
+
+    # 12. Два сундука с квестовым комплектом и аварийным БК
     chest1_items = [
         _item_nbt(0, "vs_eureka:oak_ship_helm", 1),
         _item_nbt(1, "vs_eureka:engine", 1),
@@ -347,9 +438,9 @@ def build_thunderhawk() -> ShipGrid:
         _item_nbt(5, "minecraft:deepslate_tiles", 16),
     ]
     g.set(
-        10,
+        7,
         1,
-        11,
+        8,
         "minecraft:chest",
         {"facing": "east", "type": "single"},
         {"Items": (TAG_LIST, (TAG_COMPOUND, chest1_items))},
@@ -389,48 +480,45 @@ def build_thunderhawk() -> ShipGrid:
         ),
     ]
     g.set(
-        16,
+        11,
         1,
-        16,
+        11,
         "minecraft:chest",
         {"facing": "west", "type": "single"},
         {"Items": (TAG_LIST, (TAG_COMPOUND, chest2_items))},
     )
 
-    # 12. Детерминированные следы аварии (пробоины, оплавление, вырванные панели, 2 дыма)
-    # Пробоина в левом борту (x=8..9, z=14..16, y=2..4)
-    g.carve(8, 2, 14, 9, 4, 15)
-    g.set(8, 1, 14, CRACKED)
-    g.set(8, 1, 15, CHARRED)
-    g.set(8, 5, 14, CRACKED_BRICK)
-    g.set(8, 2, 16, CRACKED)
-    g.set(9, 1, 15, "minecraft:magma_block")
+    # 13. Детерминированные следы боя и аварии
+    # Рваная пробоина в левом борту (x=6, z=10..11, y=2..3)
+    g.clear(6, 2, 10)
+    g.clear(6, 3, 10)
+    g.set(6, 1, 10, CRACKED)
+    g.set(6, 1, 11, CHARRED)
+    g.set(6, 2, 11, "minecraft:iron_bars")
+    g.set(6, 4, 10, CRACKED_BRICK)
 
-    # Повреждённая левая гондола + дымящийся костёр
-    g.carve(6, 5, 18, 7, 6, 20)
-    g.set(6, 4, 19, CHARRED)
-    g.set(7, 4, 19, "minecraft:campfire", {"lit": "true", "facing": "north", "signal_fire": "true"})
+    # Повреждённая левая гондола + дым 1
+    g.clear(4, 4, 13)
+    g.set(4, 3, 13, CHARRED)
+    g.set(4, 4, 14, "minecraft:campfire", {"lit": "true", "facing": "north", "signal_fire": "true"})
 
-    # Вырванная панель на правом крыле (x=20..22, z=17..19)
-    g.carve(20, 4, 17, 22, 5, 19)
-    g.set(20, 4, 18, "minecraft:iron_bars")
-    g.set(21, 4, 18, "minecraft:exposed_copper")
-    g.set(19, 5, 17, CRACKED)
+    # Вырванная панель правого крыла + копоть
+    g.clear(15, 3, 12)
+    g.clear(16, 3, 13)
+    g.set(15, 3, 13, "minecraft:iron_bars")
+    g.set(16, 3, 12, EXP_COPPER)
+    g.set(14, 3, 12, CRACKED)
 
-    # Надломанная законцовка левого крыла (x=0..1, z=18..19)
-    g.carve(0, 3, 18, 1, 4, 19)
-    g.set(1, 3, 20, CRACKED_BRICK)
+    # Вторая точка дыма у правого борта (x=12, y=2, z=9)
+    g.set(12, 1, 9, CHARRED)
+    g.set(12, 2, 9, CRACKED_BRICK)
+    g.set(13, 1, 9, CHARRED)
+    g.set(13, 2, 9, "minecraft:campfire", {"lit": "true", "facing": "east", "signal_fire": "true"})
 
-    # Вторая точка дыма у правого спонсона/борта (x=17, y=2, z=13)
-    g.set(18, 2, 13, CRACKED)
-    g.set(18, 3, 13, CHARRED)
-    g.set(17, 1, 13, CHARRED)
-    g.set(17, 2, 13, "minecraft:campfire", {"lit": "true", "facing": "west", "signal_fire": "true"})
-
-    # Сколотый фрагмент верхнего киля
-    g.clear(13, 11, 29)
-    g.clear(13, 11, 30)
-    g.set(13, 10, 29, CRACKED_BRICK)
+    # Скол на законцовке левого крыла и киле
+    g.clear(0, 2, 14)
+    g.set(0, 2, 15, CRACKED_BRICK)
+    g.clear(9, 7, 21)
 
     return g
 
@@ -477,13 +565,15 @@ def export_nbt(g: ShipGrid, out_path: Path) -> None:
     print(f"Dimensions: {g.sx} x {g.sy} x {g.sz} (X x Y x Z)")
     print(f"Blocks: {len(block_entries)}, Palette states: {len(palette_list)}, File bytes: {out_path.stat().st_size}")
 
-    print("\n--- Top-down silhouette (Z=0..31 top->bottom, X=0..26 left->right) ---")
+    print("\n--- Top-down silhouette (Z=0..21 top->bottom, X=0..18 left->right) ---")
     for z in range(g.sz):
-        row = []
-        for x in range(g.sx):
-            has = any((x, y, z) in g.blocks for y in range(g.sy))
-            row.append("#" if has else ".")
+        row = ["#" if any((x, y, z) in g.blocks for y in range(g.sy)) else "." for x in range(g.sx)]
         print(f"z={z:2d} " + "".join(row))
+
+    print("\n--- Side silhouette (Y=8..0 top->bottom, Z=0..21 left->right) ---")
+    for y in range(g.sy - 1, -1, -1):
+        row = ["#" if any((x, y, z) in g.blocks for x in range(g.sx)) else "." for z in range(g.sz)]
+        print(f"y={y:2d} " + "".join(row))
 
 
 if __name__ == "__main__":
