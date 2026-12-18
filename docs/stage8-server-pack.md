@@ -1,7 +1,7 @@
 # Этап 8. Серверная сборка, упаковка и распространение («Ковчег в карантине», `0.7.0-stage8`)
 
 > [!NOTE]
-> **Решение D7 утверждено (`2026-12-18`):** выделенный Forge-сервер работает на **отдельном ПК-хосте** (`16 ГБ RAM`, `Ryzen 5 5600H`, headless — клиент на нём не запускается). Оба игрока (`ViteokGGG` и Глеб) подключаются с **других устройств**.
+> **Решение D7 утверждено (`2026-12-18`):** выделенный Forge-сервер работает на **отдельном ПК-хосте** (`16 ГБ RAM`, `Ryzen 5 5600H`, headless — клиент на нём не запускается, Radmin VPN IP: `26.161.151.180:25565`). Оба игрока (`ViteokGGG` и Глеб) подключаются с **других устройств** в одной сети **Radmin VPN** с **оффлайн-аккаунтами** (`online-mode=false`).
 
 ## 1. Архитектура: единый источник истины (`pack/`)
 
@@ -120,14 +120,22 @@
 - `view-distance=10`
 - `simulation-distance=8`
 - `max-tick-time=120000` *(запас при генерации пещер Alex's Caves)*
-- `online-mode=true`, `gamemode=survival`, `enable-command-block=true`, `max-players=2`, `white-list=true`, `enforce-whitelist=true`, `spawn-protection=0`, `motd=Kovcheg v Karantine (0.7.0-stage8)`.
+- `online-mode=false` *(оффлайн-аккаунты без лицензий; доступ ограничен `white-list=true` и сетью Radmin VPN)*, `gamemode=survival`, `enable-command-block=true`, `max-players=2`, `white-list=true`, `enforce-whitelist=true`, `spawn-protection=0`, `motd=Kovcheg v Karantine (0.7.0-stage8)`.
 
-### `server/whitelist.json` и добавление Глеба
-- В [server/whitelist.json](../server/whitelist.json) уже внесён владелец **`ViteokGGG`** (Mojang UUID `78abea99-527f-4945-befd-f15b69a830c6`). Пример с плейсхолдером `<НИК_ГЛЕБА>` лежит в [server/whitelist.json.example](../server/whitelist.json.example).
-- Чтобы добавить Глеба на запущенном сервере, выполните в консоли сервера:
+### Offline-режим, `server/whitelist.json` и добавление Глеба
+- **Важно по безопасности (`online-mode=false`):** в оффлайн-режиме сервер не проверяет подлинность Mojang-сессий, поэтому **не пробрасывайте порт `25565` на роутере в публичный интернет** — держите сервер доступным только внутри **Radmin VPN** (`26.161.151.180:25565`) / LAN и с включённым `white-list=true` + `enforce-whitelist=true`.
+- В оффлайн-режиме Minecraft вычисляет UUID игрока детерминированно как Java v3 UUID (MD5) от строки `"OfflinePlayer:<ник>"` (online Mojang UUID для `online-mode=false` не подходит).
+- В [server/whitelist.json](../server/whitelist.json) уже внесён владелец **`ViteokGGG`** (offline UUID: `b1e984b4-2883-31e1-95c1-74d7a67cb574`). Пример с плейсхолдером `<НИК_ГЛЕБА>` лежит в [server/whitelist.json.example](../server/whitelist.json.example).
+- Чтобы добавить Глеба на запущенном сервере (предпочтительно — сервер сам вычислит offline UUID), выполните в консоли сервера:
 
 ```text
 whitelist add <НИК_ГЛЕБА>
+```
+
+- Если нужно вычислить offline UUID заранее на Python (для ручной правки `whitelist.json`), используйте одну строку:
+
+```powershell
+python -c "import hashlib, uuid; b=bytearray(hashlib.md5(b'OfflinePlayer:<НИК_ГЛЕБА>').digest()); b[6]=(b[6]&0x0f)|0x30; b[8]=(b[8]&0x3f)|0x80; print(uuid.UUID(bytes=bytes(b)))"
 ```
 
 - Полезные команды whitelist и админки (в консоль сервера): `whitelist list`, `whitelist reload`, `whitelist on` / `whitelist off`, `op ViteokGGG`.
@@ -203,7 +211,7 @@ chmod +x run.sh
 На чистом сервере с Forge `47.4.0` можно подтянуть серверную часть напрямую из `pack.toml` (подставьте реальный URL):
 
 ```sh
-java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/<GITHUB_OWNER>/<GITHUB_REPO>/main/pack/pack.toml
+java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/BuMshkaFredi/Modpack/main/pack/pack.toml
 ```
 
 ---
@@ -220,20 +228,11 @@ ipconfig
 2. На **игровом ПК владельца** (в той же сети/роутере) в Minecraft откройте **Сетевая игра** → **Добавить сервер** и введите `<IPv4_хоста>:25565` (например, `192.168.1.50:25565`).
 3. *Совет:* в настройках роутера закрепите статический DHCP-адрес за ПК-хостом, чтобы локальный IP не менялся после перезагрузки.
 
-### 2. Подключение Глеба из другой сети (Radmin VPN / Tailscale / ZeroTier)
-Так как у хоста может не быть белого IP или проброса порта `25565` на роутере, для игры из разных сетей используется виртуальная локальная сеть (VPN-туннель без аренды VPS):
-
-- **Вариант 1 — Radmin VPN (проще всего для Windows):**
-  1. Установите **Radmin VPN** на ПК-хост и на ПК Глеба.
-  2. На ПК-хосте создайте новую сеть (имя + пароль).
-  3. На ПК Глеба нажмите **Присоединиться к сети** и введите имя и пароль.
-  4. Скопируйте виртуальный IPv4 ПК-хоста из окна Radmin VPN (обычно `26.x.x.x`) — Глеб подключается к `<IP_Radmin_хоста>:25565`.
-- **Вариант 2 — Tailscale (кроссплатформенно):**
-  1. Войдите в **Tailscale** на ПК-хосте (и на ПК Глеба, или расшарьте хост-машину на аккаунт Глеба через *Share machine* в админке Tailscale).
-  2. Глеб подключается по Tailscale IP (`100.x.x.x:25565`) или MagicDNS-имени хоста.
-- **Вариант 3 — ZeroTier:**
-  1. Создайте сеть в ZeroTier Central, подключите к ней ПК-хост и ПК Глеба по Network ID и авторизуйте оба узла в панели.
-  2. Глеб подключается по выданному ZeroTier IPv4 (`...:25565`).
+### 2. Подключение игроков в сети Radmin VPN (основной сценарий)
+Все игроки находятся в одной сети **Radmin VPN**:
+- **Адрес сервера:** **`26.161.151.180:25565`** (Radmin VPN IP ПК-хоста).
+- На ПК-хосте должна быть запущена сеть Radmin VPN, а на обоих игровых ПК выполнено подключение к этой сети.
+- При необходимости (если по какой-то причине используется другой туннель) возможны **Tailscale** или **ZeroTier** по той же схеме `<IP_туннеля>:25565`.
 
 ### 3. Windows Firewall на ПК-хосте (настраивается вручную)
 > [!NOTE]
@@ -271,7 +270,8 @@ New-NetFirewallRule -DisplayName "Minecraft Forge 25565" -Direction Inbound -Pro
   - Установлено **78** `.jar` в `.minecraft/mods/` (`oculus` на месте, `SimpleBackups` корректно пропущен).
   - Установлены `ComplementaryReimagined_r5.10.1.zip` и `ComplementaryReimagined_r5.10.1.zip.txt` в `.minecraft/shaderpacks/`.
   - Синхронизированы `config/`, `defaultconfigs/`, `kubejs/`, `tacz/zz_kovcheg_balance/`.
-- **Примечание:** тестовый прогон выполнялся локально через `http://127.0.0.1:18081/pack.toml`; для Глеба в [docs/gleb-install.md](gleb-install.md) и [dist/instance.cfg.template](../dist/instance.cfg.template) стоит заглушка `https://raw.githubusercontent.com/<GITHUB_OWNER>/<GITHUB_REPO>/main/pack/pack.toml` до публикации репозитория на GitHub.
+- **Примечание:** тестовый прогон выполнялся локально через `http://127.0.0.1:18081/pack.toml`; в [docs/gleb-install.md](gleb-install.md), [docs/install-agent.md](install-agent.md) и [dist/instance.cfg.template](../dist/instance.cfg.template) прописан реальный URL `https://raw.githubusercontent.com/BuMshkaFredi/Modpack/main/pack/pack.toml` (заработает сразу после `git push` в ветку `main`).
+- **Дополнительная проверка offline-mode (`tools/server-smoke-offline.log`):** подтверждены `SERVER IS RUNNING IN OFFLINE/INSECURE MODE!`, `1 whitelisted player(s): ViteokGGG` (offline UUID `b1e984b4-2883-31e1-95c1-74d7a67cb574`), `0 of a max of 2 players online`, `0` ошибок KubeJS, `6/58` FTB Quests, `exit code 0`.
 
 ---
 
@@ -279,13 +279,13 @@ New-NetFirewallRule -DisplayName "Minecraft Forge 25565" -Direction Inbound -Pro
 
 ### Основные риски
 1. **Рассинхрон коммитов:** клиент и сервер должны быть обновлены из **одного и того же Git-коммита** (`pack/pack.toml` version `0.7.0-stage8`).
-2. **Плейсхолдер GitHub URL:** пока репозиторий не запушен на GitHub, автообновление у Глеба по `raw.githubusercontent.com` не заработает (запасной план — экспорт `.mrpack` из Prism Launcher).
+2. **Публикация в GitHub (`BuMshkaFredi/Modpack`):** пока коммиты не запушены в ветку `main`, `raw.githubusercontent.com` вернёт 404 (запасной план — экспорт `.mrpack` из Prism Launcher).
 3. **Сложность `hard` + `Improved Mobs` + `Sculk Horde` (`difficulty_mode = "HARD"`):** ванильная сложность и сложность *Sculk Horde* выставлены на `hard` / `HARD`; на первом часе игры при желании можно временно снизить ванильную `difficulty=normal` в `server.properties` без перезапуска экономики.
 4. **Сон ПК-хоста / смена LAN IP:** отключайте спящий режим на хосте и используйте статический LAN IP или Radmin VPN / Tailscale / ZeroTier.
 
 ### Чек-лист перед сессией вдвоём
 - [ ] Клиент и сервер собраны из одного коммита (`git log --oneline -1`), `python server/refresh_pack_index.py` актуален.
-- [ ] На ПК-хосте стоит Forge `47.4.0` + Java 17, в `server.properties` заданы `allow-flight=true`, `difficulty=hard`, `max-tick-time=120000`, `max-players=2`, `white-list=true`, `online-mode=true`.
+- [ ] На ПК-хосте стоит Forge `47.4.0` + Java 17, в `server.properties` заданы `allow-flight=true`, `difficulty=hard`, `max-tick-time=120000`, `max-players=2`, `white-list=true`, `online-mode=false`.
 - [ ] В `whitelist.json` добавлены оба игрока (`ViteokGGG` и `<НИК_ГЛЕБА>`), порт `25565` разрешён в Windows Firewall на хосте, сон ПК-хоста отключён.
 - [ ] Если Глеб играет не из локальной сети — запущен **Radmin VPN / Tailscale / ZeroTier** на хосте и у Глеба.
 - [ ] В `simplebackups/` появляются `.zip` архивы при активных игроках.

@@ -7,5 +7,5 @@ max-tick-time=120000
 max-players=2
 white-list=true
 enforce-whitelist=true
-online-mode=true
+online-mode=false
 motd=Kovcheg v Karantine (0.7.0-stage8)
