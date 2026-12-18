@@ -1,7 +1,7 @@
-# Список модов сборки «Ковчег в карантине» (`0.5.1-stage5-tuning`, 64 мода)
+# Список модов сборки «Ковчег в карантине» (`0.6.0-stage7-wip`, 78 модов)
 
 **Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
-**Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **64 JAR**). Ни один мод не потребовал отката — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
+**Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **78 JAR**). Ни один мод не потребовал отката — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
 
 ## Состав вертикального среза (Этап 1, 16 JAR)
 
@@ -106,3 +106,30 @@
 - **Генерация и TPS:** биом-моды (*Biomes O' Plenty*, *Terralith*) не добавляются; сканеры радара имеют `15 с` КД во избежание просадки TPS при поиске структур.
 - **Экономика боссов и квестов:** дропы боссов, оценка сложности ([stage3-boss-difficulty.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-boss-difficulty.md)), бонусные партии тяжёлых калибров и привязка `sculkhorde:heart_of_purity` к `kubejs:apex_catalyst_t5` описаны в [stage3-boss-drops.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage3-boss-drops.md); кампания расширена до 6 глав (36 квестов) *FTB Quests*.
 - **Aquamirae (`7.1.14`):** патчит *Deep Frozen Ocean* в *Ice Maze* без добавления биом-модов; иммунитет *Captain Cornelia* действует только на ванильные `AbstractArrow` (пули *TaCZ* наносят урон).
+
+---
+
+## Добавлено на Этапе 7 (+14 JAR, итого 78 модов + 1 шейдерпак)
+
+| # | Мод | Версия / Файл | Источник (Modrinth slug) | Сторона | Обязательные зависимости / Примечание |
+| :-: | :--- | :--- | :--- | :---: | :--- |
+| 65 | **Oculus** | `1.20.1-1.8.0` (`oculus-mc1.20.1-1.8.0.jar`) | `oculus` | `client` | Загрузчик шейдеров под *Embeddium*; исключать на выделенном сервере |
+| 66 | **True Darkness Biomes** | `1.0.2` (`darkness-1.20.1-1.0.2.jar`) | `true-darkness-biomes` | `client` | Тёмные ночи/пещеры (`config/darkness.properties`); исключать на сервере |
+| 67 | **RyoamicLights** | `0.2.3+mc1.20.1-forge` (`RyoamicLights-forge-0.2.3+mc1.20.1.jar`) | `ryoamiclights` | `client` | Динамический свет от факелов/предметов; требует `obsidianui`; исключать на сервере |
+| 68 | **ObsidianUI** | `0.2.3+mc1.20.1-forge` (`ObsidianUI-forge-0.2.3+mc1.20.1.jar`) | `obsidianui` | `client` | Библиотека *RyoamicLights* |
+| 69 | **Sound Physics Remastered** | `forge-1.20.1-1.5.1` (`sound-physics-remastered-forge-1.20.1-1.5.1.jar`) | `sound-physics-remastered` | `client` | Эхо в пещерах и затухание звука за стенами крепости |
+| 70 | **Presence Footsteps [FORGE]** | `1.0.0` (`Presence Footsteps [FORGE] 1.0.0.jar`) | `presence-footsteps-forge` | `client` | Детализированные звуки шагов; исключать на сервере |
+| 71 | **AmbientSounds** | `6.4.0` (`AmbientSounds_FORGE_v6.4.0_mc1.20.1.jar`) | `ambientsounds` | `client` | Эмбиент окружения; требует `creativecore` |
+| 72 | **CreativeCore** | `2.12.43` (`CreativeCore_FORGE_v2.12.43_mc1.20.1.jar`) | `creativecore` | `client` | Библиотека *AmbientSounds* |
+| 73 | **AppleSkin** | `2.5.1+mc1.20.1` (`appleskin-forge-mc1.20.1-2.5.1.jar`) | `appleskin` | `client` | QoL: отображение насыщения еды |
+| 74 | **Mouse Tweaks** | `1.20.1-2.25.1-forge` (`MouseTweaks-forge-mc1.20.1-2.25.1.jar`) | `mouse-tweaks` | `client` | QoL: удобное перетаскивание в инвентаре |
+| 75 | **Controlling** | `12.0.2` (`Controlling-forge-1.20.1-12.0.2.jar`) | `controlling` | `client` | QoL: поиск по клавишам; требует `searchables` |
+| 76 | **Searchables** | `1.0.3` (`Searchables-forge-1.20.1-1.0.3.jar`) | `searchables` | `client` | Библиотека *Controlling* |
+| 77 | **Better Advancements** | `0.6.0.73` (`BetterAdvancements-Forge-1.20.1-0.6.0.73.jar`) | `better-advancements` | `client` | QoL: улучшенное окно достижений |
+| 78 | **Simple Night Vision Goggles** | `2.0.0` (`Night Vision V2-1.20.1.jar`) | `simple-night-vision-goggles` | `both` | Тактические очки ПНВ в слот *Curios* |
+
+**Шейдерпак по умолчанию (`pack/shaderpacks/`):** **Complementary Shaders - Reimagined `r5.10.1`** (`ComplementaryReimagined_r5.10.1.zip`, Modrinth `complementary-reimagined`) + мрачный пресет [ComplementaryReimagined_r5.10.1.zip.txt](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt) и автовыбор в [oculus.properties](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/config/oculus.properties).
+
+### Зафиксированные заметки Этапа 7
+- **Выделенный сервер (для Этапа 8):** 4 строго клиентских JAR (`oculus`, `darkness`, `ryoamiclights`, `presencefootsteps`) не содержат `clientSideOnly=true` в `mods.toml` и падают на `DEDICATED_SERVER` при загрузке `Screen`/`Toast` — на выделенном сервере их необходимо исключать (в манифестах `pack/mods/` у всех стоит `side = "client"`).
+- **Живая клиентская приёмка (не проверяется headless):** FPS с шейдерами, совместимость `Oculus 1.8.0` + `Embeddium 0.3.31` + `VS2 2.4.11` (корабли), PiP-прицелы `TaCZ`, небо *Alex's Caves* и динамический свет *RyoamicLights* требуют запуска живого клиента.

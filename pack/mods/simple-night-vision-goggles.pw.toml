@@ -1,0 +1,13 @@
+name = "Simple Night Vision Goggles"
+filename = "Night Vision V2-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Z58WQNTg/versions/89HTIuUN/Night%20Vision%20V2-1.20.1.jar"
+hash-format = "sha512"
+hash = "ceb354746a8f4c7f00cb92b63ca5e74696dc65ea76e6b3393190f98f10f2f0f994e0bb9d1884fe497f7e81fc7c840fafe9d289c00dc34d8acb89f81836961375"
+
+[update]
+[update.modrinth]
+mod-id = "Z58WQNTg"
+version = "89HTIuUN"

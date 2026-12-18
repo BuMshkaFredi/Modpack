@@ -329,13 +329,11 @@ flowchart TD
 
 ---
 
-## Этап 7. Тёмная атмосфера, звук, шейдеры и полировка *(выход на 60–90 модов)*
+## Этап 7. Тёмная атмосфера, звук, шейдеры и полировка *(выход на 60–90 модов)* — **[РЕАЛИЗОВАНО; требуется живая клиентская приёмка FPS/визуала]**
 
 ### Точки принятия решений владельцем
-- Выбор шейдера по умолчанию:
-  - *Complementary Reimagined/Unbound* с мрачным профилем (тёмные ночи, густой туман, пониженная насыщенность) — **самый стабильный** с *VS2*, *TaCZ* и *Alex's Caves*;
-  - *Insanity Shader* — самый хоррорный, но выше риск артефактов на прицелах *TaCZ* и кораблях *VS2*.
-- Уровень темноты в *True Darkness*: «абсолютная тьма в пещерах и безлунные ночи» (фонарики/ПНВ/фары корабля реально нужны) или чуть мягче.
+- ~~Выбор шейдера по умолчанию~~ — **✅ Решено (`2026-12-18`):** *Complementary Reimagined `r5.10.1`* с мрачным пресетом ([ComplementaryReimagined_r5.10.1.zip.txt](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt)) и автовыбором в [oculus.properties](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/config/oculus.properties).
+- ~~Уровень темноты в *True Darkness*~~ — **✅ Решено (`2026-12-18`):** «чуть мягче» (`dark_overworld=true`, `dark_skyless=false`, `gradual_moon_phase_darkness=true` в [darkness.properties](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/config/darkness.properties)) — темно, но видно без фонарика.
 
 ### Конкретные действия
 1. Добавить клиентский атмосферный пакет (не увеличивает нагрузку на сервер):
@@ -356,10 +354,11 @@ flowchart TD
 
 ### Риски версий и совместимости
 - **Oculus + VS2 + TaCZ + Alex's Caves — главный источник визуальных багов:**
-  - Если в *Alex's Caves* ломается небо/освещение с шейдером — отключить кастомные биом-шейдеры в `config/alexscaves-client.toml`.
-  - Если прицелы *TaCZ* (PiP / коллиматоры) чёрные или двоятся с *Oculus* — проверить настройки теней/прозрачности шейдера или отключить сложный PiP-рендер в клиентском конфиге *TaCZ*.
+  - Если в *Alex's Caves* ломается небо/освещение с шейдером — отключить кастомные биом-шейдеры в `config/alexscaves-client.toml` (`biome_ambient_light_coloring = false`, `biome_sky_overrides = false`, `biome_sky_fog_overrides = false`).
+  - Если прицелы *TaCZ* (PiP / коллиматоры) чёрные или двоятся с *Oculus* — проверить настройки теней/прозрачности шейдера или отключить `EnableExperimentalScopeLens = false` / `EnableScopeThermal = false` в `config/tacz-client.toml`.
   - Если мерцает корпус корабля *VS2* — отключить `Block Entity Culling` для кораблей или сменить пресет шейдера.
-- **Sound Physics Remastered + большие осады:** при 50+ мобах с эхом может слегка просаживать клиентский CPU — в конфиге уменьшить число отражений звука (`max_rays`).
+- **Sound Physics Remastered + большие осады:** при 50+ мобах с эхом может слегка просаживать клиентский CPU — в `soundphysics.properties` уменьшить `environment_evaluation_ray_count` и `max_occlusion_rays`.
+- **Выделенный сервер (Этап 8):** `oculus`, `true-darkness-biomes`, `ryoamiclights`, `presence-footsteps-forge` имеют `side = "client"` и не содержат `clientSideOnly=true` в `mods.toml` — обязательно исключать из серверной папки `mods/`.
 
 ---
 
@@ -417,6 +416,6 @@ flowchart TD
 ## Текущий статус и следующий шаг
 
 - **Этап 0** и **Этап 1** (`0.1.0-slice`, стресс-тест `2026-12-17` в `Kovcheg-Test-Arena`) **завершены с вердиктом `GO`** ([отчёт](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stress-test-report-2026-12-17.md), [чек-лист](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stress-test-checklist.md)).
-- **Этапы 2–6 (`0.5.1-stage5-tuning` / Этап 6):** реализованы технически (индустрия, баланс А1/Б1, боссы *Aquamirae*/*Alex's Caves*/*Deeper & Darker*, 4-тировый радар, Медблок **D6=А**, формальный аудит лута Этапа 4, и полная переработка **6 глав FTB Quests (`36 → 58` квестов)** с 3 дорожками, без бесплатных пушек/брони, с **10 читаемыми лор-книгами `minecraft:written_book`** и флавор-текстом, а также `0` битых ID по живому аудиту `BuiltInRegistries`). Живая кооп-приёмка с игроками запланирована пакетом на новом мире.
+- **Этапы 2–7 (`0.6.0-stage7-wip`):** реализованы технически (индустрия, баланс А1/Б1, боссы *Aquamirae*/*Alex's Caves*/*Deeper & Darker*, 4-тировый радар, Медблок **D6=А**, аудит лута Этапа 4, **6 глав FTB Quests (`58` квестов + `10` лор-книг)**, клиентский атмосферный пак **Этапа 7 (`78` модов)** с шейдером *Complementary Reimagined `r5.10.1`*, мрачным пресетом и *True Darkness* «чуть мягче»). Серверное 60-секундное профилирование *Spark* под рейдом пройдено (`20.0 TPS`, `0.4/0.7/1.0/4.3 мс`, `https://spark.lucko.me/sA7QsuFTSG`). **Требуется живая приёмка:** кооп-тест Этапов 2–6 на новом мире + клиентская проверка FPS и визуала шейдеров (*Oculus + VS2 + TaCZ + Alex's Caves*).
 - **Раунд 2 — Нативный рейд и воздушный десант (`2026-12-18`, мир `Kovcheg-NativeRaid`):** проверены нативные `RaidEvent` (4 волны × 30 мобов по `300 с`, ПВО-перехват разведчика за `44–55 с`, ядро `5/5`, турели `6→1`, `20.0 TPS`) и `GhastDeploymentEvent` (`TACZ Turrets` сбили `SculkGhastEntity` на `Y=193.9` за `56` патр., `0` капсул; без ПВО сброшено `6× sculk_metamorphosis_pod`). Выявленный P0-баг в [horde_director.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/horde_director.js) (`/shd raid` не существует в *Sculk Horde 0.12.7*) **исправлен и верифицирован** переводом `triggerHordeRaid` на нативный Java API `RaidEvent` (`/kovcheg_horde test_raid` → `WAVE_ACTIVE`). По решению владельца реализованы Вариант Б (пропуск `SCOUTING` → `RAID_INITIALIZATION` с `maxWaves=10`) и **форс-прорыв при запечатанной базе** (§7.7 [basedefense-report.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/basedefense-report.md): при провале `RAID_INITIALIZATION` из-за дверей/рва рейд запускается в `24–36` бл от базы, `19.99 / 20.0 TPS`). Проведено `20` живых тестов проходимости `BlockSearcher` (§7.6 [basedefense-report.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/basedefense-report.md)) и подготовлен полный гайд по очищению заражения [infection-cleansing.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/infection-cleansing.md).
-- **Следующий шаг:** пакетная живая кооп-приёмка Этапов 2–6 на новом мире (проверка синхронизации FTB Teams и боссов вдвоём) и переход к Этапу 7 (атмосфера/шейдеры) и Этапу 8 (D7).
+- **Следующий шаг:** пакетная живая приёмка Этапов 2–7 на новом мире (кооп FTB Teams, боссы, клиентский FPS и визуал шейдеров) и переход к Этапу 8 (выбор хостинга **D7** и сборка серверного/клиентского пакета).

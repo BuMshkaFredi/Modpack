@@ -1,12 +1,24 @@
 hash-format = "sha256"
 
 [[files]]
+file = ".packwizignore"
+hash = "f1e814280f8cdc43bf2afabeee1c8e1e66e57e41e2eb83a62da31d5177857502"
+
+[[files]]
+file = "README.md"
+hash = "b929b3d9232e2394abaafa3531656e1810609b87782664eb7e45bd57d4833ca0"
+
+[[files]]
 file = "config/apotheosis/adventure.cfg"
 hash = "b63f1c73c028014127ca85b2485c4f6102a6fcef274e8f3219bdc0256d9f6d2e"
 
 [[files]]
 file = "config/apotheosis/apotheosis.cfg"
 hash = "5f5a19f404cccc07c1bbd4bb22b78257f1dfbe448fe2b0682d10c84005ddbc99"
+
+[[files]]
+file = "config/darkness.properties"
+hash = "3ebc06bbbefb7fc97331121ec5882b22a9f3d807d45cd91b4294f5b48d35d7e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -43,6 +55,10 @@ hash = "f23169c213b6ef3be5db9ad02afe7ab0264a822138fe8e3614b3c58e2d752c5f"
 [[files]]
 file = "config/improvedmobs/common.toml"
 hash = "ae240ffc3425281d11b85861c84a2b6a0e81949344023f817443dde574fe4eed"
+
+[[files]]
+file = "config/oculus.properties"
+hash = "e94e1e2153deed25eaf139188d26529ec180868ce53ec02f510a2ac47f381275"
 
 [[files]]
 file = "config/sculkhorde_config.toml"
@@ -135,6 +151,11 @@ hash = "97c7bb52f05ded32ce64a4c9df083d59e0d17943bba28b213edfd341f10a6ae9"
 metafile = true
 
 [[files]]
+file = "mods/ambientsounds.pw.toml"
+hash = "e43abf4c3d3c78235148f5e7ead533cac11e12c98327bf542bdeea3be2df722a"
+metafile = true
+
+[[files]]
 file = "mods/apotheosis.pw.toml"
 hash = "6943993659fd2b5e14fa35963fd2bb80c8717ec906ff726586b29102efdf960a"
 metafile = true
@@ -142,6 +163,11 @@ metafile = true
 [[files]]
 file = "mods/apothic-attributes.pw.toml"
 hash = "7d00e89a114df44a68585293d9375fdcd70fd2c5c28af87dd340376f9cafff18"
+metafile = true
+
+[[files]]
+file = "mods/appleskin.pw.toml"
+hash = "da797ae9c5ae9ff26a8d54262e1b54be209acd63a38d0e97d00a8a01cb72c9e7"
 metafile = true
 
 [[files]]
@@ -157,6 +183,11 @@ metafile = true
 [[files]]
 file = "mods/artifacts.pw.toml"
 hash = "626732aa0020f1f5ae812b3f2be81a599e5138ff764b8cb2055e00ca8824d505"
+metafile = true
+
+[[files]]
+file = "mods/better-advancements.pw.toml"
+hash = "6c1eb3b0f1b0eef9f2bd8daafd9bee1ae4db53824700ddc18db38fcc4ca6041a"
 metafile = true
 
 [[files]]
@@ -192,6 +223,16 @@ metafile = true
 [[files]]
 file = "mods/construction-wand.pw.toml"
 hash = "e5d249d789a4a40f139d84e526b0c445529ad99d647cc5a5de39a23d23400848"
+metafile = true
+
+[[files]]
+file = "mods/controlling.pw.toml"
+hash = "ae0a3a2ada91088822989239b896b1ab0e4b870537bdcf46b2c7c0a5eea46e1f"
+metafile = true
+
+[[files]]
+file = "mods/creativecore.pw.toml"
+hash = "9b9a3ee86d95c354a27c6b75a7ac6303e5784966b9cd8e38430f2f9d7a2c2079"
 metafile = true
 
 [[files]]
@@ -315,6 +356,21 @@ hash = "33afbaa8785745c0e835a568de04e3e840409cc062d102d6b77e4f2b65edfd9c"
 metafile = true
 
 [[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "919300e0236bdad52e6951ab20a6d2b529af3614d9ccfe491c2b44dfe39f6daf"
+metafile = true
+
+[[files]]
+file = "mods/obsidianui.pw.toml"
+hash = "9cf8d81ecbaa711a3507b0e97cf3da1e9d5fed11715d54fc61d073e3d1f057b8"
+metafile = true
+
+[[files]]
+file = "mods/oculus.pw.toml"
+hash = "ea0949d24e6f1861d818def09246e20302a2ac2fa6038aa2089eea3567588956"
+metafile = true
+
+[[files]]
 file = "mods/patchouli.pw.toml"
 hash = "408bf5ebc6210026d0bc3ae6606d497b0ba635d8c1c37becbd4fffce51cea304"
 metafile = true
@@ -327,6 +383,11 @@ metafile = true
 [[files]]
 file = "mods/playeranimator.pw.toml"
 hash = "aefb7caf7025ca19c5a701703155197ad62de258b1fccd214aa46c757f83779c"
+metafile = true
+
+[[files]]
+file = "mods/presence-footsteps-forge.pw.toml"
+hash = "bf4480f07debe89216d2cddcc959ddafc121b0a05698ddcc23a911f6a269484d"
 metafile = true
 
 [[files]]
@@ -350,8 +411,18 @@ hash = "e1ce030ebe6fd78243ece0514c7f68634150a0f16c5bd0935978e7c5902f527e"
 metafile = true
 
 [[files]]
+file = "mods/ryoamiclights.pw.toml"
+hash = "5f627751330496f457dbb9bc25b5b119b2c0b918787edf78a94446b100937f6d"
+metafile = true
+
+[[files]]
 file = "mods/sculk-horde.pw.toml"
 hash = "bf0df85903a9ff9cf5dae19d32f6e9ddbdbea6b19cd75b6b6da6f22f572084b4"
+metafile = true
+
+[[files]]
+file = "mods/searchables.pw.toml"
+hash = "b453964c97825e80e139bcbac6c61f6b2bbddd1a2a898b807499e12b55e19c98"
 metafile = true
 
 [[files]]
@@ -362,6 +433,11 @@ metafile = true
 [[files]]
 file = "mods/shatterbyte-lib.pw.toml"
 hash = "4d056d3dcae21fe58ad63870328eb75465d3baf9113afa291f2983c14a2ec3d8"
+metafile = true
+
+[[files]]
+file = "mods/simple-night-vision-goggles.pw.toml"
+hash = "4e5644b738660e1f545c3835fe7ab95ab3bc3cfab2018702cc28275c994b8bae"
 metafile = true
 
 [[files]]
@@ -387,6 +463,11 @@ metafile = true
 [[files]]
 file = "mods/sophisticated-storage.pw.toml"
 hash = "f984be07cc1defd5a00dcfeab03df381da8689e718928065f7edb5ad0f512513"
+metafile = true
+
+[[files]]
+file = "mods/sound-physics-remastered.pw.toml"
+hash = "f3e549c9bf475158e3a631abf1cbcec1bcdb2009ea69e9640c2b4956228d0ad7"
 metafile = true
 
 [[files]]
@@ -430,6 +511,11 @@ hash = "a60c348bff2f7e1214cfb9aae908b5abce7c685827c441eb26902db9531604af"
 metafile = true
 
 [[files]]
+file = "mods/true-darkness-biomes.pw.toml"
+hash = "a741926b247fec0cf8814d730ae6eb0fe067d70d35288ff4a88c6df6810151c9"
+metafile = true
+
+[[files]]
 file = "mods/valkyrien-skies.pw.toml"
 hash = "380bacc16e7736fc791bfd34ab38684d69642a93b80da0543cd06b7cee8a36d0"
 metafile = true
@@ -442,6 +528,15 @@ metafile = true
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
 hash = "dffcfe9761e2bf7b766759e52ab802a35deb7d45b5688a5d6ce403024c980d81"
+metafile = true
+
+[[files]]
+file = "shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt"
+hash = "6ff3c640b9e5f8b25504d02cc75ec4fa79cedf07aeffbde3561816d52c640a77"
+
+[[files]]
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "a8367ce789d61bda7d6fde6b75061d4044670bd34f1cf9b9f079c9bca7c9d924"
 metafile = true
 
 [[files]]
