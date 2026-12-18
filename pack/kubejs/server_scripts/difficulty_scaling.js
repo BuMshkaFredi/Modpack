@@ -19,14 +19,10 @@ const DS_KB_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000004');
 const DS_SPD_BOOST_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000005');
 const DS_ANGEL_HP_UUID = DS_UUID.fromString('a1b2c3d4-1111-4000-8000-000000000001');
 
-// Боссы/крупные хищники, не реализующие Enemy (DinosaurEntity / WaterAnimal), но входящие в лестницу прогрессии
+// Боссы/крупные хищники и 10 мобов Sculk Horde, не реализующие Enemy (FlyingMob / WaterAnimal / PathfinderMob / DinosaurEntity)
 const FORCE_SCALE_HOSTILES = {
   'alexscaves:tremorsaurus': true,
-  'alexscaves:hullbreaker': true
-};
-
-// Полный чёрный список из старого Entity Configs (Improved Mobs), включая пассивных, нейтральных и 10 мобов Sculk Horde
-const DIFF_BLACKLIST = {
+  'alexscaves:hullbreaker': true,
   'sculkhorde:sculk_stinger': true,
   'sculkhorde:golem_of_wrath': true,
   'sculkhorde:sculk_salmon': true,
@@ -36,7 +32,11 @@ const DIFF_BLACKLIST = {
   'sculkhorde:sculk_phantom': true,
   'sculkhorde:sculk_leech': true,
   'sculkhorde:infestation_purifier': true,
-  'sculkhorde:sculk_guardian': true,
+  'sculkhorde:sculk_guardian': true
+};
+
+// Полный чёрный список из старого Entity Configs (Improved Mobs): пассивные, нейтральные и физика VS2
+const DIFF_BLACKLIST = {
   'valkyrienskies:vs_physics_entity': true,
   'minecraft:glow_squid': true,
   'minecraft:strider': true,
@@ -126,6 +126,7 @@ function computeMultipliers(d) {
 
 function isScalableHostile(entity) {
   if (!entity || !entity.isAlive() || entity.player) return false;
+  if (typeof entity.getAttribute !== 'function') return false;
   var typeId = String(entity.type);
   if (DIFF_BLACKLIST[typeId]) return false;
   if (FORCE_SCALE_HOSTILES[typeId]) return true;
@@ -401,15 +402,15 @@ ServerEvents.commandRegistry(event => {
               var dsZ0UpHp = Number(dsZ0.maxHealth);
               check('Live entity upgrade Day 0 -> Day 250 HP=100', Math.abs(dsZ0UpHp - 100.0) < 0.01, 'hp=' + dsZ0UpHp);
 
-              // 5. Исключения (корова и sculkhorde:sculk_guardian)
+              // 5. Исключения (корова и житель)
               var dsCow = spawnAt('minecraft:cow', 14, 80, 10);
-              var dsGuard = spawnAt('sculkhorde:sculk_guardian', 16, 80, 10);
+              var dsVil = spawnAt('minecraft:villager', 16, 80, 10);
               applyDifficultyToEntity(dsCow, dsD250, true);
-              applyDifficultyToEntity(dsGuard, dsD250, true);
+              applyDifficultyToEntity(dsVil, dsD250, true);
               check(
-                'Blacklisted cow & sculk_guardian untouched',
-                !dsCow.persistentData.contains('kovcheg_diff_applied') && !dsGuard.persistentData.contains('kovcheg_diff_applied'),
-                'cow=' + dsCow.persistentData.contains('kovcheg_diff_applied') + ', guard=' + dsGuard.persistentData.contains('kovcheg_diff_applied')
+                'Blacklisted cow & villager untouched',
+                !dsCow.persistentData.contains('kovcheg_diff_applied') && !dsVil.persistentData.contains('kovcheg_diff_applied'),
+                'cow=' + dsCow.persistentData.contains('kovcheg_diff_applied') + ', villager=' + dsVil.persistentData.contains('kovcheg_diff_applied')
               );
 
               // 6. Совместимость с boss_balance.js (sculkhorde:angel_of_reaping)
@@ -426,6 +427,50 @@ ServerEvents.commandRegistry(event => {
               applyDifficultyToEntity(dsHull, dsD250, true);
               var dsHullEhp = Number(dsHull.persistentData.getDouble('kovcheg_diff_ehp_ratio'));
               check('Non-Enemy boss scaling (hullbreaker)', dsHull.persistentData.contains('kovcheg_diff_applied') && dsHullEhp > 1.8, 'applied=' + dsHull.persistentData.contains('kovcheg_diff_applied') + ', maxHp=' + dsHull.maxHealth + ', ehpRatio=' + dsHullEhp.toFixed(3));
+
+              // 8. Все 10 сущностей Sculk Horde (День 0 -> День 250)
+              var sculkIds = [
+                'sculkhorde:sculk_stinger',
+                'sculkhorde:golem_of_wrath',
+                'sculkhorde:sculk_salmon',
+                'sculkhorde:sculk_squid',
+                'sculkhorde:sculk_pufferfish',
+                'sculkhorde:sculk_ghast',
+                'sculkhorde:sculk_phantom',
+                'sculkhorde:sculk_leech',
+                'sculkhorde:infestation_purifier',
+                'sculkhorde:sculk_guardian'
+              ];
+              var sculkFail = [];
+              var sculkReport = [];
+              for (var si = 0; si < sculkIds.length; si++) {
+                var sid = sculkIds[si];
+                setDayTimeSafe(0);
+                var sent = spawnAt(sid, 22 + si * 2, 80, 10);
+                applyDifficultyToEntity(sent, 0.0, true);
+                var bHp = Number(sent.maxHealth);
+                var dmgAttr0 = sent.getAttribute(DS_Attributes.ATTACK_DAMAGE);
+                var bDmg = dmgAttr0 ? Number(sent.getAttributeValue(DS_Attributes.ATTACK_DAMAGE)) : 0;
+
+                setDayTimeSafe(6000000);
+                applyDifficultyToEntity(sent, 250.0, false);
+                applyDifficultyToEntity(sent, 250.0, false);
+                var nHp = Number(sent.maxHealth);
+                var ehpR = Number(sent.persistentData.getDouble('kovcheg_diff_ehp_ratio'));
+                var nDmg = dmgAttr0 ? Number(sent.getAttributeValue(DS_Attributes.ATTACK_DAMAGE)) : 0;
+
+                var hpOk = (bHp * 5.0 > 1024.0)
+                  ? (nHp >= 1023.5 && Math.abs(nHp * ehpR - bHp * 5.0) < 1.5)
+                  : (Math.abs(nHp - bHp * 5.0) < 0.05);
+                var dmgOk = (!dmgAttr0 || bDmg <= 0) ? true : (Math.abs(nDmg - bDmg * 3.0) < 0.05);
+                var appliedOk = Number(sent.persistentData.getDouble('kovcheg_diff_applied')) === 250.0;
+                if (!hpOk || !dmgOk || !appliedOk) {
+                  sculkFail.push(sid);
+                }
+                sculkReport.push(`${sid}: d0(${bHp},${bDmg})->d250(${nHp},${nDmg},ehp=${ehpR.toFixed(2)})`);
+              }
+              console.info('[KovchegDiffTest] Sculk10: ' + sculkReport.join(' | '));
+              check('All 10 Sculk Horde mobs scale Day 0 -> Day 250', sculkFail.length === 0, sculkFail.length === 0 ? '10/10 ok' : 'failed=' + sculkFail.join(','));
             } catch (err) {
               console.error('[KovchegDiffTest] EXCEPTION: ' + err);
               ctx.source.sendFailure(Text.of('[KovchegDiffTest] EXCEPTION: ' + err));

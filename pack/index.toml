@@ -322,7 +322,7 @@ hash = "a3e5b5a9d78866c61a6dce0f6acd60034ba0caedfa3edc802a80843b274ef312"
 
 [[files]]
 file = "kubejs/server_scripts/difficulty_scaling.js"
-hash = "3ba0139ba60664613fbf341b71c4f0e7e4c6449855d9bf0066e988def0978367"
+hash = "8a3266cf6a70680e07a01cd014550ed3b720f87e47eb540ec3d92fa2c2c486c3"
 
 [[files]]
 file = "kubejs/server_scripts/horde_director.js"

@@ -76,3 +76,6 @@ d       = min(250.0, floor(dayTime / 2400) * 0.1)   // ровно +1.0 за де
 
 > [!NOTE]
 > **Обновление боссов (`BH-26`, `2026-12-19`):** `alexscaves:tremorsaurus` и `alexscaves:hullbreaker` включены в `FORCE_SCALE_HOSTILES`. Для боссов, чей расчётный HP превышает ванильный потолок атрибута `1024.0`, в [difficulty_scaling.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/difficulty_scaling.js) и [difficulty_damage_scaling.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/startup_scripts/difficulty_damage_scaling.js) введена EHP-компенсация (`kovcheg_diff_ehp_ratio`), масштабирующая входящий урон пропорционально.
+
+> [!NOTE]
+> **Включение 10 сущностей *Sculk Horde* в скейлинг (`2026-12-19`):** все 10 ранее исключённых сущностей (`sculk_stinger`, `golem_of_wrath`, `sculk_salmon`, `sculk_squid`, `sculk_pufferfish`, `sculk_ghast`, `sculk_phantom`, `sculk_leech`, `infestation_purifier`, `sculk_guardian`) удалены из `DIFF_BLACKLIST` (осталось 43 исключения: пассивные, жители, питомцы, `vs_physics_entity`) и добавлены в `FORCE_SCALE_HOSTILES` (чтобы скейлились независимо от интерфейса `Enemy`). Проверены в `/kovcheg_diff test` (День 0 → День 250: `HP ×5`, `DMG ×3`, `10/10` + `PASS 8/8`).
