@@ -259,7 +259,7 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 
 ## 11. Взлёт, масса и скорость (`v6b`, VS2 2.4.11 / Eureka 1.6.4)
 
-### 11.1. Реальная масса `Thunderhawk v6b` (`852` блока)
+### 11.1. Реальная масса `Thunderhawk v6b` (`852` → `858` блоков после добавления входов)
 
 По данным встроенного реестра `BlockStateInfo` (`VSGameConfig.SERVER.defaultBlockMass = 1000.0` кг и датапаки `vs_mass` в JAR-ах VS2/Eureka) и прямому замеру `ship.inertiaData.mass` на тестовом сервере ([tools/server-smoke-thunderhawk-physics.log](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/tools/server-smoke-thunderhawk-physics.log)):
 
@@ -327,4 +327,30 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 ### 11.4. Проверка на сервере (`tools/server-smoke-eureka-2x.log` и `tools/server-smoke-eureka-tuned.log`)
 
 - **Автоподхват для новых миров:** после удаления `world/serverconfig/valkyrienskies/vs_eureka.toml` Forge автоматически скопировал файл из `defaultconfigs/valkyrienskies/vs_eureka.toml`, а `EurekaConfig.SERVER` загрузил `massPerBalloon = 625000`, `speedMassScale = 1`, `linearBaseSpeed = 6`, `maxSpeedFromEngines = 24`, `enginePowerLinear = 80000000`, `linearMassScaling = 0.00003`, `turnSpeed = 4`, `turnAcceleration = 12` (`0` ошибок KubeJS).
-- **Сборка `v6b` + 1 штурвал + 1 двигатель + 4 белых баллона:** `blocks = 857`, `mass = 2 493 485` кг, `balloons = 4`, `helms = 1`, чистый запас подъёма `+6 515` кг (`balloonFactor = 1.0`). Живой полёт подтверждён владельцем в игре (`Assemble` + пилотирование + взлёт работают).
+- **Сборка `v6b` + 1 штурвал + 1 двигатель + 4 белых баллона:** `blocks = 857`, `mass = 2 493 485` кг, `balloons = 4`, `helms = 1`, чистый запас подъёма `+6 515` кг (`balloonFactor = 1.0`). Живой полёт подтверждён владельцем в игре (`Assemble` + пилотирование + взлёт работают). После добавления боковых входов (`+6` блоков, `~+2 310` кг) полная масса с базовым комплектом составляет `~2 496 795` кг и по-прежнему укладывается в `2 500 000` кг на `4` баллонах (запас `~+3 205` кг).
+
+---
+
+## 12. Входы на борт (`v6b` / `thunderhawk_wreck`)
+
+В `tools/thunderhawk/build_thunderhawk_v6.py` (`add_side_entrances_v6b`) на левом и правом бортах на уровне десантного отсека (`Z = 9` в локальных координатах структуры) добавлены симметричные входные узлы. Габариты структуры (`21×10×25`), якорь `origin = (310, 63, 228)`, центр `(320, 63, 240)` и защитный bbox (`309..331, 62..74, 227..253`) не изменились.
+
+| Борт | Локальные `(X, Y, Z)` | Мировые `(X, Y, Z)` при `baseY=63` | Блок и ориентация | Назначение |
+|---|---|---|---|---|
+| **Левый (запад)** | `(5, 0, 9)` | `(315, 63, 237)` | `minecraft:ladder[facing=west]` | Подъём с грунта (`Y=63`) на подножку |
+| Левый (запад) | `(6, 0, 9)` | `(316, 63, 237)` | `chisel:plates/iron_block` | Внешняя подножка-площадка перед дверью |
+| Левый (запад) | `(7, 0, 9)` | `(317, 63, 237)` | `alexscaves:scrap_metal_plate` | Металлический порог под дверью |
+| Левый (запад) | `(7, 1..2, 9)` | `(317, 64..65, 237)` | `minecraft:iron_door[facing=east,half=lower/upper,hinge=right]` | Железная дверь в десантный отсек |
+| Левый (запад) | `(6, 2, 8)` / `(8, 2, 8)` | `(316, 65, 236)` / `(318, 65, 236)` | `minecraft:dark_oak_button[face=wall,facing=west/east]` | Кнопки открытия снаружи и изнутри |
+| **Правый (восток)** | `(15, 0, 9)` | `(325, 63, 237)` | `minecraft:ladder[facing=east]` | Подъём с грунта (`Y=63`) на подножку |
+| Правый (восток) | `(14, 0, 9)` | `(324, 63, 237)` | `chisel:plates/iron_block` | Внешняя подножка-площадка перед дверью |
+| Правый (восток) | `(13, 0, 9)` | `(323, 63, 237)` | `alexscaves:scrap_metal_plate` | Металлический порог под дверью |
+| Правый (восток) | `(13, 1..2, 9)` | `(323, 64..65, 237)` | `minecraft:iron_door[facing=west,half=lower/upper,hinge=left]` | Железная дверь в десантный отсек |
+| Правый (восток) | `(14, 2, 8)` / `(12, 2, 8)` | `(324, 65, 236)` / `(322, 65, 236)` | `minecraft:dark_oak_button[face=wall,facing=east/west]` | Кнопки открытия снаружи и изнутри |
+
+### Особенности конструкции и защиты
+
+- **Свободный проход:** спонсонные `end_rod` в `(6, 2, 9)` / `(14, 2, 9)` и передняя пара скамеек `dark_oak_stairs` в `(8, 1, 9)` / `(12, 1, 9)` убраны — коридор высотой `2` блока (`y = 1..2`) от обеих дверей в десантный отсек полностью свободен; сундуки (`Z=10`, `Z=13`), бочки (`Z=8`) и табличка (`Z=7`) не затронуты.
+- **Почему `iron_door` + `dark_oak_button`:** сохраняется чистый стальной стиль без деревянных полотен и без `securitycraft:*` (который находится в `#vs_eureka:assemble_blacklist`). Кнопки стоят на токопроводящем блоке стены `alexscaves:scrap_metal` (`Z=8`, подтверждено `isRedstoneConductor = true`), открывают дверь ПКМ и автоматически закрывают её, не пуская мобов внутрь.
+- **Защита обломков ([thunderhawk_protect.js](../pack/kubejs/server_scripts/thunderhawk_protect.js)):** `minecraft:iron_door` и `minecraft:dark_oak_button` добавлены в `PROTECTED_HULL_IDS` (их нельзя сломать киркой, но `BlockEvents.rightClicked` не блокируется — двери свободно открываются кнопками). `minecraft:ladder` намеренно **не** добавлен в `PROTECTED_HULL_IDS`, поэтому лестницы можно свободно ломать и переставлять.
+- **Проверка (`tools/server-smoke-thunderhawk-doors.log`):** `100%` BFS-связность и валидация опор в `build_thunderhawk_v6.py` (`858` блоков), `kovcheg_ship respawn` (`respawn=true`), `kovcheg_ship info` (`chest1=6`, `chest2=7`), `kovcheg_ship_protect_test` **`PASS checks=42/42`** (включая наличие всех `18` блоков левого/правого входов, проводимость опоры под кнопкой, защиту дверей/кнопок и разрешение ломать лестницы на земле и на собранном корабле VS2), `0` ошибок KubeJS.

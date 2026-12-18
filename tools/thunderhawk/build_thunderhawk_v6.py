@@ -253,9 +253,45 @@ def check_no_valuable_blocks_v6b(g: ShipGrid) -> None:
     print("[v6b] No valuable resource blocks check PASSED")
 
 
+def add_side_entrances_v6b(g: ShipGrid, pal: dict[str, str]) -> None:
+    """Добавляет симметричные боковые входы (лестница + площадка + порог + железная дверь + кнопки) на z=9 для v6b."""
+    # Убираем торчащие спонсонные end_rod и передние скамьи, чтобы проход y=1..2 в десантный отсек был свободен
+    for pos in (
+        (6, 1, 9),
+        (6, 2, 9),
+        (8, 1, 9),
+        (8, 2, 9),
+        (12, 1, 9),
+        (12, 2, 9),
+        (14, 1, 9),
+        (14, 2, 9),
+    ):
+        g.clear(*pos)
+
+    # Левый борт (запад, x = 5..8)
+    g.set(7, 0, 9, pal["hull_base"])
+    g.set(6, 0, 9, pal["hull_chiseled"])
+    g.set(5, 0, 9, "minecraft:ladder", {"facing": "west", "waterlogged": "false"})
+    g.set(7, 1, 9, "minecraft:iron_door", {"facing": "east", "half": "lower", "hinge": "right", "open": "false", "powered": "false"})
+    g.set(7, 2, 9, "minecraft:iron_door", {"facing": "east", "half": "upper", "hinge": "right", "open": "false", "powered": "false"})
+    g.set(6, 2, 8, "minecraft:dark_oak_button", {"face": "wall", "facing": "west", "powered": "false"})
+    g.set(8, 2, 8, "minecraft:dark_oak_button", {"face": "wall", "facing": "east", "powered": "false"})
+
+    # Правый борт (восток, x = 12..15)
+    g.set(13, 0, 9, pal["hull_base"])
+    g.set(14, 0, 9, pal["hull_chiseled"])
+    g.set(15, 0, 9, "minecraft:ladder", {"facing": "east", "waterlogged": "false"})
+    g.set(13, 1, 9, "minecraft:iron_door", {"facing": "west", "half": "lower", "hinge": "left", "open": "false", "powered": "false"})
+    g.set(13, 2, 9, "minecraft:iron_door", {"facing": "west", "half": "upper", "hinge": "left", "open": "false", "powered": "false"})
+    g.set(14, 2, 8, "minecraft:dark_oak_button", {"face": "wall", "facing": "east", "powered": "false"})
+    g.set(12, 2, 8, "minecraft:dark_oak_button", {"face": "wall", "facing": "west", "powered": "false"})
+
+
 def build_v6(pal: dict[str, str], mod_bs: set[str]) -> None:
     g = build_metallic_night_hunter(pal)
     convert_interior_to_pure_steel(g, pal)
+    if pal["file"] == "thunderhawk_v6b.nbt":
+        add_side_entrances_v6b(g, pal)
     check_pure_steel(g, pal["label"])
     if pal["file"] == "thunderhawk_v6b.nbt":
         check_no_valuable_blocks_v6b(g)

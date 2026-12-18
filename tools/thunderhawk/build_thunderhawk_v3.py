@@ -241,6 +241,8 @@ def is_full_support(entry: tuple[str, dict | None, dict | None] | None) -> bool:
         "hopper",
         "rebar",
         "glass_pane",
+        "_door",
+        "ladder",
     )
     if any(tok in name for tok in non_full_tokens):
         return False
@@ -280,11 +282,50 @@ def validate_connectivity_and_supports(g: ShipGrid) -> None:
             if not is_full_support(g.blocks.get(back)):
                 raise AssertionError(f"Wall sign at {pos} lacks full block behind it at {back}: {g.blocks.get(back)}")
 
-        elif name.endswith("_button") or name.endswith("_pressure_plate") or name == "lever" or name == "campfire" or (name == "anvil" and y > 0):
+        elif name.endswith("_button") or name == "lever":
+            face = p.get("face", "floor")
+            if face == "wall":
+                dx, dy, dz = FACING_BACK[p["facing"]]
+                back = (x + dx, y + dy, z + dz)
+                if not is_full_support(g.blocks.get(back)):
+                    raise AssertionError(f"Wall-mounted {bid} at {pos} lacks full block behind it at {back}: {g.blocks.get(back)}")
+            elif face == "ceiling":
+                above = g.blocks.get((x, y + 1, z))
+                if not is_full_support(above):
+                    raise AssertionError(f"Ceiling-mounted {bid} at {pos} lacks full block above: {above}")
+            else:
+                below = g.blocks.get((x, y - 1, z))
+                ok_slab = below is not None and below[0].endswith("_slab") and (below[1] or {}).get("type") == "top"
+                if not (is_full_support(below) or ok_slab):
+                    raise AssertionError(f"Floor-mounted {bid} at {pos} lacks support below: {below}")
+
+        elif name.endswith("_pressure_plate") or name == "campfire" or (name == "anvil" and y > 0):
             below = g.blocks.get((x, y - 1, z))
             ok_slab = below is not None and below[0].endswith("_slab") and (below[1] or {}).get("type") == "top"
             if not (is_full_support(below) or ok_slab):
                 raise AssertionError(f"Floor-mounted {bid} at {pos} lacks support below: {below}")
+
+        elif name == "ladder":
+            dx, dy, dz = FACING_BACK[p["facing"]]
+            back = (x + dx, y + dy, z + dz)
+            if not is_full_support(g.blocks.get(back)):
+                raise AssertionError(f"Ladder at {pos} lacks full block behind it at {back}: {g.blocks.get(back)}")
+
+        elif name.endswith("_door"):
+            half = p.get("half")
+            if half == "lower":
+                below = g.blocks.get((x, y - 1, z))
+                if not is_full_support(below):
+                    raise AssertionError(f"Door lower half at {pos} lacks full support below: {below}")
+                upper = g.blocks.get((x, y + 1, z))
+                if upper is None or upper[0] != bid or (upper[1] or {}).get("half") != "upper":
+                    raise AssertionError(f"Door lower half at {pos} lacks matching upper half at {(x, y + 1, z)}: {upper}")
+            elif half == "upper":
+                lower = g.blocks.get((x, y - 1, z))
+                if lower is None or lower[0] != bid or (lower[1] or {}).get("half") != "lower":
+                    raise AssertionError(f"Door upper half at {pos} lacks matching lower half at {(x, y - 1, z)}: {lower}")
+            else:
+                raise AssertionError(f"Door at {pos} has invalid half={half!r}")
 
         elif name in ("lantern", "soul_lantern") and p.get("hanging") == "true":
             above = g.blocks.get((x, y + 1, z))

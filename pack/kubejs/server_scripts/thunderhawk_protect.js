@@ -41,6 +41,7 @@ var PROTECTED_HULL_IDS = {
   'minecraft:blast_furnace': true,
   'minecraft:chain': true,
   'minecraft:cyan_stained_glass': true,
+  'minecraft:dark_oak_button': true,
   'minecraft:dark_oak_stairs': true,
   'minecraft:dark_oak_wall_sign': true,
   'minecraft:dispenser': true,
@@ -48,6 +49,7 @@ var PROTECTED_HULL_IDS = {
   'minecraft:heavy_weighted_pressure_plate': true,
   'minecraft:hopper': true,
   'minecraft:iron_bars': true,
+  'minecraft:iron_door': true,
   'minecraft:iron_trapdoor': true,
   'minecraft:lever': true,
   'minecraft:lightning_rod': true,
@@ -67,6 +69,7 @@ var MARKER_HULL_IDS = {
   'chisel:rivets/iron_block': true
 };
 
+// minecraft:ladder намеренно не включён в PROTECTED_HULL_IDS, чтобы лестницы можно было свободно ломать/переставлять.
 var ALLOWED_BREAK_IDS = {
   'minecraft:chest': true,
   'minecraft:trapped_chest': true,
@@ -446,6 +449,9 @@ ServerEvents.commandRegistry(event => {
 
         var checks = [
           ['hull_inside_protected', shouldCancelBreak(srv, 'minecraft:overworld', false, 'thermal:lead_block', 320, box.baseY + 2, 240) === true],
+          ['door_inside_protected', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:iron_door', 317, box.baseY + 1, 237) === true],
+          ['button_inside_protected', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:dark_oak_button', 316, box.baseY + 2, 236) === true],
+          ['ladder_inside_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:ladder', 315, box.baseY, 237) === false],
           ['helm_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'vs_eureka:oak_ship_helm', 320, box.baseY + 2, 240) === false],
           ['balloon_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'vs_eureka:white_balloon', 320, box.baseY + 2, 240) === false],
           ['chest_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:chest', 318, box.baseY + 1, 238) === false],
@@ -456,6 +462,7 @@ ServerEvents.commandRegistry(event => {
           ['explosion_outside_allowed', shouldCancelExplosion(srv, 'minecraft:overworld', 4, 200, 70, 200) === false]
         ];
 
+        var BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
         var netheriteCount = 0;
         var ironBlockCount = 0;
         var x = 0;
@@ -463,6 +470,44 @@ ServerEvents.commandRegistry(event => {
         var z = 0;
         var bid = '';
         if (overworld) {
+          var mountPos = new BlockPos(317, box.baseY + 2, 236);
+          checks.push([
+            'door_mount_conducts_redstone',
+            Boolean(overworld.getBlock(317, box.baseY + 2, 236).blockState.isRedstoneConductor(overworld, mountPos))
+          ]);
+          var entranceBlocks = [
+            ['left_ladder', 315, box.baseY, 237, 'minecraft:ladder', 'facing=west'],
+            ['left_landing', 316, box.baseY, 237, 'chisel:plates/iron_block', ''],
+            ['left_threshold', 317, box.baseY, 237, 'alexscaves:scrap_metal_plate', ''],
+            ['left_door_lower', 317, box.baseY + 1, 237, 'minecraft:iron_door', 'half=lower'],
+            ['left_door_upper', 317, box.baseY + 2, 237, 'minecraft:iron_door', 'half=upper'],
+            ['left_btn_out', 316, box.baseY + 2, 236, 'minecraft:dark_oak_button', 'facing=west'],
+            ['left_btn_in', 318, box.baseY + 2, 236, 'minecraft:dark_oak_button', 'facing=east'],
+            ['left_pass_lower', 318, box.baseY + 1, 237, 'minecraft:air', ''],
+            ['left_pass_upper', 318, box.baseY + 2, 237, 'minecraft:air', ''],
+            ['right_ladder', 325, box.baseY, 237, 'minecraft:ladder', 'facing=east'],
+            ['right_landing', 324, box.baseY, 237, 'chisel:plates/iron_block', ''],
+            ['right_threshold', 323, box.baseY, 237, 'alexscaves:scrap_metal_plate', ''],
+            ['right_door_lower', 323, box.baseY + 1, 237, 'minecraft:iron_door', 'half=lower'],
+            ['right_door_upper', 323, box.baseY + 2, 237, 'minecraft:iron_door', 'half=upper'],
+            ['right_btn_out', 324, box.baseY + 2, 236, 'minecraft:dark_oak_button', 'facing=east'],
+            ['right_btn_in', 322, box.baseY + 2, 236, 'minecraft:dark_oak_button', 'facing=west'],
+            ['right_pass_lower', 322, box.baseY + 1, 237, 'minecraft:air', ''],
+            ['right_pass_upper', 322, box.baseY + 2, 237, 'minecraft:air', '']
+          ];
+          var ei = 0;
+          var eb = null;
+          var bObj = null;
+          var bStateStr = '';
+          for (ei = 0; ei < entranceBlocks.length; ei++) {
+            eb = entranceBlocks[ei];
+            bObj = overworld.getBlock(eb[1], eb[2], eb[3]);
+            bStateStr = bObj ? String(bObj.blockState) : '';
+            checks.push([
+              eb[0],
+              Boolean(bObj && String(bObj.id) === eb[4] && (eb[5] === '' || bStateStr.indexOf(eb[5]) !== -1))
+            ]);
+          }
           for (x = box.minX; x <= box.maxX; x++) {
             for (y = box.minY; y <= box.maxY; y++) {
               for (z = box.minZ; z <= box.maxZ; z++) {
@@ -479,7 +524,6 @@ ServerEvents.commandRegistry(event => {
         if (overworld && getShipWorld(srv)) {
           var VSAssembler = Java.loadClass('org.valkyrienskies.mod.common.assembly.ShipAssembler');
           var HashSet = Java.loadClass('java.util.HashSet');
-          var BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
           var testY = box.baseY + 10;
           srv.runCommandSilent('execute in minecraft:overworld run setblock 315 ' + testY + ' 240 alexscaves:scrap_metal');
           srv.runCommandSilent('execute in minecraft:overworld run setblock 316 ' + testY + ' 240 alexscaves:scrap_metal');
@@ -498,6 +542,9 @@ ServerEvents.commandRegistry(event => {
 
           checks.push(['ship_bound', boundId === String(testShip.getId())]);
           checks.push(['ship_hull_protected', shouldCancelBreak(srv, 'minecraft:overworld', false, 'alexscaves:scrap_metal', sx, sy, sz) === true]);
+          checks.push(['ship_door_protected', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:iron_door', sx, sy, sz) === true]);
+          checks.push(['ship_button_protected', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:dark_oak_button', sx, sy, sz) === true]);
+          checks.push(['ship_ladder_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:ladder', sx, sy, sz) === false]);
           checks.push(['ship_helm_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'vs_eureka:oak_ship_helm', sx, sy, sz) === false]);
           checks.push(['ship_chest_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:chest', sx, sy, sz) === false]);
           checks.push(['ship_custom_block_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:oak_planks', sx, sy, sz) === false]);
