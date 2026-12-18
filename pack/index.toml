@@ -14,7 +14,7 @@ hash = "3ebc06bbbefb7fc97331121ec5882b22a9f3d807d45cd91b4294f5b48d35d7e2"
 
 [[files]]
 file = "config/epicsiegemod-common.toml"
-hash = "b742154932f28a97935c93947c1698fbbe46b499771038c1693183b74dec3f43"
+hash = "a0b5b078fad840909c8281640bb433804d447166e3e66d22061f7fa5fecefbc6"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
