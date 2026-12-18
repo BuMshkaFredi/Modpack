@@ -30,7 +30,7 @@ hash = "619ef9050eaf8096334732e030aed68670f4888613f93bf0a2b7d414ca088204"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_escalation_and_otherside.snbt"
-hash = "37393996a6729c10a374ff9d4df1166f69c9a2dbfa996ac90a7b7471cd5621b6"
+hash = "c03ff48dae63c2417701de868bfd12c7ef3911475732b545bb38c8ce5820884f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_total_war.snbt"
@@ -79,6 +79,86 @@ hash = "91a9c142a5a77de6319f04df39d5f970c55a3f584ef8790902d275009168dece"
 [[files]]
 file = "defaultconfigs/valkyrienskies/vs_eureka.toml"
 hash = "01990390b3fe839c5a557037cab39461e469960ecfe5af45d0ae7be75c442c3b"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/apex_catalyst_t5.json"
+hash = "117947e830f3b4372c333634d0229158c2bc7982ac09ca534f4a4c1f08ea007c"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/bio_medkit_t1.json"
+hash = "3e2f542d865c33f04fb66de5e5660b88eccc3c68ae53fcb34af8a885d97bde46"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/containment_core_t3.json"
+hash = "d82a34d37fb10ae9961a0b698ba592bf7b86add032708edb42cda022c09ddce1"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/military_stim_t2.json"
+hash = "596b9a79048bbbb02f156959b5f2860ef6584f1d0be0301ad93c191e37af290c"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/otherside_matrix_t4.json"
+hash = "e898a47678503a6a011b2c177d445cf51f03893409fcab78c6ef279b2698f022"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/quarantine_chip_t2.json"
+hash = "d1c9928e6f27022cf6fe8e2b78b397cc92fad5d6eae0bcf68dcd376f630a6c5d"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/radar_scanner_t1.json"
+hash = "b2f721ff4af2ee7d4938b23b2a506795042f527d1674fd5985bd2bf371deb9a9"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/radar_scanner_t2.json"
+hash = "f7164c0d609a0a76f98e4c4fcfe172d9ecc83d9583340b79c3fc30947a5eed68"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/radar_scanner_t3.json"
+hash = "674aea6a9fc408110c117d2d55ef6379836cb8b6aea410d78ded5720e478c3f1"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/radar_scanner_t4.json"
+hash = "b10ec2528fc3644b3480160321bb8a1c7203ab6b6479820477bc539550943f12"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/apex_catalyst_t5.png"
+hash = "cdd3acd69f469d4170c54a55ae0214393770c4bfef9ec71a3b7a81f19efbbda3"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/bio_medkit_t1.png"
+hash = "2f7365810d7fc53e9fb084e634f64b71bdc2f9a70254dc13f544d640a5a1c6ea"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/containment_core_t3.png"
+hash = "91a53c8ca3a3b403a82f575b46f6660ffdcd6998c34f402f2d446ab4c47f722b"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/military_stim_t2.png"
+hash = "c2805be788a6aa672cc19f3b88870a4b9bfd9fce0d4c225dd8385f8a4f0ca9f1"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/otherside_matrix_t4.png"
+hash = "195c88a10809c7a26c5fb66face759ebf2ff4c4559a02793739ed5aa13e7825c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/quarantine_chip_t2.png"
+hash = "439dae9eaf556afe3528d6d0c1b8939e783dcfbcea59a36ce7a990b75bba4afc"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/radar_scanner_t1.png"
+hash = "11b2cd0fb856787ebdf7473bca2cbb2690b7cae44714744e993cced713dab949"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/radar_scanner_t2.png"
+hash = "b6a02fd4f97ea05dde7fa67b215857a5ab6c36664c748adc48b6dd3c6989dd9d"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/radar_scanner_t3.png"
+hash = "e6fbc6d61d1f284b0e23be9edbc194cd976ec6074913a49cf3ed09380dc35af9"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/radar_scanner_t4.png"
+hash = "6cb222aa15fe9c583a05f57e70d5a20e5514273b5cff259a17495ab7e83a2752"
 
 [[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_v3a.nbt"

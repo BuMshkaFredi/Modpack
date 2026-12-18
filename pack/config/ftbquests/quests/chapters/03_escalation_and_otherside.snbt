@@ -187,7 +187,13 @@
 			description: [
 				"Дорожка Бойца: соберите штурмовую/марксманскую винтовку Тира 3 с обвесами TaCZ (прицел, компенсатор, магазин) для пробития бронированных мобов."
 			]
-			icon: "tacz:attachment"
+			icon: {
+				Count: 1b
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:scope_acog_ta31"
+				}
+			}
 			id: "0000000000000318"
 			rewards: [{
 				count: 24
