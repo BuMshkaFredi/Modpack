@@ -1,4 +1,4 @@
-# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 87 модов: 86 клиент, 72 сервер)
+# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 90 модов: 89 клиент, 72 сервер)
 
 **Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
 **Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **78 JAR**). Ни один мод не потребовал отката — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
@@ -150,8 +150,11 @@
 | 86 | **YUNG's Better Mineshafts** | `1.20-Forge-4.0.4` (`YungsBetterMineshafts-1.20-Forge-4.0.4.jar`) | `yungs-better-mineshafts` (`HjmxVlSr`) | `both` | Переработанные подземные шахты |
 | 87 | **YUNG's Bridges** | `1.20-Forge-4.0.3` (`YungsBridges-1.20-Forge-4.0.3.jar`) | `yungs-bridges` (`Ht4BfYp6`) | `both` | Мосты через реки и ущелья |
 | 88 | **YUNG's Better Dungeons** | `1.20-Forge-4.0.4` (`YungsBetterDungeons-1.20-Forge-4.0.4.jar`) | `yungs-better-dungeons` (`o1C1Dkj5`) | `both` | Переработанные подземные данжи |
+| 89 | **Falling Leaves (NeoForge/Forge)** | `1.20.1-2.1.2` (`fallingleaves-1.20.1-2.1.2.jar`) | `fallingleavesforge` (`2JAUNCL4`) | `client` | Падающая листва/хвоя/лепестки с деревьев (см. [visual-atmosphere.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/visual-atmosphere.md)) |
+| 90 | **Ambient Environment** | `11.0.0.1` (`AmbientEnvironment-forge-1.20.1-11.0.0.1.jar`) | `ambient-environment` (`DyTvM1dv`) | `client` | Биомный шум цвета травы, листвы и воды |
+| 91 | **Cave Dust** | `2.0.4` (`cavedust-2.0.4-1.20.1-forge.jar`) | `cave-dust` (`jawg7zT1`) | `client` | Пылинки/споры в глубоких пещерах |
 
 ### Сводка разделения клиент / сервер (`0.7.0-stage8`)
-- **Всего в `pack/mods/`:** `87` модов (`71 both`, `15 client`, `1 server`; `Improved Mobs` + `TenshiLib` заменены на `Epic Siege Mod`) + `1` шейдерпак (`side = "client"`).
-- **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `86` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
+- **Всего в `pack/mods/`:** `90` модов (`71 both`, `18 client`, `1 server`; `Improved Mobs` + `TenshiLib` заменены на `Epic Siege Mod`) + `1` шейдерпак (`side = "client"`).
+- **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `89` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
 - **Выделенный сервер (`server/build_server.py`):** `72` мода (`71 both` + `Simple Backups`). Полная таблица «мод → клиент/сервер» и правила исключения: [stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md).
