@@ -54,7 +54,7 @@ hash = "e94e1e2153deed25eaf139188d26529ec180868ce53ec02f510a2ac47f381275"
 
 [[files]]
 file = "config/sculkhorde_config.toml"
-hash = "c8f76cd7388f576986cddccaedc4b57bcecd08044a9b403dfec4ec606d8dd7e5"
+hash = "bec9df564847aed6380a56fe99f4bec21aac1103a1a6bc6bf8127ab2950dbc16"
 
 [[files]]
 file = "config/simplebackups-common.toml"
@@ -70,7 +70,7 @@ hash = "a7ce331fd8fe9e4f8b537853d5966ff6968ea9c10a4377893df7e002702653e0"
 
 [[files]]
 file = "defaultconfigs/sculkhorde_config.toml"
-hash = "072c48e596c06f360755a0f480f6a4493126d1d875279fa6b09078b9262cb365"
+hash = "836dec169d29006fc0f10599a4c3a9fe295ac0fc1aabe7d10265c0dc31e047cd"
 
 [[files]]
 file = "defaultconfigs/securitycraft-server.toml"

@@ -139,6 +139,15 @@ whitelist add <НИК_ГЛЕБА>
 ### `server/user_jvm_args.txt` (Java 17, 8–9 ГБ, G1GC / флаги Aikar)
 Под headless ПК-хост (`16 ГБ RAM`, `Ryzen 5 5600H`, клиент на нём не запускается) по умолчанию настроено `-Xms8G -Xmx8G` (безопасный запас под Windows и off-heap память JVM/VS2). Если на хосте закрыты все лишние фоновые программы, можно поднять до `-Xms9G -Xmx9G`. Используется полный набор флагов Aikar для G1GC (`-XX:+UseG1GC`, `-XX:MaxGCPauseMillis=200`, `-XX:G1NewSizePercent=30`, `-XX:G1MaxNewSizePercent=40`, `-XX:G1HeapRegionSize=8M`, `-XX:InitiatingHeapOccupancyPercent=15` и др.).
 
+### Сложность *Sculk Horde*: `difficulty_mode = "HARD"` (решение `2026-12-18`)
+В [sculkhorde_config.toml](../pack/config/sculkhorde_config.toml) и [defaultconfigs/sculkhorde_config.toml](../pack/defaultconfigs/sculkhorde_config.toml) задано `difficulty_mode = "HARD"` *(это внутренняя настройка мода *Sculk Horde*, отдельная от ванильной `difficulty=hard` в `server.properties`)*. По байткоду `sculkhorde-1.20.1-0.12.7` режим `HARD` включает/усиливает:
+- **Нативные события при `Gravemind = Mature`:**
+  - `HitSquadEvent` (*Angel of Reaping* при `MIN_NODES_DESTROYED = 2` и дистанции `>= 100` от узла);
+  - `GhastDeploymentEvent` (воздушный десант *Sculk Ghast*, КД снижен с `30` до `20` минут).
+- **Рейды (`RaidEvent`):** коэффициент участников волны повышен с `2` (`NORMAL`) до `3` (`HARD`), базовый размер группы — `15`.
+- **Эффекты и таймеры:** `DISEASED_CYSTS` (`30 с` от *Sculk Spore Spewer* и *Sculk Phantom Corpse*), `CorrodingEffect` (`3 → 5 с` от кислотных снарядов), таймер заражения *Mite/Stinger* (`40 → 30 с`), КД *Sculk Summoner* (`30 → 15 с`), КД *Sculk Lure* (`2 → 1 мин`), поджог *FireBall* (`15 → 20 с`).
+- **Способности мобов:** взрыв *Sculk Creeper* (`3.0 → 4.0` и принудительный поджиг при шипении `>= 0.2`), прыжок *Sculk Mite* / *Mite Aggressor* (`MiteLeapAtTargetGoal`, только на `HARD`), вдвое меньший разброс *Sculk Spitter* (`1.0 → 0.5`), усиленные зелья *Sculk Witch*.
+
 ### Бэкапы: `Simple Backups 1.20.1-3.1.24` (`server`-only)
 - Манифест: [simple-backups.pw.toml](../pack/mods/simple-backups.pw.toml) (`side = "server"`, Modrinth `fzSKSXVK` / `27zw3anx`, `displayTest="IGNORE_ALL_VERSION"`, обязательных зависимостей нет).
 - Конфиг: [simplebackups-common.toml](../pack/config/simplebackups-common.toml):
@@ -271,7 +280,7 @@ New-NetFirewallRule -DisplayName "Minecraft Forge 25565" -Direction Inbound -Pro
 ### Основные риски
 1. **Рассинхрон коммитов:** клиент и сервер должны быть обновлены из **одного и того же Git-коммита** (`pack/pack.toml` version `0.7.0-stage8`).
 2. **Плейсхолдер GitHub URL:** пока репозиторий не запушен на GitHub, автообновление у Глеба по `raw.githubusercontent.com` не заработает (запасной план — экспорт `.mrpack` из Prism Launcher).
-3. **Сложность `hard` + `Improved Mobs` + `Sculk Horde`:** на первом часе игры при желании можно временно снизить `difficulty=normal` без перезапуска экономики.
+3. **Сложность `hard` + `Improved Mobs` + `Sculk Horde` (`difficulty_mode = "HARD"`):** ванильная сложность и сложность *Sculk Horde* выставлены на `hard` / `HARD`; на первом часе игры при желании можно временно снизить ванильную `difficulty=normal` в `server.properties` без перезапуска экономики.
 4. **Сон ПК-хоста / смена LAN IP:** отключайте спящий режим на хосте и используйте статический LAN IP или Radmin VPN / Tailscale / ZeroTier.
 
 ### Чек-лист перед сессией вдвоём

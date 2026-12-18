@@ -14,8 +14,8 @@
 
 ["General Variables"]
 	#Set your difficulty for Sculk Horde. OPTIONS = {AUTO, EASY, NORMAL, HARD} (Default AUTO)
-	#Для «Ковчега в карантине»: NORMAL (рейды активны начиная с NORMAL; при желании можно переключить на HARD)
-	difficulty_mode = "NORMAL"
+	#Решение владельца (2026-12-18): HARD (включает нативные HitSquadEvent и GhastDeploymentEvent при Mature, усиливает эффекты и мобов Орды)
+	difficulty_mode = "HARD"
 	should_all_other_mobs_attack_the_sculk_horde = true
 	should_animals_and_villagers_avoid_the_sculk_horde = true
 	block_infestation_enabled = true
