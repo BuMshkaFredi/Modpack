@@ -13,6 +13,10 @@ file = "config/darkness.properties"
 hash = "3ebc06bbbefb7fc97331121ec5882b22a9f3d807d45cd91b4294f5b48d35d7e2"
 
 [[files]]
+file = "config/epicsiegemod-common.toml"
+hash = "b742154932f28a97935c93947c1698fbbe46b499771038c1693183b74dec3f43"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "c8aaec62d634cc777e004b41d4d58f4c8ad35ef7f34d34e9c4e8aafbbf950e20"
 
@@ -43,10 +47,6 @@ hash = "d2b8c86dbb4fc430413ca1957b6bb9c5e1506f1beafb8c6ab9798ecb6e3ec1b0"
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "f23169c213b6ef3be5db9ad02afe7ab0264a822138fe8e3614b3c58e2d752c5f"
-
-[[files]]
-file = "config/improvedmobs/common.toml"
-hash = "3d7857bc57aeb9322d816751534e88959e7d830611212c9c9ef200c1804eb748"
 
 [[files]]
 file = "config/oculus.properties"
@@ -411,6 +411,11 @@ hash = "0b1fe390c21461432aa4fbd4a7f861b6d7c9c53d5f1797aec3b6ed31c9c58472"
 metafile = true
 
 [[files]]
+file = "mods/epic-siege-mod.pw.toml"
+hash = "dc38847dcf5754228e83f25c03773131fd3a37c5bf0c94f9693fba21d9644603"
+metafile = true
+
+[[files]]
 file = "mods/eureka.pw.toml"
 hash = "5c53b040991be07f2fffd63943bfbb9b6a570a0141b8632f6f01063d06067d3f"
 metafile = true
@@ -453,11 +458,6 @@ metafile = true
 [[files]]
 file = "mods/geckolib.pw.toml"
 hash = "853f2039732e29bee9d6a2654df5b3e7d24c65f4a2e036e80016391d7d7cc7b8"
-metafile = true
-
-[[files]]
-file = "mods/improved-mobs.pw.toml"
-hash = "5aa379ba6fe1ebdda8bbe5f5af6a333cf9262ec63fd67ca41febcc885ac2d70f"
 metafile = true
 
 [[files]]
@@ -633,11 +633,6 @@ metafile = true
 [[files]]
 file = "mods/tacz-turrets.pw.toml"
 hash = "cb64da5f6af3142dabf598826c70a33f448c250d39feedcde11d41254a702165"
-metafile = true
-
-[[files]]
-file = "mods/tenshilib.pw.toml"
-hash = "25ac4e21c8f32b8bc174037bb4a6b4e9ca7b03018de859596113022de4906036"
 metafile = true
 
 [[files]]

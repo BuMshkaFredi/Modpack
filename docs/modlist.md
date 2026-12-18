@@ -1,4 +1,4 @@
-# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 81 мод: 80 клиент, 66 сервер)
+# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 80 модов: 79 клиент, 65 сервер)
 
 **Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
 **Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **78 JAR**). Ни один мод не потребовал отката — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
@@ -19,8 +19,8 @@
 | 10 | ~~Factions Proper~~ *(удалён)* | `—` | `—` | `—` | — | Удалён вместе с *Turret Simple* (`2026-12-18`), т.к. от него не зависел ни один другой мод пака |
 | 11 | **Sculk Horde** | `1.20.1-0.12.7` | `tBbdvEJc` (`sculk-horde`) | `both` | `GeckoLib` (`[4.7.1.2,)`) | Главная зараза (D1); конфиг: `config/sculkhorde_config.toml` |
 | 12 | **GeckoLib 4** | `4.8.6` | `8BmcQJ2H` (`geckolib`) | `both` | — | Анимации для Sculk Horde |
-| 13 | **Improved Mobs** | `1.20.1-1.13.7-forge` | `23MovWyi` (`improved-mobs`) | `both` | `TenshiLib` (`[1.20.1-1.7.2,)`) | Пролом стен и умный ИИ мобов |
-| 14 | **TenshiLib** | `1.20.1-1.7.6` | `P2rffivS` (`tenshilib`) | `both` | — | Библиотека для Improved Mobs |
+| 13 | **Epic Siege Mod** | `14.171` *(alpha)* | CF `229449` (`6028079`) | `both` | — | Заменил *Improved Mobs* + *TenshiLib* (`2026-12-18`); пролом стен, постройка колонн, `breaching`-криперы; конфиг: [epicsiegemod-common.toml](../pack/config/epicsiegemod-common.toml), детали: [epic-siege.md](epic-siege.md) |
+| 14 | ~~Improved Mobs / TenshiLib~~ *(удалены)* | `—` | `—` | `—` | — | Удалены `2026-12-18` при переходе на *Epic Siege Mod*; зависимых модов не осталось |
 | 15 | **Refined Storage** | `1.12.4` | `KDvYkUg3` (`refined-storage`) | `both` | — | Склад крепости (D3) |
 | 16 | **TaCZ (Timeless and Classics Zero)** | `1.2.0-hotfix2` | `SzzJttH8` (`timeless-and-classics-zero`) | `both` | — | Встроены `simplebedrockmodel`, `luaj`, `mixinextras 0.3.6` и стандартный ганпак (D5) |
 
@@ -34,7 +34,7 @@
 4. **Версия Java на машине разработки:** на системе установлен `JDK 25`, но для запуска Minecraft `1.20.1 Forge 47.3.0` (и *Valkyrien Skies 2* + *Mixin*) в Prism Launcher **строго требуется Java 17** (Adoptium Temurin).
 5. **Риск `Turret Simple` на движущемся корабле VS2:** несмотря на поддержку VS2 начиная с версии `2.9+`, турель требует редстоун-сигнал и боеприпасы; если на тесте обнаружатся проблемы наведения в движении или несовместимость с коопом, План Б — турели только на крепости + ручные огневые точки / *VS: Tournament*.
 6. **Риск `Embeddium 0.3.31` + `VS2 2.4.11`:** на некоторых конфигурациях старые/несовпадающие сборки делают блоки собранного корабля невидимыми — проверяется на первом взлёте в Блоке 1 чек-листа.
-7. **Риск `Improved Mobs` + `TaCZ`:** по умолчанию мобы могут спавниться со случайными предметами; на Этапе 4 `tacz:*` вносится в `equipmentBlacklist` в `config/improvedmobs/common.toml`.
+7. **Замена `Improved Mobs` + `TenshiLib` → `Epic Siege Mod 14.171` (`2026-12-18`):** убран дневной скейлинг HP/урона по дням (остался только `bossKillModifier = 0.1` до `2.0×`); ядро крепости (`#sculkhorde:not_infestable`) и обшивка *Thunderhawk* внесены в `diggingBlacklist`. Подробности: [epic-siege.md](epic-siege.md).
 8. **Фикс платформы Forge `47.3.0` → `47.4.0`:** `Turret Simple 2.5–3.3` использует метод `ResourceLocation.fromNamespaceAndPath`, бэкпортированный в Forge `1.20.1` начиная с `47.3.19+` (консолидирован в `47.4.0`), поэтому срез переведён на Forge `47.4.0`.
 
 ---

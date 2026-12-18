@@ -1,0 +1,13 @@
+name = "Epic Siege Mod"
+filename = "EpicSiegeMod-14.171.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/6028/79/EpicSiegeMod-14.171.jar"
+hash-format = "sha512"
+hash = "798ba98717afc814a4e5c015fb5b2b0b51d3b55eb45bbbab5031de677f35c3675ecda72c759138d7b8b954f87eb4b77cbe34a7c83d71afc055c4950d6ddf6c45"
+
+[update]
+[update.curseforge]
+file-id = 6028079
+project-id = 229449

@@ -15,11 +15,11 @@
 
 ---
 
-## 2. Разделение клиент / сервер (81 мод)
+## 2. Разделение клиент / сервер (80 модов)
 
-- **Всего в `pack/mods/`:** **81** мод (+ 1 шейдерпак `ComplementaryReimagined_r5.10.1.zip`, `side = "client"`).
-- **Клиентский набор:** **80** модов (`65 both + 15 client`) + шейдерпак.
-- **Серверный набор:** **66** модов (`65 both + 1 server`: `Simple Backups 1.20.1-3.1.24`, плюс добавлены `Chisel Reborn 2.0.0` и `Cryonic Config 1.0.0`, см. [modlist.md](modlist.md)).
+- **Всего в `pack/mods/`:** **80** модов (+ 1 шейдерпак `ComplementaryReimagined_r5.10.1.zip`, `side = "client"`).
+- **Клиентский набор:** **79** модов (`64 both + 15 client`) + шейдерпак.
+- **Серверный набор:** **65** модов (`64 both + 1 server`: `Simple Backups 1.20.1-3.1.24`, плюс `Chisel Reborn 2.0.0` + `Cryonic Config 1.0.0`; `Improved Mobs` и `TenshiLib` заменены на `Epic Siege Mod 14.171`, см. [modlist.md](modlist.md)).
 - **Исключены с сервера (`15` клиентских модов):**
   - **4 мода с `side = "client"` без `clientSideOnly=true` в `mods.toml`** (мгновенно крашат выделенный сервер на загрузке `Screen`/`Toast`): `oculus`, `true-darkness-biomes`, `ryoamiclights`, `presence-footsteps-forge`.
   - **Прочие клиентские моды и их клиентские библиотеки (`11`):** `embeddium`, `entityculling` (`clientSideOnly=true`), `sound-physics-remastered`, `ambientsounds`, `creativecore`, `obsidianui`, `appleskin`, `mouse-tweaks`, `controlling`, `searchables`, `better-advancements`.
@@ -62,7 +62,7 @@
 | 31 | **FTB Teams** | `ftb-teams.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 32 | **Fzzy Config** | `fzzy-config.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 33 | **Geckolib** | `geckolib.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
-| 34 | **Improved Mobs** | `improved-mobs.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
+| 34 | **Epic Siege Mod** | `epic-siege-mod.pw.toml` | `both` | не задан | Клиент + Сервер | Осадный ИИ мобов (заменил *Improved Mobs*, см. [epic-siege.md](epic-siege.md)) |
 | 35 | **In Control!** | `in-control.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 36 | **Item Filters** | `item-filters.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 37 | **Jade 🔍** | `jade.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
@@ -98,7 +98,7 @@
 | 67 | **Sound Physics Remastered** | `sound-physics-remastered.pw.toml` | `client` | не задан | Только клиент | Акустика/эхо (`IGNORE_ALL_VERSION`) |
 | 68 | **spark** | `spark.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 69 | **TACZ Turrets** | `tacz-turrets.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
-| 70 | **TenshiLib** | `tenshilib.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
+| 70 | **Chisel Reborn** | `chisel.pw.toml` | `both` | не задан | Клиент + Сервер | Металлическая обшивка и декор (вместо удалённого `TenshiLib`) |
 | 71 | **Thermal Core** | `thermal-core.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 72 | **Thermal Dynamics** | `thermal-dynamics.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 73 | **Thermal Expansion** | `thermal-expansion.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
