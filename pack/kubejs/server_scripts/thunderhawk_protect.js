@@ -27,6 +27,7 @@ var THUNDERHAWK_PROTECT_CFG = {
 var PROTECTED_HULL_IDS = {
   'alexscaves:metal_rebar': true,
   'alexscaves:radon_lamp_cyan': true,
+  'alexscaves:radon_lamp_light_blue': true,
   'alexscaves:radon_lamp_white': true,
   'alexscaves:scrap_metal': true,
   'alexscaves:scrap_metal_plate': true,

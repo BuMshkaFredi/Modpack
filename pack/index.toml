@@ -194,15 +194,15 @@ hash = "ca6740376102ffd8ab4da165b07830d91310895d402ced76f090d576b5370555"
 
 [[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_v6a.nbt"
-hash = "220310c6b460d9a7e811eade64490d2ab17abd6f602d2aadcde4c23f616ba566"
+hash = "f1cb8d0549ac1dea153ce0907996bce6f83b0ad139d26c084ef130e54dad9a1d"
 
 [[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_v6b.nbt"
-hash = "c0f8c6f2e610db773b8b46a41ce42b42475969cdb28c71d72d74c06c53465647"
+hash = "50e057f863aa4773c5bf9e2a3f48adc17c03c62a42549646c115535057927b8e"
 
 [[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_wreck.nbt"
-hash = "c0f8c6f2e610db773b8b46a41ce42b42475969cdb28c71d72d74c06c53465647"
+hash = "50e057f863aa4773c5bf9e2a3f48adc17c03c62a42549646c115535057927b8e"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_industry.js"
@@ -254,11 +254,15 @@ hash = "12f63146e69128b160688c6f7c162fea9955ec88543e85576abed888ba5b7535"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_protect.js"
-hash = "3b5a6ee5764d8774ea39b4394cc6345b98e4d6de3442498830aedc2a5eee0e06"
+hash = "0b818af54a6a4c84b9bfb0e6f8ac7676daedbbe52bb02af56e15c860667943dc"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_spawn.js"
 hash = "46e2264ce3ffa3a24d9cdcb4e340c9c8eb54b6cacb798ebbab9bca7a410c026f"
+
+[[files]]
+file = "kubejs/server_scripts/thunderhawk_thruster_fx.js"
+hash = "811c1b2b7507791e7c0c2110abdd29609577110ad38732dc7b513e98291c66d3"
 
 [[files]]
 file = "kubejs/startup_scripts/medblock_items.js"

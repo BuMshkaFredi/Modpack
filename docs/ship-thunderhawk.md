@@ -259,7 +259,7 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 
 ## 11. Взлёт, масса и скорость (`v6b`, VS2 2.4.11 / Eureka 1.6.4)
 
-### 11.1. Реальная масса `Thunderhawk v6b` (`852` → `858` блоков после добавления входов)
+### 11.1. Реальная масса `Thunderhawk v6b` (`852` → `884` блока после входов и сопел)
 
 По данным встроенного реестра `BlockStateInfo` (`VSGameConfig.SERVER.defaultBlockMass = 1000.0` кг и датапаки `vs_mass` в JAR-ах VS2/Eureka) и прямому замеру `ship.inertiaData.mass` на тестовом сервере ([tools/server-smoke-thunderhawk-physics.log](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/tools/server-smoke-thunderhawk-physics.log)):
 
@@ -327,7 +327,7 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 ### 11.4. Проверка на сервере (`tools/server-smoke-eureka-2x.log` и `tools/server-smoke-eureka-tuned.log`)
 
 - **Автоподхват для новых миров:** после удаления `world/serverconfig/valkyrienskies/vs_eureka.toml` Forge автоматически скопировал файл из `defaultconfigs/valkyrienskies/vs_eureka.toml`, а `EurekaConfig.SERVER` загрузил `massPerBalloon = 625000`, `speedMassScale = 1`, `linearBaseSpeed = 6`, `maxSpeedFromEngines = 24`, `enginePowerLinear = 80000000`, `linearMassScaling = 0.00003`, `turnSpeed = 4`, `turnAcceleration = 12` (`0` ошибок KubeJS).
-- **Сборка `v6b` + 1 штурвал + 1 двигатель + 4 белых баллона:** `blocks = 857`, `mass = 2 493 485` кг, `balloons = 4`, `helms = 1`, чистый запас подъёма `+6 515` кг (`balloonFactor = 1.0`). Живой полёт подтверждён владельцем в игре (`Assemble` + пилотирование + взлёт работают). После добавления боковых входов (`+6` блоков, `~+2 310` кг) полная масса с базовым комплектом составляет `~2 496 795` кг и по-прежнему укладывается в `2 500 000` кг на `4` баллонах (запас `~+3 205` кг).
+- **Сборка `v6b` + 1 штурвал + 1 двигатель + 4 белых баллона:** `blocks = 857`, `mass = 2 493 485` кг, `balloons = 4`, `helms = 1`, чистый запас подъёма `+6 515` кг (`balloonFactor = 1.0`). Живой полёт подтверждён владельцем в игре (`Assemble` + пилотирование + взлёт работают). После добавления боковых входов (`+6` блоков, `~+2 310` кг) и `6` декоративных сопел (`+26` блоков, `-3 700` кг за счёт замены `2× thermal:lead_block` на лёгкие сопловые блоки) полная масса с базовым комплектом составляет `~2 493 095` кг и укладывается в `2 500 000` кг на `4` баллонах (запас `~+6 905` кг).
 
 ---
 
@@ -354,3 +354,37 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 - **Почему `iron_door` + `dark_oak_button`:** сохраняется чистый стальной стиль без деревянных полотен и без `securitycraft:*` (который находится в `#vs_eureka:assemble_blacklist`). Кнопки стоят на токопроводящем блоке стены `alexscaves:scrap_metal` (`Z=8`, подтверждено `isRedstoneConductor = true`), открывают дверь ПКМ и автоматически закрывают её, не пуская мобов внутрь.
 - **Защита обломков ([thunderhawk_protect.js](../pack/kubejs/server_scripts/thunderhawk_protect.js)):** `minecraft:iron_door` и `minecraft:dark_oak_button` добавлены в `PROTECTED_HULL_IDS` (их нельзя сломать киркой, но `BlockEvents.rightClicked` не блокируется — двери свободно открываются кнопками). `minecraft:ladder` намеренно **не** добавлен в `PROTECTED_HULL_IDS`, поэтому лестницы можно свободно ломать и переставлять.
 - **Проверка (`tools/server-smoke-thunderhawk-doors.log`):** `100%` BFS-связность и валидация опор в `build_thunderhawk_v6.py` (`858` блоков), `kovcheg_ship respawn` (`respawn=true`), `kovcheg_ship info` (`chest1=6`, `chest2=7`), `kovcheg_ship_protect_test` **`PASS checks=42/42`** (включая наличие всех `18` блоков левого/правого входов, проводимость опоры под кнопкой, защиту дверей/кнопок и разрешение ломать лестницы на земле и на собранном корабле VS2), `0` ошибок KubeJS.
+
+---
+
+## 13. Сопла и пламя в полёте (`v6b` + `thunderhawk_thruster_fx.js`)
+
+В `tools/thunderhawk/build_thunderhawk_v6.py` (`add_thruster_nozzles_v6b`) на крыльевых гондолах и в хвостовой части оформлены **6 декоративных тёмно-стальных реактивных сопел-раструбов** (габариты `21×10×25` и защитный bbox `309..331, 62..74, 227..253` не изменились, общее число блоков — `884`).
+
+| Сопло | Ядро (локальные `X, Y, Z`) | Ядро в мире (`baseY=63`) | Оформление раструба |
+|---|---|---|---|
+| **Левое главное (гондола)** | `(5, 3, 19)` | `(315, 66, 247)` | Ядро `alexscaves:radon_lamp_light_blue`, воздух `(5, 3, 20)`, кольцо `chisel:vents/iron_block` + `alexscaves:scrap_metal`, козырьки `iron_trapdoor` и рёбра `iron_bars` на `Z=20` |
+| **Правое главное (гондола)** | `(15, 3, 19)` | `(325, 66, 247)` | Симметрично левому |
+| **Левое нижнее (под килем)** | `(8, 2, 20)` | `(318, 65, 248)` | Ядро `alexscaves:radon_lamp_light_blue`, воздух `(8, 2, 21)`, створки `iron_trapdoor` и ребро `iron_bars` на `Z=21` |
+| **Правое нижнее (под килем)** | `(12, 2, 20)` | `(322, 65, 248)` | Симметрично левому |
+| **Левое верхнее (разгонное у киля)** | `(9, 6, 19)` | `(319, 69, 247)` | Ядро `alexscaves:radon_lamp_light_blue`, воздух `(9, 6, 20)`, кожух `chisel:vents/iron_block`, козырёк `iron_trapdoor`, ребро `iron_bars` |
+| **Правое верхнее (разгонное у киля)** | `(11, 6, 19)` | `(321, 69, 247)` | Симметрично левому |
+
+Блок `alexscaves:radon_lamp_light_blue` добавлен в `PROTECTED_HULL_IDS` ([thunderhawk_protect.js](../pack/kubejs/server_scripts/thunderhawk_protect.js)).
+
+### Как работают частицы пламени ([thunderhawk_thruster_fx.js](../pack/kubejs/server_scripts/thunderhawk_thruster_fx.js))
+
+1. **Только наш корабль:** на `ServerEvents.tick` (раз в `2` тика) скрипт берёт `kovcheg_thunderhawk_ship_id` из `server.persistentData` и ищет только этот корабль через `server.getShipObjectWorld().getLoadedShips().getById(...)`.
+2. **Кэш сопел в ship-space:** при первой привязке `shipId` сканирует `ship.getShipAABB()`, находит все ядра `alexscaves:radon_lamp_light_blue` с `minecraft:air` на `z + 1` (выходной срез `z + 1.08`) и кэширует их локальные координаты (отличая главные гондолы по боковому `chisel:vents/iron_block`).
+3. **Порог скорости и преобразование VS2:** читает `ship.getVelocity()`. При скорости **`> 1.0` бл/с** переводит позиции сопел в мировые координаты через `ship.getTransform().getShipToWorld().transformPosition(...)`, а локальный вектор тяги назад `(0, 0, +1)` — через `transformDirectionNoScalingFromShipToWorld(...)`.
+4. **Пакет частиц без спама:**
+   - В полёте (`> 1.0` бл/с): раз в `2` тика спавнит суммарно `16–20` частиц (`minecraft:soul_fire_flame`, `minecraft:flame`, `minecraft:large_smoke`, и на каждом 4-м тике `minecraft:campfire_cosy_smoke`) с небольшим разбросом и скоростью выброса, пропорциональной скорости корабля.
+   - На стоянке (`<= 1.0` бл/с, не статичный корабль): раз в `10` тиков по `1` лёгкому дымку `campfire_cosy_smoke` вверх из двух главных сопел; при `0` игроков онлайн частицы не отправляются.
+
+### Проверка (`tools/server-smoke-thunderhawk-thrusters.log`)
+
+- `build_thunderhawk_v6.py`: `884` блока, `100%` BFS-связность и опоры декора, `Pure steel check PASSED`, `No valuable resource blocks check PASSED`.
+- Серверный smoke-тест (`Forge 47.4.0`, `15/15` KubeJS server scripts loaded with `0` errors):
+  - `kovcheg_ship respawn` → `respawn=true`, `kovcheg_ship info` → `chest1=6`, `chest2=7`.
+  - `kovcheg_ship_protect_test` → **`PASS checks=42/42`**.
+  - `kovcheg_ship_thruster_test` → **`PASS checks=13/13 emitted_idle=0 emitted_flight2=2 emitted_flight4=3`** (проверены все `6` сопел в мире, сборка тестового корабля через `ShipAssembler`, чтение `ship.getVelocity()`, `shipToWorld.transformPosition`, подавление на `speed=0` и спавн пламени/дыма при симулированной скорости `15.0` бл/с). Живая визуальная проверка шлейфа в клиенте во время пилотирования выполняется в игре.

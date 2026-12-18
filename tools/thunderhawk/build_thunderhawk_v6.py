@@ -287,11 +287,50 @@ def add_side_entrances_v6b(g: ShipGrid, pal: dict[str, str]) -> None:
     g.set(12, 2, 8, "minecraft:dark_oak_button", {"face": "wall", "facing": "west", "powered": "false"})
 
 
+def add_thruster_nozzles_v6b(g: ShipGrid, pal: dict[str, str]) -> None:
+    """Оформляет 6 декоративных тёмно-стальных реактивных сопел-раструбов для v6b (2 главных + 2 нижних + 2 верхних)."""
+    nozzle_core = "alexscaves:radon_lamp_light_blue"
+    cowl_top = {"facing": "south", "half": "bottom", "open": "false"}
+    cowl_bot = {"facing": "south", "half": "top", "open": "false"}
+
+    # 1. Два главных сопла на крыльевых гондолах (центры x=5 и x=15, y=3)
+    for cx in (5, 15):
+        g.set(cx, 3, 19, nozzle_core)
+        g.clear(cx, 3, 20)
+        for vx, vy in ((cx, 4), (cx, 2), (cx - 1, 3), (cx + 1, 3)):
+            g.set(vx, vy, 19, pal["hull_vent"])
+        for dx, dy in ((-1, 1), (1, 1), (-1, -1), (1, -1)):
+            g.set(cx + dx, 3 + dy, 19, pal["hull_dark"])
+            g.set(cx + dx, 3 + dy, 20, "minecraft:iron_bars")
+        g.set(cx, 4, 20, "minecraft:iron_trapdoor", cowl_top)
+        g.set(cx, 2, 20, "minecraft:iron_trapdoor", cowl_bot)
+        g.set(cx - 1, 3, 20, pal["hull_vent"])
+        g.set(cx + 1, 3, 20, pal["hull_vent"])
+
+    # 2. Два нижних вспомогательных хвостовых сопла (центры x=8 и x=12, y=2)
+    for cx, bar_x in ((8, 7), (12, 13)):
+        g.set(cx, 2, 20, nozzle_core)
+        g.clear(cx, 2, 21)
+        g.set(cx, 3, 21, "minecraft:iron_trapdoor", cowl_top)
+        g.set(cx, 1, 21, "minecraft:iron_trapdoor", cowl_bot)
+        g.set(bar_x, 2, 21, "minecraft:iron_bars")
+
+    # 3. Два верхних разгонных сопла по бокам хвостового киля (центры x=9 и x=11, y=6)
+    g.set(10, 6, 19, pal["hull_vent"])
+    for cx, bar_x in ((9, 8), (11, 12)):
+        g.set(cx, 6, 19, nozzle_core)
+        g.clear(cx, 6, 20)
+        g.set(cx, 5, 20, pal["hull_vent"])
+        g.set(cx, 7, 19, "minecraft:iron_trapdoor", cowl_top)
+        g.set(bar_x, 6, 19, "minecraft:iron_bars")
+
+
 def build_v6(pal: dict[str, str], mod_bs: set[str]) -> None:
     g = build_metallic_night_hunter(pal)
     convert_interior_to_pure_steel(g, pal)
     if pal["file"] == "thunderhawk_v6b.nbt":
         add_side_entrances_v6b(g, pal)
+        add_thruster_nozzles_v6b(g, pal)
     check_pure_steel(g, pal["label"])
     if pal["file"] == "thunderhawk_v6b.nbt":
         check_no_valuable_blocks_v6b(g)
