@@ -11,6 +11,12 @@ const HD_ModSavedData = Java.loadClass('com.github.sculkhorde.core.ModSavedData'
 const HD_SculkNodeBlock = Java.loadClass('com.github.sculkhorde.common.block.SculkNodeBlock');
 const HD_BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
 const HD_HeightmapTypes = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types');
+const HD_Level = Java.loadClass('net.minecraft.world.level.Level');
+const HD_SculkHorde = Java.loadClass('com.github.sculkhorde.core.SculkHorde');
+const HD_ModConfig = Java.loadClass('com.github.sculkhorde.core.ModConfig');
+const HD_TickUnits = Java.loadClass('com.github.sculkhorde.util.TickUnits');
+const HD_RaidEvent = Java.loadClass('com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent');
+const HD_RaidState = Java.loadClass('com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent$State');
 const EXACT_200_OFFSETS = [
   [200, 0], [-200, 0], [0, 200], [0, -200],
   [120, 160], [-120, 160], [120, -160], [-120, -160],
@@ -159,12 +165,74 @@ function spawnScoutPatrol(server, anchor) {
 }
 
 function triggerHordeRaid(server, anchor) {
-  if (anchor.players && anchor.players.length > 0) {
+  if (anchor && anchor.players && anchor.players.length > 0) {
     const target = anchor.players[0];
     server.runCommandSilent(`effect give ${target.username} sculkhorde:sculk_lure 180 0 true`);
   }
-  server.runCommandSilent('shd raid');
-  server.tell(Text.darkRed('[Орда знает вас] Зафиксирован целевой рейд Sculk Horde к координатам крепости!'));
+
+  try {
+    var sd = HD_ModSavedData.getSaveData();
+    if (!sd || sd.isHordeDefeated()) {
+      console.warn('[KovchegDirector] triggerHordeRaid skipped: Horde defeated or saveData unavailable');
+      return false;
+    }
+
+    var activeRaid = false;
+    var evIt = HD_SculkHorde.eventSystem.getEvents().values().iterator();
+    while (evIt.hasNext()) {
+      var ev = evIt.next();
+      if (ev instanceof HD_RaidEvent && ev.canContinue()) {
+        activeRaid = true;
+        break;
+      }
+    }
+    if (activeRaid) {
+      console.warn('[KovchegDirector] triggerHordeRaid skipped: a RaidEvent is already active');
+      return false;
+    }
+
+    var ow = server.overworld();
+    var tx = Math.floor(anchor ? anchor.x : 0);
+    var ty = Math.floor(anchor ? anchor.y : 65);
+    var tz = Math.floor(anchor ? anchor.z : 0);
+    ow.getChunk(tx >> 4, tz >> 4);
+
+    // Приземляем точку интереса на твёрдый блок (BlockSearcher рейда стартует от поверхности)
+    var targetPos = new HD_BlockPos(tx, ty, tz);
+    var minY = ow.getMinBuildHeight();
+    for (var step = 0; step < 4; step++) {
+      if (!ow.getBlockState(targetPos).isAir() || targetPos.getY() <= minY) break;
+      targetPos = targetPos.below();
+    }
+
+    // Аналог DevRaidWand.removeNoRaidZoneAtBlockPos: очищаем устаревшую NoRaidZone у базы
+    var noRaidZones = sd.getNoRaidZoneEntries();
+    for (var zi = noRaidZones.size() - 1; zi >= 0; zi--) {
+      if (noRaidZones.get(zi).isBlockPosInRadius(ow, targetPos)) {
+        noRaidZones.remove(zi);
+      }
+    }
+
+    sd.getAreasOfInterestEntries().clear();
+    var aoiOpt = sd.addAreaOfInterestToMemory(ow, targetPos);
+    if (!aoiOpt.isPresent()) {
+      console.error('[KovchegDirector] triggerHordeRaid failed: addAreaOfInterestToMemory returned empty at (' + targetPos.getX() + ', ' + targetPos.getY() + ', ' + targetPos.getZ() + ')');
+      return false;
+    }
+
+    var raid = new HD_RaidEvent(HD_Level.OVERWORLD);
+    raid.setAreaOfInterestEntry(aoiOpt.get());
+    raid.setState(HD_RaidState.EVENT_INITIALIZATION);
+    var cdMin = Number(HD_ModConfig.SERVER.sculk_raid_global_cooldown_between_raids_minutes.get());
+    sd.setTicksSinceLastRaid(HD_TickUnits.convertMinutesToTicks(cdMin));
+    HD_SculkHorde.eventSystem.addEvent(raid);
+
+    server.tell(Text.darkRed('[Орда знает вас] Зафиксирован целевой рейд Sculk Horde к координатам крепости (' + targetPos.getX() + ', ' + targetPos.getY() + ', ' + targetPos.getZ() + ')!'));
+    return true;
+  } catch (err) {
+    console.error('[KovchegDirector] triggerHordeRaid error: ' + err);
+    return false;
+  }
 }
 
 function deployForwardNode(server, basePos) {
@@ -315,6 +383,14 @@ ServerEvents.commandRegistry(event => {
         const anchor = updateBaseAnchor(server, state) || getStoredBaseAnchor(state) || { x: 0, y: 65, z: 0 };
         deployForwardNode(server, anchor);
         return 1;
+      }))
+      .then(Commands.literal('test_raid').executes(ctx => {
+        const server = ctx.source.server;
+        const state = getDirectorState(server);
+        const anchor = updateBaseAnchor(server, state) || getStoredBaseAnchor(state) || { x: 0, y: 65, z: 0, players: [] };
+        const started = triggerHordeRaid(server, anchor);
+        server.tell(Text.green(`[KovchegDirector] test_raid -> ${started ? 'started' : 'skipped'}`));
+        return started ? 1 : 0;
       }))
       .then(Commands.literal('reset').executes(ctx => {
         const server = ctx.source.server;

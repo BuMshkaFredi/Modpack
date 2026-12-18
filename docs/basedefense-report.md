@@ -122,9 +122,43 @@
 
 ---
 
-### 7.4. Новые предложения по итогам Раунда 2 (на согласование владельцу, НЕ применены)
+### 7.4. Новые предложения по итогам Раунда 2 (на согласование владельцу, НЕ применены кроме п.1)
 
-1. **[P0 — Критический баг `pack/kubejs/server_scripts/horde_director.js` (строка 145)]** В `Sculk Horde 0.12.7` команда `/shd raid` **НЕ существует** (байткод `RaidCommand` регистрирует только `/shd raid end`), поэтому `server.runCommandSilent('shd raid')` является тихим no-op и плановые рейды режиссёра Орды вообще не запускаются. **Предложение:** перевести `triggerHordeRaid` в `horde_director.js` на нативный Java API `RaidEvent` (по образцу `DevRaidWand.createRaidEvent`: `ModSavedData.addAreaOfInterestToMemory` + `new RaidEvent(Level.OVERWORLD)` + `SculkHorde.eventSystem.addEvent`).
-2. **[P1 — Турели срывают фазу `SCOUTING`]** В текущем виде `TACZ Turrets` в режиме `AGGRESSIVE` убивают `SculkEndermanEntity` за `44–55 с`, отменяя нативный рейд до 1-й волны. С одной стороны, это реалистичная механика «перехвата разведчика»; с другой — если цель игрока/кампании именно пережить 10-волновой рейд от `horde_director.js`, стоит решить: оставить перехват разведчика как награду за ПВО/периметр, или при запуске рейда из `horde_director.js` стартовать сразу с `RAID_INITIALIZATION` (или предупреждать игроков о разведчике).
-3. **[P1 — Выживаемость турелей против `sculk_spitter` + `sculk_creeper`]** В 1-й волне нативного рейда доминируют `20× sculk_spitter` + `10× sculk_creeper`, которые за одну волну сносят `4/6` открытых турелей (`6 → 2 → 1`). **Предложение:** в гайд/квесты (Глава 2–3) добавить явную рекомендацию ставить турели `TACZ Turrets` на приподнятых закрытых казематах с бойницами (`+3..4` блока, полублоки по краям) и держать `SecurityCraft` мины/ловушки в `5–6` блоках перед воротами.
-4. **[P2 — Учёт бага `RaidEvent.waveInitializationTick` в `Sculk Horde 0.12.7`]** Нативный рейд в моде при исчерпании целей переходит в `SUCCESS` и тут же перезаписывается обратно в `WAVE_ACTIVE`. Поскольку это баг внутри JAR мода, менять мод не нужно, но в `horde_director.js` при принудительном завершении/отслеживании рейда стоит опираться на таймаут или вызывать `/shd raid end`, если рейд зависает после захвата целей.
+1. **[P0 — ИСПРАВЛЕНО, `2026-12-18`] Критический баг `pack/kubejs/server_scripts/horde_director.js`:**
+   - **Что было не так:** в `Sculk Horde 0.12.7` команда `/shd raid` **не существует** (байткод `RaidCommand` регистрирует только `/shd raid end`), поэтому `server.runCommandSilent('shd raid')` являлся тихим no-op.
+   - **Что сделано:** `triggerHordeRaid(server, anchor)` переведён на нативный Java API `RaidEvent` по образцу `DevRaidWand.createRaidEvent`:
+     - загружены классы `Level`, `SculkHorde`, `ModConfig`, `TickUnits`, `RaidEvent`, `RaidEvent$State`;
+     - добавлена защита от дублирующегося активного рейда (`SculkHorde.eventSystem.getEvents()`), приземление `targetPos` на твёрдую поверхность, очистка устаревших `NoRaidZoneEntries`, регистрация `ModSavedData.addAreaOfInterestToMemory(ow, targetPos)`, создание `new RaidEvent(Level.OVERWORLD)` с `setAreaOfInterestEntry(...)` и `setState(RaidEvent$State.EVENT_INITIALIZATION)`, сброс `setTicksSinceLastRaid(...)` и добавление в `SculkHorde.eventSystem.addEvent(raid)` (в `try/catch` с `console.error`);
+     - добавлена тестовая подкоманда `/kovcheg_horde test_raid`.
+   - **Результат живой проверки (`Kovcheg-NativeRaid`, `verify_hd_raid.log`):** `13/13` скриптов KubeJS (`0` ошибок), `/kovcheg_horde phase2` + `/kovcheg_horde test_raid` (без онлайн-игроков, `sculk_lure` безопасно пропущен) → `[KovchegDirector] test_raid -> started`, в `SculkHorde.eventSystem` создан `RaidEvent`, прошёл все фазы `EVENT_INITIALIZATION → SCOUTING → RAID_INITIALIZATION → WAVE_INITIALIZATION → WAVE_ACTIVE` со спавном 1-й волны (`30` мобов), TPS `19.72 / 19.98` (`5s / 1m`), выход сервера с кодом `0`.
+   - **Оговорка по нативному моду:** баг внутри JAR *Sculk Horde 0.12.7* (`RaidEvent.waveInitializationTick()` перезаписывает `State.SUCCESS` обратно в `WAVE_ACTIVE` при исчерпании целей базы) намеренно **не трогался** (мод не модифицируется).
+2. **[P1 — ОЖИДАЕТ РЕШЕНИЯ ВЛАДЕЛЬЦА] Турели срывают фазу `SCOUTING`:** см. подробный разбор механики ниже в **§7.5**. Поведение нативного `SCOUTING` пока не менялось.
+3. **[P1 — НЕ ПРИМЕНЕНО] Выживаемость турелей против `sculk_spitter` + `sculk_creeper`:** в 1-й волне нативного рейда доминируют `20× sculk_spitter` + `10× sculk_creeper`, которые за одну волну сносят `4/6` открытых турелей (`6 → 2 → 1`). Рекомендуется в гайде (Глава 2–3) советовать приподнятые бойницы (`+3..4` блока, полублоки) и мины/ловушки в `5–6` блоках перед воротами.
+4. **[P2 — НЕ ПРИМЕНЕНО] Учёт бага `RaidEvent.waveInitializationTick` в `Sculk Horde 0.12.7`:** при необходимости можно добавить в `horde_director.js` принудительное завершение зависшего рейда через `/shd raid end` по таймауту.
+
+---
+
+### 7.5. Как работает нативная механика рейда (`SCOUTING → RAID_INITIALIZATION → WAVE_ACTIVE → SUCCESS`)
+
+Нативный `RaidEvent` в *Sculk Horde 0.12.7* — это 5-ступенчатый конечный автомат, в котором **разведчик является обязательным первым этапом**:
+
+1. **`EVENT_INITIALIZATION` (поиск целей базы):**
+   - `BlockSearcher` сканирует область вокруг точки интереса (`AreaOfInterestEntry`) в радиусе до `200` блоков и собирает блоки-цели из тегов `#sculkhorde:sculk_raid_target/high_priority` (кровати, маяки, столы зачарования, двери), `medium_priority` (печи, наковальни, столы крафта/кузнеца, сундуки Края) и `low_priority` (сундуки, верстаки, бочки).
+   - По самому дальнему объекту вычисляется `currentRaidRadius` (`200..500` блоков). Если целей не найдено — рейд завершается неудачей.
+2. **`SCOUTING` (фаза разведчика — `SculkEndermanEntity`):**
+   - Возле базы спавнится **Эндермен-разведчик** (`SculkEndermanEntity`), который патрулирует периметр в течение `sculk_raid_enderman_scouting_duration_minutes` (в конфиге пака — **`8` минут**). Пока он жив, всем игрокам в радиусе объявляется о разведке; **число волн рейда увеличивается с базовых `2` до `10`**, и рейд готовится к штурму.
+   - **Если разведчика убьют до окончания таймера** (включая огонь автоматических турелей `TACZ Turrets`, которые на полигоне сбили его за `44–55 с`) — рейд **немедленно срывается** с причиной `ENDERMAN_DEFEATED` (`FAILURE`), и **волны штурма вообще не начинаются**.
+   - **Если разведчик дожил до конца фазы `SCOUTING`** — он исчезает/передаёт координаты, и рейд переходит в `RAID_INITIALIZATION`.
+3. **`RAID_INITIALIZATION` (выбор плацдарма спавна волн):**
+   - `BlockSearcher` ищет от центра базы по проходимой наземной поверхности (`isSpawnObstructed` требует твёрдый блок с `2` блоками воздуха сверху) ровную площадку `5×5` на дистанции `> 0.75 × currentRaidRadius` (`> 150` блоков от базы). Если путь наружу полностью замурован (нет ни ворот, ни прохода на поверхности), поиск завершается `FAILED_INITIALIZATION`.
+4. **`WAVE_INITIALIZATION` → `WAVE_ACTIVE` (1–10 волн штурма):**
+   - В найденной точке спавнятся по `30` мобов *Sculk Horde* за волну (`sculk_spitter`, `sculk_creeper`, `sculk_ravager`, `sculk_hatcher`, `sculk_vindicator`, `sculk_witch` и др.), идущие к целям базы (`high/medium priority`).
+   - Волна длится до уничтожения всех её мобов (`areWaveParticipantsDead()`) либо не дольше `5` минут (`MAX_WAVE_DURATION`). После каждой волны рейд переключается на следующую цель базы (`advanceToNextObjective()`).
+5. **`SUCCESS` / `FAILURE` / `FINISHED` (итог рейда):**
+   - `FAILURE` — срывается разведка (`ENDERMAN_DEFEATED`) или не найдена точка спавна/цели.
+   - `SUCCESS` (победа Орды) — исчерпаны цели базы. *(Примечание: в 0.12.7 из-за бага `waveInitializationTick` переход в `SUCCESS` на старте волны перезаписывается обратно в `WAVE_ACTIVE`.)*
+   - При победе/завершении рейда на координаты ставится временная `NoRaidZone` (в `triggerHordeRaid` очищается перед новым плановым рейдом, как в `DevRaidWand`).
+
+**Варианты решения для владельца по п.2:**
+- **Вариант А (текущее поведение по умолчанию):** оставить старт с `EVENT_INITIALIZATION → SCOUTING` (`8` мин). Плюс: игрок и его ПВО/турели реально вознаграждаются за перехват разведчика срывом рейда. Минус: при плотном кольце турелей вокруг базы плановые рейды от `horde_director.js` часто будут срываться на этапе Эндермена, не доходя до 10 волн.
+- **Вариант Б (гарантированный штурм):** в `triggerHordeRaid` запускать плановый рейд сразу с `RaidEvent$State.RAID_INITIALIZATION` (минуя `SCOUTING`), чтобы рейды «Орда знает вас» (раз в 3 дня) гарантированно выводили волны на осаду.
