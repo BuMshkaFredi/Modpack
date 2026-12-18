@@ -11,7 +11,7 @@
 		{
 			dependencies: ["0000000000000412"]
 			description: [
-				"Переключите Глубинный маяк Апекса [Тир 4] (Shift+ПКМ) на «Очаг Орды — Финал (Sculk Tomb)» и определите координаты логова Гравеминда."
+				"Вместе: переключите Глубинный маяк Апекса [Тир 4] (Shift+ПКМ) на «Очаг Орды — Финал (Sculk Tomb)» и определите координаты логова Гравеминда."
 			]
 			icon: "kubejs:radar_scanner_t4"
 			id: "0000000000000501"
@@ -53,7 +53,7 @@
 		{
 			dependencies: ["0000000000000501"]
 			description: [
-				"Дорожка Инженера: подготовьте Essence of Purity и Pure Souls через очистку скалка Soul Harvester-ом для финального синтеза."
+				"Дорожка Инженера: подготовьте Essence of Purity и Pure Souls (из infested_crying_obsidian + эссенции) для финального синтеза."
 			]
 			id: "0000000000000503"
 			rewards: [{
@@ -71,19 +71,64 @@
 					type: "item"
 				}
 				{
-					count: 4L
+					count: 2L
 					id: "0000000000000505"
 					item: "sculkhorde:pure_souls"
 					type: "item"
 				}
 			]
 			x: 2.0d
-			y: -1.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000000503"]
+			description: [
+				"Дорожка Инженера: объедините 6× Chunk O' Brain (с уничтоженных Sculk Nodes), 2× Echo Shard и Heart of the Sea в Дремлющее сердце Орды."
+			]
+			id: "0000000000000510"
+			rewards: [{
+				count: 4
+				id: "0000000000000528"
+				item: "sculkhorde:purification_flask"
+				type: "item"
+			}]
+			subtitle: "Инженер: Дремлющее сердце Орды"
+			tasks: [{
+				id: "0000000000000511"
+				item: "sculkhorde:dormant_heart_of_the_horde"
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["0000000000000501"]
 			description: [
-				"Дорожка Бойца: штурмуйте Sculk Tomb и добудьте Heart of the Horde."
+				"Дорожка Бойца: поместите Dormant Heart of the Horde в Soul Harvester и соберите души не-скалковых существ в радиусе 8 бл суммарно на 1000 HP."
+			]
+			icon: "sculkhorde:soul_harvester"
+			id: "0000000000000512"
+			rewards: [{
+				id: "0000000000000529"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}]
+			subtitle: "Боец: жатва душ (1000 HP)"
+			tasks: [{
+				id: "0000000000000513"
+				title: "Зарядить Soul Harvester на 1000 HP не-скалковых душ"
+				type: "checkmark"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"0000000000000510"
+				"0000000000000512"
+			]
+			description: [
+				"Дорожка Бойца: заберите готовое Heart of the Horde из Soul Harvester (и не используйте его ПКМ по уже побеждённому Ancient Node!)."
 			]
 			id: "0000000000000506"
 			rewards: [
@@ -112,22 +157,51 @@
 					type: "item"
 				}
 			]
-			subtitle: "Боец: штурм гробницы"
+			subtitle: "Боец: заряженное Сердце Орды"
 			tasks: [{
 				id: "0000000000000507"
 				item: "sculkhorde:heart_of_the_horde"
 				type: "item"
 			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000000501"]
+			description: [
+				"Вместе: подготовьте элитный боезапас, стимуляторы Медблока и несколько Infestation Purifier для прикрытия прорыва к Ancient Node в Sculk Tomb."
+			]
+			icon: "sculkhorde:infestation_purifier"
+			id: "0000000000000514"
+			rewards: [{
+				count: 16
+				id: "000000000000052a"
+				item: {
+					Count: 1b
+					id: "tacz:ammo"
+					tag: {
+						AmmoId: "tacz:50bmg"
+					}
+				}
+				type: "item"
+			}]
+			subtitle: "Вместе: готовность к штурму гробницы"
+			tasks: [{
+				id: "0000000000000515"
+				title: "Снарядиться к финальному прорыву в Sculk Tomb"
+				type: "checkmark"
+			}]
 			x: 2.0d
-			y: 1.5d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"0000000000000503"
+				"0000000000000510"
 				"0000000000000506"
+				"0000000000000514"
 			]
 			description: [
-				"Вместе: объедините Катализаторы Апекса [Тир 5], Heart of the Horde и реагенты очищения в Heart of Purity."
+				"Вместе: объедините 2× Катализатора Апекса [Тир 5], Heart of the Horde, 4× Essence of Purity и 2× Pure Souls в Heart of Purity."
 			]
 			id: "0000000000000509"
 			rewards: [
@@ -155,7 +229,7 @@
 		{
 			dependencies: ["0000000000000509"]
 			description: [
-				"Финал кампании: примените Heart of Purity для очищения Ancient Node и окончательной победы над Sculk Gravemind. Карантин снят!"
+				"Финал кампании: прорвитесь к Ancient Node внутри Sculk Tomb и нажмите ПКМ Heart of Purity — Орда перейдёт в состояние DEFEATED навсегда и запустится глобальное очищение. Карантин снят!"
 			]
 			icon: "minecraft:nether_star"
 			id: "000000000000050c"

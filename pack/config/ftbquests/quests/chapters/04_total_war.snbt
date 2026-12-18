@@ -11,27 +11,6 @@
 		{
 			dependencies: ["0000000000000312"]
 			description: [
-				"Соберите Глубинный маяк Апекса [Тир 4] — он открывает координаты финальных арен: замёрзшего корабля Captain Cornelia (Aquamirae), Первобытных пещер (Luxtructosaurus) и Sculk Tomb."
-			]
-			id: "0000000000000401"
-			rewards: [{
-				count: 24
-				id: "0000000000000420"
-				item: "minecraft:redstone"
-				type: "item"
-			}]
-			subtitle: "Вместе: маяк Апекса [Тир 4]"
-			tasks: [{
-				id: "0000000000000402"
-				item: "kubejs:radar_scanner_t4"
-				type: "item"
-			}]
-			x: 0.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["0000000000000401"]
-			description: [
 				"Дорожка Инженера: используйте уран из Alex's Caves и эндериум Thermal для массового выпуска .50 BMG и 40mm в Induction Smelter."
 			]
 			id: "0000000000000403"
@@ -76,11 +55,38 @@
 					type: "item"
 				}
 			]
-			x: 2.0d
-			y: -1.5d
+			x: 0.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["0000000000000403"]
+			description: [
+				"Дорожка Инженера: разверните тяжёлые турели Industrial Turret (TACZ Turrets T4) с пулемётами ПКМ/M249 или снайперскими системами на ключевых направлениях крепости."
+			]
+			id: "0000000000000414"
+			rewards: [{
+				count: 32
+				id: "000000000000042c"
+				item: {
+					Count: 1b
+					id: "tacz:ammo"
+					tag: {
+						AmmoId: "tacz:762x54"
+					}
+				}
+				type: "item"
+			}]
+			subtitle: "Инженер: тяжёлые турели T4"
+			tasks: [{
+				id: "0000000000000415"
+				item: "tacz_turrets:industrial_turret"
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000000414"]
 			description: [
 				"Дорожка Инженера: переведите критичные стены ядра крепости на максимальный уровень армирования SecurityCraft — на поздних днях Improved Mobs пробивают любые обычные блоки."
 			]
@@ -98,12 +104,69 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: -1.5d
+			y: -2.0d
 		}
 		{
-			dependencies: ["0000000000000401"]
+			dependencies: ["0000000000000406"]
 			description: [
-				"Дорожка Бойца: раздобудьте Shell Horn в ледяном лабиринте (Aquamirae) для призыва Призрака Капитана Корнелии и возьмите в рейд мощный огнестрел Тира 4 (пули TaCZ пробивают её защиту от стрел!)."
+				"Дорожка Инженера: проводите контррейды на активные Sculk Nodes вокруг базы (ломайте узел киркой после зачистки охраны) — для финального Дремлющего сердца Орды нужно 6 Chunk O' Brain."
+			]
+			id: "0000000000000416"
+			rewards: [
+				{
+					id: "000000000000042d"
+					item: "sculkhorde:eye_of_purity"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "000000000000042e"
+					item: "sculkhorde:infestation_purifier"
+					type: "item"
+				}
+			]
+			subtitle: "Инженер: контррейды на узлы Орды"
+			tasks: [{
+				count: 4L
+				id: "0000000000000417"
+				item: "sculkhorde:chunk_o_brain"
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000000312"]
+			description: [
+				"Дорожка Бойца: соберите тяжёлый арсенал Тира 4 (пулемёты, крупнокалиберные винтовки .50 BMG, гранатомёты) для прорыва финальных боссов."
+			]
+			icon: "tacz:ammo_box"
+			id: "0000000000000418"
+			rewards: [{
+				count: 16
+				id: "000000000000042f"
+				item: {
+					Count: 1b
+					id: "tacz:ammo"
+					tag: {
+						AmmoId: "tacz:50bmg"
+					}
+				}
+				type: "item"
+			}]
+			subtitle: "Боец: тяжёлый арсенал Тира 4"
+			tasks: [{
+				id: "0000000000000419"
+				title: "Собрать тяжёлое вооружение Тира 4"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000000418"]
+			description: [
+				"Дорожка Бойца: раздобудьте Shell Horn в ледяном лабиринте (Aquamirae) для призыва Captain Cornelia (пули TaCZ пробивают её защиту от стрел!)."
 			]
 			id: "0000000000000409"
 			rewards: [
@@ -133,10 +196,87 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: 1.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["0000000000000409"]
+			description: [
+				"Боец (опционально): дайте отпор элите Орды — Angel of Reaping (sculkhorde:angel_of_reaping), который также роняет Катализатор Апекса [Тир 5]."
+			]
+			icon: "sculkhorde:pure_souls"
+			id: "000000000000041a"
+			optional: true
+			rewards: [{
+				id: "0000000000000430"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}]
+			subtitle: "Боец: опционально Angel of Reaping"
+			tasks: [{
+				entity: "sculkhorde:angel_of_reaping"
+				id: "000000000000041b"
+				type: "kill"
+				value: 1L
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000000312"]
+			description: [
+				"Вместе: соберите Глубинный маяк Апекса [Тир 4] — он открывает координаты замёрзшего корабля Captain Cornelia (Aquamirae), Первобытных пещер (Luxtructosaurus) и Sculk Tomb."
+			]
+			id: "0000000000000401"
+			rewards: [{
+				count: 24
+				id: "0000000000000420"
+				item: "minecraft:redstone"
+				type: "item"
+			}]
+			subtitle: "Вместе: маяк Апекса [Тир 4]"
+			tasks: [{
+				id: "0000000000000402"
+				item: "kubejs:radar_scanner_t4"
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000000401"]
+			description: [
+				"Вместе: доведите корабль VS2 до тяжёлого штурмового класса (4 двигателя, 8 баллонов) для дальних перелётов к финальным аренам."
+			]
+			id: "000000000000041c"
+			rewards: [{
+				count: 4
+				id: "0000000000000431"
+				item: "vs_eureka:white_balloon"
+				type: "item"
+			}]
+			subtitle: "Вместе: штурмовой корабль [Тир 4]"
+			tasks: [
+				{
+					count: 4L
+					id: "000000000000041d"
+					item: "vs_eureka:engine"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "000000000000041e"
+					item: "vs_eureka:white_balloon"
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"000000000000041c"
+				"0000000000000409"
+			]
 			description: [
 				"Вместе: призовите и одолейте Призрака Капитана Корнелию (aquamirae:captain_cornelia, 3 фазы × 300 HP, 16 брони) в Ice Maze."
 			]
@@ -169,13 +309,13 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 3.5d
-			y: 0.5d
+			x: 4.0d
+			y: -0.5d
 		}
 		{
-			dependencies: ["0000000000000401"]
+			dependencies: ["000000000000041c"]
 			description: [
-				"Вместе: найдите Первобытные пещеры Радаром T4 и одолейте Luxtructosaurus (600 HP, 20 брони) — самого прочного монстра пещер Alex's Caves."
+				"Вместе: найдите Первобытные пещеры Радаром T4 и одолейте Luxtructosaurus (alexscaves:luxtructosaurus, 600+ HP, 20 брони) — самого прочного монстра пещер Alex's Caves."
 			]
 			icon: "alexscaves:tectonic_shard"
 			id: "000000000000040f"
@@ -206,13 +346,17 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 2.5d
-			y: -0.5d
+			x: 4.0d
+			y: 0.5d
 		}
 		{
-			dependencies: ["0000000000000401"]
+			dependencies: [
+				"0000000000000416"
+				"000000000000040c"
+				"000000000000040f"
+			]
 			description: [
-				"Общий замок Главы 4: получите Катализатор Апекса [Тир 5] с Captain Cornelia, Luxtructosaurus или Angel of Reaping — он необходим для синтеза Heart of Purity."
+				"Общий замок Главы 4: получите Катализатор Апекса [Тир 5] с Captain Cornelia, Luxtructosaurus или Angel of Reaping — он необходим для синтеза Heart of Purity (нужно 2 шт.)."
 			]
 			id: "0000000000000412"
 			rewards: [

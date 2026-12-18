@@ -11,9 +11,15 @@
 		{
 			dependencies: ["000000000000010b"]
 			description: [
-				"Дорожка Инженера: разверните центральный склад Refined Storage внутри защищённого ядра."
+				"Дорожка Инженера: разверните центральный склад Refined Storage внутри защищённого ядра крепости."
 			]
 			id: "0000000000000201"
+			rewards: [{
+				count: 16
+				id: "0000000000000220"
+				item: "minecraft:quartz"
+				type: "item"
+			}]
 			subtitle: "Инженер: сеть хранения ядра"
 			tasks: [
 				{
@@ -33,14 +39,20 @@
 				}
 			]
 			x: 0.0d
-			y: -1.5d
+			y: -2.0d
 		}
 		{
 			dependencies: ["0000000000000201"]
 			description: [
-				"Дорожка Инженера: постройте промышленные станки Thermal Expansion для переработки руд, сплавов и будущих линий боеприпасов."
+				"Дорожка Инженера: постройте Thermal Pulverizer и Induction Smelter для переработки свинца/серы и массового выпуска патронов (выгоднее ручного крафта в 3–4 раза)."
 			]
 			id: "0000000000000205"
+			rewards: [{
+				count: 16
+				id: "0000000000000221"
+				item: "thermal:sulfur_dust"
+				type: "item"
+			}]
 			subtitle: "Инженер: цеха Thermal"
 			tasks: [
 				{
@@ -55,15 +67,77 @@
 				}
 			]
 			x: 2.0d
-			y: -1.5d
+			y: -2.0d
 		}
 		{
 			dependencies: ["0000000000000205"]
 			description: [
-				"Дорожка Инженера: свяжите полевые вылазки со складом ядра через Ender Storage и подготовьте стационарные турели для стен крепости (План Б)."
+				"Дорожка Инженера: наладьте выпуск Био-аптечек [Тир 2] в Induction Smelter для снятия травмы Медблока (+1 макс. сердце за применение)."
+			]
+			id: "0000000000000214"
+			rewards: [{
+				count: 4
+				id: "0000000000000222"
+				item: "sculkhorde:sculk_resin"
+				type: "item"
+			}]
+			subtitle: "Инженер: линия медблока T2"
+			tasks: [{
+				id: "0000000000000215"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000000214"]
+			description: [
+				"Дорожка Инженера: поставьте Верстак турелей TACZ Turrets (tacz:workbench_b) и выплавьте инваровые слитки для брони и узлов крепости."
+			]
+			icon: {
+				Count: 1b
+				id: "tacz:workbench_b"
+				tag: {
+					BlockId: "tacz_turrets:turret_workbench"
+				}
+			}
+			id: "0000000000000216"
+			rewards: [{
+				count: 16
+				id: "0000000000000223"
+				item: "thermal:lead_ingot"
+				type: "item"
+			}]
+			subtitle: "Инженер: турельный цех и инвар"
+			tasks: [{
+				count: 8L
+				id: "0000000000000217"
+				item: "thermal:invar_ingot"
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000000216"]
+			description: [
+				"Дорожка Инженера: свяжите вылазки со складом ядра (Ender Storage + Infinity Card) и установите Modern Turret (TACZ Turrets T2) на стены крепости."
 			]
 			id: "0000000000000208"
-			subtitle: "Инженер: логистика и турели крепости"
+			rewards: [{
+				count: 24
+				id: "0000000000000224"
+				item: {
+					Count: 1b
+					id: "tacz:ammo"
+					tag: {
+						AmmoId: "tacz:45acp"
+					}
+				}
+				type: "item"
+			}]
+			subtitle: "Инженер: логистика и турели T2"
 			tasks: [
 				{
 					id: "0000000000000209"
@@ -77,19 +151,25 @@
 				}
 				{
 					id: "000000000000020b"
-					item: "turretmod:turret"
+					item: "tacz_turrets:modern_turret"
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: -1.5d
+			x: 8.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["000000000000010b"]
 			description: [
-				"Дорожка Бойца: соберите полевой рюкзак Sophisticated Backpacks и обеспечьте охрану экспедиции к обломкам аварийного корабля."
+				"Дорожка Бойца: соберите полевой рюкзак Sophisticated Backpacks для автономных рейдов и вылазок к пещерам."
 			]
 			id: "000000000000020c"
+			rewards: [{
+				count: 8
+				id: "0000000000000225"
+				item: "minecraft:cooked_porkchop"
+				type: "item"
+			}]
 			subtitle: "Боец: снаряжение вылазки"
 			tasks: [{
 				id: "000000000000020d"
@@ -97,7 +177,56 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 1.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["000000000000020c"]
+			description: [
+				"Дорожка Бойца: перейдите на ПП/пистолеты Тира 2 (требуют Чип Тир 2 и сплавы) и соберите первые слоты Curios / реликвии."
+			]
+			icon: "minecraft:emerald"
+			id: "0000000000000218"
+			rewards: [{
+				count: 24
+				id: "0000000000000226"
+				item: {
+					Count: 1b
+					id: "tacz:ammo"
+					tag: {
+						AmmoId: "tacz:45acp"
+					}
+				}
+				type: "item"
+			}]
+			subtitle: "Боец: арсенал Тира 2 и Curios"
+			tasks: [{
+				id: "0000000000000219"
+				title: "Собрать оружие Тира 2 и артефакты Curios"
+				type: "checkmark"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000000218"]
+			description: [
+				"Дорожка Бойца: скрафтите Промышленный георадар [Тир 2] для пеленга Forlorn Hollows (Forsaken), Токсичных пещер (Nucleeper) и Ancient City."
+			]
+			id: "000000000000021a"
+			rewards: [{
+				count: 16
+				id: "0000000000000227"
+				item: "minecraft:redstone"
+				type: "item"
+			}]
+			subtitle: "Боец: георадар Тира 2"
+			tasks: [{
+				id: "000000000000021b"
+				item: "kubejs:radar_scanner_t2"
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.0d
 		}
 		{
 			dependencies: [
@@ -105,10 +234,38 @@
 				"000000000000020c"
 			]
 			description: [
-				"Средне-ранняя цель (Вместе): отправьтесь к координатам аварийного боевого корабля, зачистите площадку и восстановите ключевые узлы Eureka! для перегона в ангар крепости."
+				"Средне-ранняя цель (Вместе): отправьтесь к координатам аварийного боевого корабля и зачистите площадку вокруг остова."
+			]
+			icon: "minecraft:filled_map"
+			id: "000000000000021c"
+			rewards: [{
+				count: 8
+				id: "0000000000000228"
+				item: "minecraft:torch"
+				type: "item"
+			}]
+			subtitle: "Вместе: зачистка аварийного корабля"
+			tasks: [{
+				id: "000000000000021d"
+				title: "Найти и зачистить обломки корабля"
+				type: "checkmark"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["000000000000021c"]
+			description: [
+				"Вместе: восстановите ключевые узлы Eureka! (штурвал, двигатель, 4 баллона) и перегоните боевой корабль в ангар крепости. Помните: блоки SecurityCraft и турели на борт не ставятся!"
 			]
 			id: "000000000000020e"
-			subtitle: "Вместе: находка и реставрация корабля"
+			rewards: [{
+				count: 4
+				id: "0000000000000229"
+				item: "vs_eureka:white_balloon"
+				type: "item"
+			}]
+			subtitle: "Вместе: реставрация корабля VS2"
 			tasks: [
 				{
 					id: "000000000000020f"
@@ -127,25 +284,69 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"000000000000020e"
+				"000000000000021a"
+			]
+			description: [
+				"Вместе: запеленгуйте Forlorn Hollows Радаром T2 и одолейте Forsaken (alexscaves:forsaken, 250 HP, 2 пропуска). Альтернативный источник пропуска — Maze Mother (Aquamirae)."
+			]
+			icon: "alexscaves:pure_darkness"
+			id: "000000000000021e"
+			rewards: [
+				{
+					count: 16
+					id: "000000000000022a"
+					item: {
+						Count: 1b
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:556x45"
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "000000000000022b"
+					type: "xp"
+					xp: 150
+				}
+			]
+			subtitle: "Вместе: босс этапа Forsaken"
+			tasks: [{
+				entity: "alexscaves:forsaken"
+				id: "000000000000021f"
+				type: "kill"
+				value: 1L
+			}]
+			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: [
 				"0000000000000208"
-				"000000000000020e"
+				"000000000000021e"
 			]
 			description: [
-				"Общий замок Главы 2: с помощью Промышленного георадара [Тир 2] найдите биом Forlorn Hollows, одолейте Forsaken (250 HP) и получите Ядро Контейнмента [Тир 3] — это запустит Фазу 2 «Прорыв карантина»."
+				"Общий замок Главы 2: получение Ядра Контейнмента [Тир 3] открывает штурмовое оружие Тира 3 и запускает Фазу 2 «Прорыв карантина» (активные рейды и передовые узлы Орды)."
 			]
 			id: "0000000000000212"
+			rewards: [{
+				id: "000000000000022c"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}]
 			subtitle: "Переход к Этапу 3 и Фазе 2 Орды"
 			tasks: [{
 				id: "0000000000000213"
 				item: "kubejs:containment_core_t3"
 				type: "item"
 			}]
-			x: 6.0d
+			x: 8.0d
 			y: 0.0d
 		}
 	]

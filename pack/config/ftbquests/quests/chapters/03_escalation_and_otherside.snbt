@@ -11,36 +11,7 @@
 		{
 			dependencies: ["0000000000000212"]
 			description: [
-				"Ядро Контейнмента открывает Тактический сканер Разлома [Тир 3] — с его помощью вы найдёте храмы Изнанки (The Otherside), Глубинную бездну (Hullbreaker) и аванпосты ледяного лабиринта Aquamirae."
-			]
-			id: "0000000000000301"
-			rewards: [
-				{
-					count: 16
-					id: "0000000000000320"
-					item: "minecraft:redstone"
-					type: "item"
-				}
-				{
-					count: 4
-					id: "0000000000000321"
-					item: "thermal:signalum_ingot"
-					type: "item"
-				}
-			]
-			subtitle: "Вместе: разведка Разлома [Тир 3]"
-			tasks: [{
-				id: "0000000000000302"
-				item: "kubejs:radar_scanner_t3"
-				type: "item"
-			}]
-			x: 0.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["0000000000000301"]
-			description: [
-				"Дорожка Инженера: Фаза 2 Орды требует стабильного выпуска средних и тяжёлых калибров (5.56, 7.62, .308) в Thermal Induction Smelter."
+				"Дорожка Инженера: Фаза 2 Орды требует стабильного выпуска средних и винтовочных калибров (5.56, 7.62, .308) в Thermal Induction Smelter."
 			]
 			id: "0000000000000303"
 			rewards: [{
@@ -70,13 +41,34 @@
 					type: "item"
 				}
 			]
-			x: 2.0d
-			y: -1.5d
+			x: 0.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["0000000000000303"]
 			description: [
-				"Дорожка Инженера: внешние стены крепости намеренно открыты заражению. Разместите Soul Harvester для сдерживания скалк-оползня и сбора эссенции."
+				"Дорожка Инженера: внешние стены намеренно открыты заражению. Поставьте Infestation Purifier (радиус очистки 48 бл) для лечения заражённой кладки и уничтожения курсоров."
+			]
+			id: "0000000000000314"
+			rewards: [{
+				count: 4
+				id: "000000000000032d"
+				item: "sculkhorde:purification_flask"
+				type: "item"
+			}]
+			subtitle: "Инженер: очищение периметра"
+			tasks: [{
+				id: "0000000000000315"
+				item: "sculkhorde:infestation_purifier"
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000000314"]
+			description: [
+				"Дорожка Инженера: установите Soul Harvester — алтарь зарядки душ (собирает HP погибших не-скалковых мобов в радиусе 8 бл для будущего Сердца Орды)."
 			]
 			id: "0000000000000306"
 			rewards: [
@@ -92,17 +84,51 @@
 					type: "item"
 				}
 			]
-			subtitle: "Инженер: сдерживание скалка"
+			subtitle: "Инженер: алтарь душ"
 			tasks: [{
 				id: "0000000000000307"
 				item: "sculkhorde:soul_harvester"
 				type: "item"
 			}]
 			x: 4.0d
-			y: -1.5d
+			y: -2.0d
 		}
 		{
-			dependencies: ["0000000000000301"]
+			dependencies: ["0000000000000306"]
+			description: [
+				"Дорожка Инженера: разверните выпуск Военных стимуляторов [Тир 3] (+3 сердца Медблока + Сопротивление II) и турелей Tactical Turret (TACZ Turrets T3) для удержания 10-волновых рейдов."
+			]
+			id: "0000000000000316"
+			rewards: [{
+				count: 24
+				id: "000000000000032e"
+				item: {
+					Count: 1b
+					id: "tacz:ammo"
+					tag: {
+						AmmoId: "tacz:308"
+					}
+				}
+				type: "item"
+			}]
+			subtitle: "Инженер: медблок T3 и турели"
+			tasks: [
+				{
+					id: "0000000000000317"
+					item: "kubejs:military_stim_t2"
+					type: "item"
+				}
+				{
+					id: "000000000000031f"
+					item: "tacz_turrets:tactical_turret"
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000000212"]
 			description: [
 				"Дорожка Бойца: разберите трофейную экипировку на Salvaging Table и перекуйте броню/клинки Simply Swords с аффиксами Apotheosis. Помните: аффиксы не усиливают пули TaCZ!"
 			]
@@ -134,13 +160,134 @@
 					type: "item"
 				}
 			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000000309"]
+			description: [
+				"Дорожка Бойца: соберите штурмовую/марксманскую винтовку Тира 3 с обвесами TaCZ (прицел, компенсатор, магазин) для пробития бронированных мобов."
+			]
+			icon: "tacz:attachment"
+			id: "0000000000000318"
+			rewards: [{
+				count: 24
+				id: "000000000000032f"
+				item: {
+					Count: 1b
+					id: "tacz:ammo"
+					tag: {
+						AmmoId: "tacz:762x39"
+					}
+				}
+				type: "item"
+			}]
+			subtitle: "Боец: винтовки Тира 3 и обвесы"
+			tasks: [{
+				id: "0000000000000319"
+				title: "Собрать штурмовое оружие Тира 3 с обвесами"
+				type: "checkmark"
+			}]
 			x: 2.0d
-			y: 1.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000000318"]
+			description: [
+				"Боец (опционально): запеленгуйте аванпост Ice Maze Радаром T3 и уничтожьте Maze Mother (aquamirae:maze_mother, 260 HP) ради дополнительного Ядра Контейнмента."
+			]
+			icon: "minecraft:heart_of_the_sea"
+			id: "000000000000031a"
+			optional: true
+			rewards: [{
+				count: 16
+				id: "0000000000000330"
+				item: {
+					Count: 1b
+					id: "tacz:ammo"
+					tag: {
+						AmmoId: "tacz:308"
+					}
+				}
+				type: "item"
+			}]
+			subtitle: "Боец: опционально Maze Mother"
+			tasks: [{
+				entity: "aquamirae:maze_mother"
+				id: "000000000000031b"
+				type: "kill"
+				value: 1L
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000000212"]
+			description: [
+				"Ядро Контейнмента открывает Тактический сканер Разлома [Тир 3] — он находит храмы Изнанки (The Otherside), Глубинную бездну (Hullbreaker) и аванпосты Ice Maze."
+			]
+			id: "0000000000000301"
+			rewards: [
+				{
+					count: 16
+					id: "0000000000000320"
+					item: "minecraft:redstone"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "0000000000000321"
+					item: "thermal:signalum_ingot"
+					type: "item"
+				}
+			]
+			subtitle: "Вместе: разведка Разлома [Тир 3]"
+			tasks: [{
+				id: "0000000000000302"
+				item: "kubejs:radar_scanner_t3"
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["0000000000000301"]
 			description: [
-				"Вместе: найдите Ancient City с помощью Радара [Тир 3], одолейте Хранителя ради Heart of the Deep и откройте портал в измерение Изнанки (The Otherside)."
+				"Вместе: модернизируйте корабль VS2 под дальние экспедиции — добавьте тяги, якорь удержания и балласт."
+			]
+			id: "000000000000031c"
+			rewards: [{
+				count: 4
+				id: "0000000000000331"
+				item: "vs_eureka:floater"
+				type: "item"
+			}]
+			subtitle: "Вместе: апгрейд корабля [Тир 3]"
+			tasks: [
+				{
+					count: 2L
+					id: "000000000000031d"
+					item: "vs_eureka:engine"
+					type: "item"
+				}
+				{
+					id: "000000000000031e"
+					item: "vs_eureka:anchor"
+					type: "item"
+				}
+				{
+					id: "0000000000000332"
+					item: "vs_eureka:ballast"
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["000000000000031c"]
+			description: [
+				"Вместе: найдите Ancient City с помощью Радара [Тир 2/3], одолейте Хранителя ради Heart of the Deep и откройте портал в измерение Изнанки (The Otherside)."
 			]
 			id: "000000000000030c"
 			rewards: [
@@ -169,13 +316,13 @@
 				item: "deeperdarker:heart_of_the_deep"
 				type: "item"
 			}]
-			x: 2.0d
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000000000000030c"]
 			description: [
-				"Вместе: в Изнанке переключите Радар T3 на Древний храм или Эхо-лес (Shift+ПКМ) и уничтожьте Сталкера (deeperdarker:stalker) — либо добейте Матрицу через Hullbreaker в Abyssal Chasm."
+				"Вместе: в Изнанке переключите Радар T3 (Shift+ПКМ) на Древний храм или Эхо-лес и уничтожьте Stalker (deeperdarker:stalker, 2 пропуска). Альтернатива — Hullbreaker в Abyssal Chasm."
 			]
 			icon: "deeperdarker:soul_crystal"
 			id: "000000000000030f"
@@ -200,17 +347,17 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 4.0d
+			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: [
-				"0000000000000306"
-				"0000000000000309"
+				"0000000000000316"
+				"0000000000000318"
 				"000000000000030f"
 			]
 			description: [
-				"Общий замок Главы 3: получите Матрицу Изнанки [Тир 4] — она открывает тяжёлое вооружение TaCZ Тира 4 и Глубинный маяк Апекса."
+				"Общий замок Главы 3: получение Матрицы Изнанки [Тир 4] открывает тяжёлое вооружение TaCZ Тира 4 и Глубинный маяк Апекса."
 			]
 			id: "0000000000000312"
 			rewards: [
@@ -232,7 +379,7 @@
 				item: "kubejs:otherside_matrix_t4"
 				type: "item"
 			}]
-			x: 6.0d
+			x: 8.0d
 			y: 0.0d
 		}
 	]
