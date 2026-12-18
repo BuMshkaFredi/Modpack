@@ -8,6 +8,7 @@ backups/
 screenshots/
 local/
 .cache/
+__pycache__/
 .minecraft/
 .idea/
 .vscode/

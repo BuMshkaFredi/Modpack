@@ -130,3 +130,35 @@ python tools/thunderhawk/build_thunderhawk_v3.py
 ```text
 /place template kovcheg:thunderhawk_v3b ~ ~ ~
 ```
+
+---
+
+## 7. Тёмные не-коричневые версии варианта B (`v4b1`, `v4b2`, `v4b3`)
+
+По фидбеку владельца к `v3b` (`deeperdarker:gloomslate_*` давал коричневый оттенок `#2b2120`, похожий на песок душ) созданы **3 тёмные не-коричневые версии** с тем же силуэтом `21 × 10 × 25` (`853` блока), тем же интерьером v2 и проверкой связности (генератор: [tools/thunderhawk/build_thunderhawk_v4.py](../tools/thunderhawk/build_thunderhawk_v4.py)):
+
+| Вариант | ID структуры | Габариты | Блоков | Состояний | Ключевая обшивка (тёмная, без коричневого) | Подсветка и акценты |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| **B1 «Обсидиановый»** | `kovcheg:thunderhawk_v4b1` | `21×10×25` | `853` | `59` | `polished_blackstone*`, `deepslate_tiles`, `polished_deepslate`, `chiseled_deepslate`, `thermal:coal_coke_block`, `cured_rubber_block` | `radon_lamp_cyan/light_blue`, `sculk_gleam`, `enderium_glass`/`obsidian_glass` |
+| **B2 «Скалк/Бездна»** | `kovcheg:thunderhawk_v4b2` | `21×10×25` | `853` | `61` | `deeperdarker:sculk_stone_tiles`, `polished_sculk_stone`, `smooth_sculk_stone` (тёмный тил `#0a2d37`–`#16383d`), `alexscaves:abyssmarine_tiles/bricks` (`#161921`) | `radon_lamp_cyan/light_blue`, `energized_galena_azure`, `sculk_gleam`, `luminescent_lamp` |
+| **B3 «Сталь/Индустрия»** | `kovcheg:thunderhawk_v4b3` | `21×10×25` | `853` | `59` | `polished_deepslate`, `deepslate_tiles`, `thermal:lead_block` (`#3c4161`), `coal_coke_block`, `alexscaves:scrap_metal_plate`, `galena_brick_wall` | `radon_lamp_light_blue/white`, `sea_lantern`, `luminescent_lamp`, `iron_block` |
+
+*(Примечание: `gloomslate_*` исключён полностью; `minecraft:blackstone` и `minecraft:tuff` не использованы, так как входят в `#vs_eureka:assemble_blacklist` — заменены на `polished_blackstone*` и `polished_deepslate*`.)*
+
+### Команды для просмотра B1 / B2 / B3 и пересборки
+
+```powershell
+python tools/thunderhawk/build_thunderhawk_v4.py
+```
+
+```text
+/place template kovcheg:thunderhawk_v4b1 ~ ~ ~
+```
+
+```text
+/place template kovcheg:thunderhawk_v4b2 ~ ~ ~
+```
+
+```text
+/place template kovcheg:thunderhawk_v4b3 ~ ~ ~
+```

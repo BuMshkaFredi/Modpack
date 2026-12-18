@@ -85,6 +85,18 @@ file = "kubejs/data/kovcheg/structures/thunderhawk_v3b.nbt"
 hash = "8d4cbfe900e8c047bce33ef87cf9332a06b62d210e545853e245c30648a9ad58"
 
 [[files]]
+file = "kubejs/data/kovcheg/structures/thunderhawk_v4b1.nbt"
+hash = "2e038c79a64a193b5755626b3eb5ca2f5c04b4fc830ea343610621929d1077b0"
+
+[[files]]
+file = "kubejs/data/kovcheg/structures/thunderhawk_v4b2.nbt"
+hash = "9f1d0efb2be07b497caef7c295d4dd11c3d6f75cbcfc699491ac87fd897ffe83"
+
+[[files]]
+file = "kubejs/data/kovcheg/structures/thunderhawk_v4b3.nbt"
+hash = "2370e164cff31fec3b9499595208757250ac15e0a6defa43ea4fbf6aebefe1c4"
+
+[[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_wreck.nbt"
 hash = "a088df4049068ab4929797322c4436fde02de06fd4644bdcb3923c8cf384b9c0"
 
