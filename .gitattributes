@@ -2,3 +2,15 @@ pack/** text eol=lf
 *.sh text eol=lf
 *.bat text eol=crlf
 *.nbt binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.zip binary
+*.jar binary
+*.gz binary
+*.ttf binary
+*.otf binary
