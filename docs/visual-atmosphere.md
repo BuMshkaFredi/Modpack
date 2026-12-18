@@ -56,12 +56,12 @@
 - `radar_items.js`: `radar_scanner_t1`, `radar_scanner_t2`, `radar_scanner_t3`, `radar_scanner_t4`
 
 **Результаты аудита:**
-- **Локально отсутствующих моделей/текстур:** `0` — все `10` JSON-моделей (`pack/kubejs/assets/kubejs/models/item/*.json`, `"parent": "minecraft:item/generated"`, `"layer0": "kubejs:item/<id>"`) и все `10` PNG (`16×16`, RGBA `8-bit`, валидные CRC32) присутствовали с коммита `87439ba` и совпадали с `pack/index.toml`.
+- **Локально отсутствующих моделей/текстур:** `0` — все `10` JSON-моделей (`pack/kubejs/assets/kubejs/models/item/*.json`, `"parent": "minecraft:item/generated"`, `"layer0": "kubejs:item/<id>"`) и все `10` PNG изначально присутствовали с коммита `87439ba` в разрешении `16×16` и совпадали с `pack/index.toml`.
 - **Корневая причина фиолетово-чёрной шахматки на клиенте:** в [.gitattributes](../.gitattributes) правило `pack/** text eol=lf` применялось и к PNG-файлам (исключение было задано только для `*.nbt binary`). При коммите в Git это обрезало `\r\n` → `\n` в 8-байтной PNG-сигнатуре каждого из `10` файлов (`\x89PNG\r\n\x1a\n` → `\x89PNG\n\x1a\n`, потеря `1` байта на файл; например, `radar_scanner_t1.png` превратился из `210` в `209` байт). В результате на GitHub (`raw.githubusercontent.com`) лежали битые PNG, не совпадающие с хешем в `pack/index.toml`.
 - **Что исправлено:**
   1. В [.gitattributes](../.gitattributes) добавлены явные правила `*.png binary` (а также `*.jpg`, `*.jpeg`, `*.gif`, `*.webp`, `*.ogg`, `*.wav`, `*.zip`, `*.jar`, `*.gz`, `*.ttf`, `*.otf`).
-  2. Выполнена ренормализация `git add --renormalize pack/kubejs/assets/kubejs/textures/item/` — все `10` PNG в индексе Git получили атрибут `-text`, валидную сигнатуру `\x89PNG\r\n\x1a\n` и точное совпадение `sha256` с `pack/index.toml`.
-  3. Проведена синхронизация клиентского инстанса через `tools/sync_instance.py` (`323` файла манифеста, `89/89` JAR-ов).
+  2. По запросу владельца все `10` PNG перегенерированы через [tools/generate_kubejs_textures.py](../tools/generate_kubejs_textures.py) в высоком разрешении **`64×64`** (4× суперсэмплинг `256×256 → 64×64` с бинарной очисткой альфа-канала без полупрозрачной каймы для `item/generated`) в индустриальном стиле пака (тёмная/светлая сталь, фаски, заклёпки, жёлто-чёрные полосы опасности, светящиеся элементы).
+  3. Пересчитаны хеши `pack/index.toml` (`server/refresh_pack_index.py`), все `10` PNG переиндексированы в Git (`attr/-text`, валидная сигнатура `\x89PNG\r\n\x1a\n`) и синхронизированы в клиентский инстанс (`tools/sync_instance.py`, `323` файла манифеста, `89/89` JAR-ов).
 
 > [!IMPORTANT]
 > **Обязательно для доставки на ПК игроков:** после локального коммита необходимо выполнить `git push` в `origin/main` (агент push не выполняет). До пуша клиенты, обновляющиеся через GitHub `packwiz-installer`, всё ещё видят старые 209-байтовые PNG из `origin/main`.
