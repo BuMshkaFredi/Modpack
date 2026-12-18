@@ -67,7 +67,7 @@ z=17..21  ......#######......   Верхняя турбина, хвостовы�
 Проверено по `EurekaConfig$Server` (`eureka-1201-1.6.4.jar`):
 - **`maxShipBlocks = 32768`** — корабль `v6b` состоит из **`852` блоков** (укладывается с >38-кратным запасом).
 - **`massPerBalloon = 5000.0`**, **`linearMaxMass = 10000.0`**, **`maxSizeForTurnSpeedPenalty = 16.0`**.
-  - На дефолтах Eureka `4× vs_eureka:white_balloon` (`20 000` кг) не поднимали `v6b` (`2 488 285` кг), поэтому в [pack/defaultconfigs/valkyrienskies/vs_eureka.toml](../pack/defaultconfigs/valkyrienskies/vs_eureka.toml) применён тюнинг: `massPerBalloon = 625000.0` и `speedMassScale = 0.02` (подробности — в разделе **11**).
+  - На дефолтах Eureka `4× vs_eureka:white_balloon` (`20 000` кг) не поднимали `v6b` (`2 488 285` кг), поэтому в [pack/defaultconfigs/valkyrienskies/vs_eureka.toml](../pack/defaultconfigs/valkyrienskies/vs_eureka.toml) применён тюнинг: `massPerBalloon = 625000.0`, `speedMassScale = 1.0`, `enginePowerLinear = 40000000.0`, `linearMassScaling = 2.0E-5` (подробности — в разделе **11**).
 
 ---
 
@@ -289,21 +289,26 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 
 Применённые параметры в [pack/defaultconfigs/valkyrienskies/vs_eureka.toml](../pack/defaultconfigs/valkyrienskies/vs_eureka.toml) (и [defaultconfigs/valkyrienskies/vs_eureka.toml](../defaultconfigs/valkyrienskies/vs_eureka.toml)):
 - **`massPerBalloon = 625000.0`** (было `5000.0`): 4 баллона дают **`2 500 000` кг** подъёма против `2 493 485–2 494 485` кг полной массы `v6b` + штурвал + двигатель + 4 баллона (**чистый запас `+5 515..+6 515` кг**). Если игроки поставят на борт тяжёлые дополнительные блоки (>6.5 т, например 2 дополнительных двигателя), понадобится 5-й баллон (`+625 000` кг).
-- **`speedMassScale = 0.02`** (было `1.0`): компенсирует тяжёлую стальную массу корпуса при расчёте тяги двигателей (`balloonFactor = 1.0`).
+- **`speedMassScale = 1.0`** (возвращено с `0.02`): **критично для реального разгона** — в `EurekaShipControl.getPlayerForwardVel` итоговая приложенная сила равна `(targetVel - horizVel) * (mass * speedMassScale)`. Снижение `speedMassScale` до `0.02` резало ускорение в `50` раз (отсюда `~0.5` бл/с в тесте).
+- **`enginePowerLinear = 40000000.0`** (было `500000.0`): компенсирует массу `2.49M` кг при `speedMassScale = 1.0`, давая `~10.9` бл/с (`39.3` км/ч) с 1 прогретым двигателем.
+- **`linearMassScaling = 2.0E-5`** (было `2.0E-4`): сокращает время выхода на крейсерскую скорость с `~21` с до `~5` с.
 
-### 11.3. Скорость, разгон и поворот (с применённым конфигом `speedMassScale = 0.02`)
+*(Примечание для уже созданных миров: Forge копирует `defaultconfigs/valkyrienskies/vs_eureka.toml` только если в `world/serverconfig/valkyrienskies/vs_eureka.toml` ещё нет файла; в существующем мире старый файл нужно удалить или обновить вручную перед запуском сервера.)*
 
-Ключевые параметры `EurekaConfig$Server`: `linearBaseSpeed = 3.0` бл/с, `maxSpeedFromEngines = 12.0` бл/с (потолок `15.0` бл/с = `54.0` км/ч), `enginePowerLinear = 500 000` Н, `turnSpeed = 3.0`, `turnAcceleration = 10.0`, `maxSizeForTurnSpeedPenalty = 16.0` (для `21×25` радиус `16.32` → ограничен `16.0`).
+### 11.3. Топливо, прогрев двигателя, скорость и поворот
 
-При **`4` баллонах** (`massPerBalloon = 625000.0`, `speedMassScale = 0.02`, `M_total ≈ 2 493 485` кг, `balloonFactor = 1.0`):
-- **0 двигателей:** `3.00` бл/с (**`10.8` км/ч**), поворот `360°` за `33.5` с.
-- **1 двигатель:** **`10.03` бл/с (`36.1` км/ч)**, поворот `0.250` рад/с (`14.3°/с`, `360°` за `25.1` с).
-- **2 двигателя:** `12.16` бл/с (**`43.8` км/ч**), поворот `0.312` рад/с (`17.9°/с`, `360°` за `20.1` с).
-- **4 двигателя:** `13.68` бл/с (**`49.2` км/ч**), поворот `0.438` рад/с (`25.1°/с`, `360°` за `14.4` с).
-- **Подъём / спуск (`upImpulse = ±1`):** `+4.28` бл/с (`15.4` км/ч) / `-4.00` бл/с (`14.4` км/ч); разгон до 90% скорости ≈ `21.0` с.
+- **Топливо (`EngineBlockEntity`):** двигатель `vs_eureka:engine` принимает любое печное топливо (`FuelRegistry`, слот `FuelSlot`: уголь, древесный уголь, доски, брёвна, блок угля, стержни ифрита). Время горения умножается на `engineFuelMultiplier = 2.0` (`1` уголь = `3200` тиков = `160` с).
+- **Прогрев (`heat` от `0` до `100`, `lerp(10 000, 40 000 000, heat/100)`):** на дефолтных `engineHeatGain = 0.03`, `engineHeatLoss = 0.01`, `engineHeatChangeExponent = 0.1` двигатель набирает `25%` за **`4.7` с** (`94` тика), `50%` за **`12.25` с** (`245` тиков), `75%` за **`34.6` с** (`692` тика) и выходит на равновесные **`80%`** (`80%` от `enginePowerLinear`).
+- **Скорость при `massPerBalloon = 625000.0`, `speedMassScale = 1.0`, `enginePowerLinear = 40000000.0`, `linearMassScaling = 2.0E-5` (`M_total ≈ 2 493 485` кг, `4` баллона):**
+  - **1 двигатель, `heat = 0%` (без топлива):** `3.00` бл/с (`10.8` км/ч)
+  - **1 двигатель, `heat = 50%` (~12 с):** `9.19` бл/с (`33.1` км/ч; `6.55` бл/с уже на 3-й с, `8.37` на 5-й с)
+  - **1 двигатель, `heat = 80%` (рабочее равновесие):** **`10.91` бл/с (`39.3` км/ч)** (`8.18` на 3-й с, `10.10` на 5-й с)
+  - **1 двигатель, `heat = 100%`:** `11.62` бл/с (`41.8` км/ч)
+  - **2 двигателя, `heat = 80%`:** `12.81` бл/с (`46.1` км/ч)
+  - **4 двигателя, `heat = 80%`:** `14.14` бл/с (`50.9` км/ч)
+  - **Поворот и вертикаль:** `0.250` рад/с (`14.3°/с`, `360°` за `25.1` с) с 1 двигателем; подъём/спуск `upImpulse = ±1`: `+4.28` / `-4.00` бл/с.
 
-### 11.4. Проверка на сервере (`tools/server-smoke-eureka-tuned.log`)
+### 11.4. Проверка на сервере (`tools/server-smoke-eureka-speed-fix.log` и `tools/server-smoke-eureka-tuned.log`)
 
-- **Автоподхват для новых миров:** перед запуском был удалён `tools/stage8-server/world/serverconfig/valkyrienskies/vs_eureka.toml` — при старте Forge автоматически скопировал конфиг из `defaultconfigs/valkyrienskies/vs_eureka.toml`, и `EurekaConfig.SERVER` загрузил `massPerBalloon = 625000.0`, `speedMassScale = 0.02`.
-- **Сборка `v6b` + 1 штурвал + 1 двигатель + 4 белых баллона:** `blocks = 857`, `mass = 2 493 485` кг, `balloons = 4`, `helms = 1`, расчётный чистый запас подъёма `netLiftKg = +6 515.0` кг, `balloonFactor = 1.0000`, `vMax1Engine = 10.03 b/s (36.1 km/h)`.
-- **Ограничение headless-среды:** в пассивном режиме без подключённого клиента shipyard-чанк не тикал физику (`dy = 0.000`), однако загрузка конфига, масса собранного корабля, подсчёт узлов `EurekaShipControl` (`balloons=4, helms=1`) и отсутствие ошибок KubeJS (`0` ошибок) подтверждены напрямую.
+- **Автоподхват для новых миров:** после удаления `world/serverconfig/valkyrienskies/vs_eureka.toml` Forge автоматически скопировал файл из `defaultconfigs/valkyrienskies/vs_eureka.toml`, а `EurekaConfig.SERVER` загрузил `massPerBalloon = 625000`, `speedMassScale = 1`, `enginePowerLinear = 40000000`, `linearMassScaling = 0.00002` (`0` ошибок KubeJS).
+- **Сборка `v6b` + 1 штурвал + 1 двигатель + 4 белых баллона:** `blocks = 857`, `mass = 2 493 485` кг, `balloons = 4`, `helms = 1`, чистый запас подъёма `+6 515` кг (`balloonFactor = 1.0`). Живой полёт подтверждён владельцем в игре (`Assemble` + пилотирование + взлёт работают).

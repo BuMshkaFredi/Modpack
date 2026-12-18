@@ -44,8 +44,8 @@ engineMinCapacity = 2000
 enginePowerAngular = 1.0
 #Turning power per engine when minimal heat
 enginePowerAngularMin = 0.0
-#Movement power per engine when heated fully
-enginePowerLinear = 500000.0
+#Movement power per engine when heated fully (tuned for ~10.9 b/s = 39.3 km/h with 1 heated engine on Thunderhawk v6b)
+enginePowerLinear = 40000000.0
 #Movement power per engine with minimal heat
 enginePowerLinearMin = 10000.0
 #Pause fuel consumption and power when block is powered
@@ -56,8 +56,8 @@ floaterBuoyantLift = 2000.0
 linearBaseMass = 50.0
 #Max unscaled speed in m/s without engines.
 linearBaseSpeed = 3.0
-#How fast a ship will stop and accelerate.
-linearMassScaling = 2.0E-4
+#How fast a ship will stop and accelerate (tuned for ~5 s ramp-up on 2.49M kg Thunderhawk v6b)
+linearMassScaling = 2.0E-5
 #Max mass for the linear stabilisation, will smooth out before reaching max value.
 linearMaxMass = 10000.0
 #How fast a ship will stop. 1 = fast stop, 0 = slow stop
@@ -84,8 +84,8 @@ passiveBalloonMinHeight = 64.0
 popSideBalloonChance = 0.3
 #Stronger stabilization with higher mass, less at higher speeds.
 scaledInstability = 70.0
-#how much the mass decreases the speed (tuned for ~10 b/s = 36 km/h with 1 engine on Thunderhawk v6b)
-speedMassScale = 0.02
+#how much the mass decreases the speed (keep 1.0: getPlayerForwardVel multiplies final force by mass * speedMassScale).
+speedMassScale = 1.0
 #The speed at which the ship stabilizes
 stabilizationSpeed = 10.0
 #How much torque a ship will apply to try and keep level
