@@ -1,18 +1,19 @@
 // priority: 5
-// Одноразовое размещение квестового корабля «Громовой ястреб» (Thunderhawk v2 / «Ковчег-07»)
+// Одноразовое размещение квестового корабля «Громовой ястреб» (Thunderhawk v6b / «Ковчег-07»)
 // в оверворлде по фиксированным координатам X=+320, Z=+240.
 
 const THUNDERHAWK_CFG = {
   centerX: 320,
   centerZ: 240,
-  sizeX: 19,
-  sizeY: 9,
-  sizeZ: 22,
-  originX: 311,
-  originZ: 229,
-  chest1Offset: [7, 1, 8],
-  chest2Offset: [11, 1, 11],
+  sizeX: 21,
+  sizeY: 10,
+  sizeZ: 25,
+  originX: 310,
+  originZ: 228,
+  chest1Offset: [8, 1, 10],
+  chest2Offset: [12, 1, 13],
   templateId: 'kovcheg:thunderhawk_wreck',
+  versionTag: 'v6b',
   flagKey: 'kovcheg_thunderhawk_placed',
   xKey: 'kovcheg_thunderhawk_x',
   yKey: 'kovcheg_thunderhawk_y',
@@ -74,9 +75,9 @@ function placeThunderhawkWreck(server) {
   server.runCommandSilent(`execute in minecraft:overworld run fill ${ox - 2} ${baseY - 6} ${oz - 2} ${maxX + 2} ${baseY - 1} ${maxZ + 2} minecraft:coarse_dirt replace minecraft:water`);
   server.runCommandSilent(`execute in minecraft:overworld run fill ${ox} ${baseY - 1} ${oz} ${maxX} ${baseY - 1} ${maxZ} minecraft:coarse_dirt`);
   // Борозда аварийной посадки за хвостом
-  server.runCommandSilent(`execute in minecraft:overworld run fill ${ox + 6} ${baseY - 1} ${maxZ + 1} ${ox + 12} ${baseY - 1} ${maxZ + 6} minecraft:coarse_dirt`);
+  server.runCommandSilent(`execute in minecraft:overworld run fill ${ox + 7} ${baseY - 1} ${maxZ + 1} ${ox + 13} ${baseY - 1} ${maxZ + 6} minecraft:coarse_dirt`);
 
-  // 2. Размещаем структуру Thunderhawk v2
+  // 2. Размещаем структуру Thunderhawk v6b
   server.runCommandSilent(`execute in minecraft:overworld run place template ${THUNDERHAWK_CFG.templateId} ${ox} ${baseY} ${oz}`);
 
   // 3. Проверяем наличие ключевого сундука внутри
@@ -94,7 +95,7 @@ function placeThunderhawkWreck(server) {
   pdata.putInt(THUNDERHAWK_CFG.yKey, baseY);
   pdata.putInt(THUNDERHAWK_CFG.zKey, THUNDERHAWK_CFG.centerZ);
 
-  console.info(`[Kovcheg/Thunderhawk] Placed ${THUNDERHAWK_CFG.templateId} (v2) at origin=(${ox}, ${baseY}, ${oz}), center=(${THUNDERHAWK_CFG.centerX}, ${baseY}, ${THUNDERHAWK_CFG.centerZ})`);
+  console.info(`[Kovcheg/Thunderhawk] Placed ${THUNDERHAWK_CFG.templateId} (${THUNDERHAWK_CFG.versionTag}) at origin=(${ox}, ${baseY}, ${oz}), center=(${THUNDERHAWK_CFG.centerX}, ${baseY}, ${THUNDERHAWK_CFG.centerZ})`);
   return true;
 }
 
@@ -134,7 +135,7 @@ ServerEvents.commandRegistry(event => {
             c2Info = c2 ? `${c2.id}(items=${c2.inventory ? c2.inventory.allItems.size() : '?'})` : 'null';
           }
           ctx.source.sendSuccess(
-            Text.of(`[Kovcheg/Thunderhawk] placed=${placed} center=(${THUNDERHAWK_CFG.centerX}, ${baseY}, ${THUNDERHAWK_CFG.centerZ}) origin=(${THUNDERHAWK_CFG.originX}, ${baseY}, ${THUNDERHAWK_CFG.originZ}) chest1=${c1Info} chest2=${c2Info}`),
+            Text.of(`[Kovcheg/Thunderhawk] template=${THUNDERHAWK_CFG.templateId}(${THUNDERHAWK_CFG.versionTag}) placed=${placed} center=(${THUNDERHAWK_CFG.centerX}, ${baseY}, ${THUNDERHAWK_CFG.centerZ}) origin=(${THUNDERHAWK_CFG.originX}, ${baseY}, ${THUNDERHAWK_CFG.originZ}) chest1=${c1Info} chest2=${c2Info}`),
             false
           );
           return 1;

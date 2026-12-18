@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import shutil
 import sys
 from pathlib import Path
 
@@ -57,28 +58,28 @@ PALETTE_V6A: dict[str, str] = {
 }
 
 PALETTE_V6B: dict[str, str] = {
-    "label": "v6b (Pure Dark Steel)",
+    "label": "v6b (Pure Dark Steel, No Netherite)",
     "file": "thunderhawk_v6b.nbt",
     "hull": "thermal:lead_block",
     "hull_smooth": "chisel:rivets/iron_block",
     "hull_chiseled": "chisel:plates/iron_block",
-    "hull_trim": "minecraft:netherite_block",
+    "hull_trim": "alexscaves:scrap_metal",
     "hull_plate": "alexscaves:scrap_metal_plate",
-    "hull_dark": "minecraft:netherite_block",
+    "hull_dark": "alexscaves:scrap_metal",
     "hull_vent": "chisel:vents/iron_block",
     "hull_gear": "chisel:gears/iron_block",
     "hull_damaged": "thermal:cured_rubber_block",
     "hull_accent": "refinedstorage:machine_casing",
     "hull_light_metal": "chisel:simple/iron_block",
-    "hull_base": "minecraft:netherite_block",
+    "hull_base": "alexscaves:scrap_metal_plate",
     "wing_edge": "minecraft:iron_trapdoor",
     "plate": "minecraft:heavy_weighted_pressure_plate",
     "lamp_primary": "alexscaves:radon_lamp_cyan",
     "lamp_secondary": "alexscaves:radon_lamp_white",
     "lamp_core": "aquamirae:luminescent_lamp",
     "lamp_emblem": "alexscaves:radon_lamp_cyan",
-    "glass_front": "thermal:enderium_glass",
-    "glass_side": "chisel:steelframe/glass",
+    "glass_front": "chisel:steelframe/glass",
+    "glass_side": "minecraft:cyan_stained_glass",
     "rebar": "alexscaves:metal_rebar",
 }
 
@@ -154,6 +155,11 @@ def convert_interior_to_pure_steel(g: ShipGrid, pal: dict[str, str]) -> None:
                 new_props = {"lit": "true"}
             g.blocks[pos] = (new_id, new_props, nbt)
 
+    if pal["file"] == "thunderhawk_v6b.nbt":
+        for pos, (block_id, props, nbt) in list(g.blocks.items()):
+            if block_id == "minecraft:iron_block":
+                g.blocks[pos] = ("chisel:plates/iron_block", None, nbt)
+
     # Перезаписываем сундук 1 (комплект реставрации + металлические стройблоки вместо deepslate_tiles)
     chest1_items = [
         _item_nbt(0, "vs_eureka:oak_ship_helm", 1),
@@ -214,10 +220,45 @@ def check_pure_steel(g: ShipGrid, label: str) -> None:
     print(f"[{label}] Pure steel check PASSED (0 forbidden blocks/items)")
 
 
+VALUABLE_BLOCK_SUBSTRINGS = (
+    "netherite",
+    "gold",
+    "diamond",
+    "emerald",
+    "enderium",
+    "signalum",
+    "lumium",
+    "invar",
+    "silver",
+    "electrum",
+    "bronze",
+    "brass",
+    "platinum",
+    "nickel",
+    "tin",
+)
+
+
+def check_no_valuable_blocks_v6b(g: ShipGrid) -> None:
+    """Проверяет отсутствие незерита и ценных ресурсных блоков в основном корабле v6b."""
+    violations: list[str] = []
+    for pos, (block_id, _props, _nbt) in g.blocks.items():
+        if block_id == "minecraft:iron_block":
+            violations.append(f"{pos}: {block_id}")
+        for tok in VALUABLE_BLOCK_SUBSTRINGS:
+            if tok in block_id:
+                violations.append(f"{pos}: {block_id} (matched '{tok}')")
+    if violations:
+        raise RuntimeError("[v6b] Valuable blocks check failed:\n  " + "\n  ".join(violations[:20]))
+    print("[v6b] No valuable resource blocks check PASSED")
+
+
 def build_v6(pal: dict[str, str], mod_bs: set[str]) -> None:
     g = build_metallic_night_hunter(pal)
     convert_interior_to_pure_steel(g, pal)
     check_pure_steel(g, pal["label"])
+    if pal["file"] == "thunderhawk_v6b.nbt":
+        check_no_valuable_blocks_v6b(g)
     out_path = STRUCT_DIR / pal["file"]
     export_nbt(g, out_path, pal["label"], mod_bs)
 
@@ -226,7 +267,11 @@ def main() -> None:
     mod_bs = load_mod_blockstates_v5()
     build_v6(PALETTE_V6A, mod_bs)
     build_v6(PALETTE_V6B, mod_bs)
-    print("Done generating Thunderhawk v6a and v6b.")
+    src = STRUCT_DIR / "thunderhawk_v6b.nbt"
+    dst = STRUCT_DIR / "thunderhawk_wreck.nbt"
+    shutil.copy2(src, dst)
+    print(f"Promoted {src.name} -> {dst.name} ({dst.stat().st_size} bytes)")
+    print("Done generating Thunderhawk v6a, v6b, and thunderhawk_wreck.")
 
 
 if __name__ == "__main__":
