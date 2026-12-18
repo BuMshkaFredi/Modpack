@@ -1,4 +1,4 @@
-# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 90 модов: 89 клиент, 72 сервер)
+# Список модов сборки «Ковчег в карантине» (`0.7.0-stage8`, 101 мод: 100 клиент, 72 сервер)
 
 **Платформа:** Minecraft `1.20.1`, Forge `47.4.0`, Java `17` (Adoptium Temurin).  
 **Источник:** Modrinth API v2, FTB/Latvian/CoFH Maven (проверены `META-INF/mods.toml` и JarJar всех **78 JAR**). Ни один мод не потребовал отката — у всех есть актуальные официальные релизы под `1.20.1 Forge`.
@@ -153,8 +153,19 @@
 | 89 | **Falling Leaves (NeoForge/Forge)** | `1.20.1-2.1.2` (`fallingleaves-1.20.1-2.1.2.jar`) | `fallingleavesforge` (`2JAUNCL4`) | `client` | Падающая листва/хвоя/лепестки с деревьев (см. [visual-atmosphere.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/visual-atmosphere.md)) |
 | 90 | **Ambient Environment** | `11.0.0.1` (`AmbientEnvironment-forge-1.20.1-11.0.0.1.jar`) | `ambient-environment` (`DyTvM1dv`) | `client` | Биомный шум цвета травы, листвы и воды |
 | 91 | **Cave Dust** | `2.0.4` (`cavedust-2.0.4-1.20.1-forge.jar`) | `cave-dust` (`jawg7zT1`) | `client` | Пылинки/споры в глубоких пещерах |
+| 92 | **[ETF] Entity Texture Features** | `7.2.10-forge-1.20.1` (`entity_texture_features-7.2.10-1.20.1-forge.jar`) | `entitytexturefeatures` (`BVzZfTc1`) | `client` | Поддержка OptiFine-текстур/эмиссии мобов (обязателен для `EMF` и *Fresh Animations*) |
+| 93 | **[EMF] Entity Model Features** | `3.3.16-forge-1.20.1` (`entity_model_features-3.3.16-1.20.1-forge.jar`) | `entity-model-features` (`4I1XuqiY`) | `client` | Анимации моделей сущностей *Fresh Animations*; требует `ETF` |
+| 94 | **Not Enough Animations** | `1.12.8` (`notenoughanimations-forge-1.12.8-mc1.20.1.jar`) | `not-enough-animations` (`MPCX6s5C`) | `client` | Анимации от 3-го лица (еда, карта, щит, лестницы); `clientSideOnly=true` |
+| 95 | **3D Skin Layers** | `1.12.0` (`skinlayers3d-forge-1.12.0-mc1.20.1.jar`) | `3dskinlayers` (`zV5r3pPn`) | `client` | Объёмный второй слой скина; `clientSideOnly=true` |
+| 96 | **Model Gap Fix** | `1.15` (`modelfix-1.15.jar`) | `modelfix` (`QdG47OkI`) | `client` | Убирает микрощели между пикселями в 3D-моделях предметов |
+| 97 | **Make Bubbles Pop** | `0.3.0-forge` (`make_bubbles_pop-0.3.0-forge-mc1.19.4-1.20.4.jar`) | `make_bubbles_pop` (`gPCdW0Wr`) | `client` | Реалистичное лопание водных пузырьков |
+| 98 | **Chat Heads** | `0.15.7` (`chat_heads-0.15.7-forge-1.20.jar`) | `chat-heads` (`Wb5oqrBJ`) | `client` | Мини-головы игроков рядом с сообщениями чата |
+| 99 | **Chat Animation [Smooth Chat]** | `1.3.6+forge-1.20.1` (`chatanimation-forge-1.3.6+mc1.20.1.jar`) | `chatanimation` (`DnNYdJsx`) | `client` | Плавное появление сообщений в чате |
+| 100 | **Smooth Swapping** | `0.9.3.2-1.20.1` (`smoothswapping-0.9.3.2-1.20.1-forge.jar`) | `smooth-swapping` (`ydZic5r4`) | `client` | Плавная анимация перемещения предметов в инвентаре |
+| 101 | **Better Ping Display [Forge/NeoForge]** | `1.20.1-1.1` (`BetterPingDisplay-1.20.1-1.1.jar`) | `better-ping-display` (`ZvaHbwoZ`) | `client` | Числовой пинг в мс в списке игроков (`Tab`) |
+| 102 | **Dynamic FPS** | `3.11.4` (`dynamic-fps-3.11.4+minecraft-1.20.0-forge.jar`) | `dynamic-fps` (`LQ3K71Q1`) | `client` | Снижение FPS и нагрузки на GPU/CPU при свёрнутом или неактивном окне |
 
 ### Сводка разделения клиент / сервер (`0.7.0-stage8`)
-- **Всего в `pack/mods/`:** `90` модов (`71 both`, `18 client`, `1 server`; `Improved Mobs` + `TenshiLib` заменены на `Epic Siege Mod`) + `1` шейдерпак (`side = "client"`).
-- **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `89` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
+- **Всего в `pack/mods/`:** `101` мод (`71 both`, `29 client`, `1 server`; `Improved Mobs` + `TenshiLib` заменены на `Epic Siege Mod`, добавлено `11` клиентских визуальных модов из сборки-источника) + `1` шейдерпак (`side = "client"`).
+- **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `100` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
 - **Выделенный сервер (`server/build_server.py`):** `72` мода (`71 both` + `Simple Backups`). Полная таблица «мод → клиент/сервер» и правила исключения: [stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md).

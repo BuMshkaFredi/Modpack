@@ -405,6 +405,11 @@ file = "kubejs/startup_scripts/thunderhawk_piston_protect.js"
 hash = "a3874ac8b9724f1062920c8e531a1fd166152bdd619c2af49c3ffdb11378cd5a"
 
 [[files]]
+file = "mods/3d-skin-layers.pw.toml"
+hash = "2b3c7e76dd2cb2a02486a08a4429aecf51f8721f82a34eb46c8d6b7cb31656a6"
+metafile = true
+
+[[files]]
 file = "mods/ai-improvements.pw.toml"
 hash = "a2c8b09b27514ebbf069afb6b28e5adb643c333dda0668b118e54bd949910ec5"
 metafile = true
@@ -465,8 +470,23 @@ hash = "52b4f29eb4a4392ef085617292842dc9fc84d86c318da5ce470b24eab77f6bdc"
 metafile = true
 
 [[files]]
+file = "mods/better-ping-display.pw.toml"
+hash = "777eb31bb0687b66bec8f9e5c3cf3b43030add8fcdf3f0c7db07f0e30208a820"
+metafile = true
+
+[[files]]
 file = "mods/cave-dust.pw.toml"
 hash = "8cecef107bc478f399553ef1b20882dcf89ad3dc0aadfef6c4a554ed5b015b9d"
+metafile = true
+
+[[files]]
+file = "mods/chat-animation.pw.toml"
+hash = "bfbc1308844ce2d89904cc307f1c6bd9997853a0efeaacea9f46184515e771d3"
+metafile = true
+
+[[files]]
+file = "mods/chat-heads.pw.toml"
+hash = "7eac00def4395b62dc85d04a9f52e022736404fd44c1cd11b052fdab127ec7cb"
 metafile = true
 
 [[files]]
@@ -530,6 +550,11 @@ hash = "eb60f70cc84efa111a51c35311a44ae352b3b9c98ec7ba4e64595ae627e33006"
 metafile = true
 
 [[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "b67251b53eb4685d349bda68fde30b021e99900fe4d445e6c0f3e9fa0a908580"
+metafile = true
+
+[[files]]
 file = "mods/embeddium.pw.toml"
 hash = "5ec0c37f3f4ad07a40c10376668bca80334ddb7ad2bab06eb4de8f7aac339c8e"
 metafile = true
@@ -537,6 +562,16 @@ metafile = true
 [[files]]
 file = "mods/ender-storage.pw.toml"
 hash = "3f4594bfb481b9a2c6ed86e7449039477658be2301ae06b463c02fc4930947d2"
+metafile = true
+
+[[files]]
+file = "mods/entity-model-features.pw.toml"
+hash = "2d6d77a69fa853abf94f3f8bda973789b2abdc3239ad19978f285b4b295d3988"
+metafile = true
+
+[[files]]
+file = "mods/entity-texture-features.pw.toml"
+hash = "cde6e871d3dc2cfc673b468134750e057b74cc5c9e47666113fbca24404c87b2"
 metafile = true
 
 [[files]]
@@ -640,8 +675,18 @@ hash = "3e33e0b6b8e3344678161758972264b069d8dbed72ae2ac3791843aa661bde5b"
 metafile = true
 
 [[files]]
+file = "mods/make-bubbles-pop.pw.toml"
+hash = "e0d14709c8d5b32a0ceade7c020ea4304f1900129c31c6ac2fe06ff75edb7265"
+metafile = true
+
+[[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "1ec6404bf7c852cb2c98979ca7e9dfe0db83c88b5a5ac4df4eb62a51b632c6d9"
+metafile = true
+
+[[files]]
+file = "mods/model-gap-fix.pw.toml"
+hash = "ab170eabaeec3e80c59e850a7d8aee32edfffd6a1e40e2c2f44575c69d122054"
 metafile = true
 
 [[files]]
@@ -652,6 +697,11 @@ metafile = true
 [[files]]
 file = "mods/mouse-tweaks.pw.toml"
 hash = "679fa8f3b49b9ed3fbcb29d6ccdb99bce465faa01f9cec000464ac8d4fbe134f"
+metafile = true
+
+[[files]]
+file = "mods/not-enough-animations.pw.toml"
+hash = "308c200ff5d0e2c3c938f7c7838a6663cc4b4f9987368dc9efd4726e782755bd"
 metafile = true
 
 [[files]]
@@ -747,6 +797,11 @@ metafile = true
 [[files]]
 file = "mods/simply-tooltips.pw.toml"
 hash = "ea509d33d41d755192ff201ccc5bd4c8e9afd9975867558aae674b7de2992568"
+metafile = true
+
+[[files]]
+file = "mods/smooth-swapping.pw.toml"
+hash = "2113b5d045fc42100633c0fa4484d2ebf936d547b4c888e15cab92a92e4f8744"
 metafile = true
 
 [[files]]
