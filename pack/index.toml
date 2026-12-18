@@ -14,7 +14,7 @@ hash = "3ebc06bbbefb7fc97331121ec5882b22a9f3d807d45cd91b4294f5b48d35d7e2"
 
 [[files]]
 file = "config/epicsiegemod-common.toml"
-hash = "a0b5b078fad840909c8281640bb433804d447166e3e66d22061f7fa5fecefbc6"
+hash = "4864490149ce99634b91593fd4e046be1551a75144154031579ced8f2050787a"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -22,27 +22,27 @@ hash = "c8aaec62d634cc777e004b41d4d58f4c8ad35ef7f34d34e9c4e8aafbbf950e20"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/00_quarantine_protocol.snbt"
-hash = "b4a323172cb990cef72c3f1f5cd823094aa28a02c598c84ab9f4973569d31d89"
+hash = "ab9339698b7a45b2e944b1274c59fb1fe681a7be41b75b67e496a14b509cc71a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_quarantine_foundation.snbt"
-hash = "61de0a7d1066faf506824e2529e2da6894b24fa8d021c9510addda68888a803c"
+hash = "63b62463570c654154521d7711438ac995625ad3172666bc26b6426beab88483"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_fortress_and_airship.snbt"
-hash = "cc1a44f6976ceae8e02caf92ebbd063e431a2993109ff9aab79cca047c25cdfc"
+hash = "a02f808397bf40c08b12575310862b41dee8fdb36ed7f2b757fab1f55975b9e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_escalation_and_otherside.snbt"
-hash = "b0e252524e4b0d7a525d574c3ecaa8ff95cd5c01dfebda2bba0bcaf75190a7ca"
+hash = "3316f8790dd978a160229e81f68b0798bb207adecf9bc86496f2d561b366ed22"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_total_war.snbt"
-hash = "109bc5a347f7ddae1d77ae8dc67168897c3d457ce903f08d008e78ca42a3e6a1"
+hash = "6d9d419cd4672c9f3dc11ea55d29e7640fffc5b101ce967c8ab399eaff3b7a4d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_gravemind_finale.snbt"
-hash = "31ddd3eaba27c4db41b3d4ec82c07321947dbc7d9af849a09a7e27bbdeef897b"
+hash = "56fed1111eb05a1be2b72462711951a0548e0bf74d157a380b84043150452f65"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/06_quarantine_zone.snbt"
@@ -62,14 +62,14 @@ hash = "bec9df564847aed6380a56fe99f4bec21aac1103a1a6bc6bf8127ab2950dbc16"
 
 [[files]]
 file = "config/simplebackups-common.toml"
-hash = "6af4751a7c5556097bd8397e13f1155e3aaf2fca2ebd6e8a2a1c63cdda959c18"
+hash = "61690ef7aa74f9646f55b54c4efa5c811fa6b1614a7d9f12d0a4a68c5c4989cc"
 
 [[files]]
 file = "config/tacz_turrets-common.toml"
-hash = "1bb0e864830451dfa1d995d36f3993164ad006a8c6fddd682fd1737d678f288f"
+hash = "adc6c9c40dbcec8cb240fbec1d4bbcd3e63e21d4a808e71204f8aceefd60fcc9"
 
 [[files]]
-file = "defaultconfigs/ftbchunks-world.snbt"
+file = "defaultconfigs/ftbchunks/ftbchunks-world.snbt"
 hash = "a7ce331fd8fe9e4f8b537853d5966ff6968ea9c10a4377893df7e002702653e0"
 
 [[files]]
@@ -78,11 +78,19 @@ hash = "836dec169d29006fc0f10599a4c3a9fe295ac0fc1aabe7d10265c0dc31e047cd"
 
 [[files]]
 file = "defaultconfigs/securitycraft-server.toml"
-hash = "91a9c142a5a77de6319f04df39d5f970c55a3f584ef8790902d275009168dece"
+hash = "32cdec7632bdb0a3f5e957313d864ed13eb00f865c44c403811411b942fa68cb"
 
 [[files]]
 file = "defaultconfigs/valkyrienskies/vs_eureka.toml"
 hash = "68f9df4d45c844636a4ee41645148e486c9a1b06d17058926e614ad0359beb5d"
+
+[[files]]
+file = "kubejs/assets/kubejs/lang/en_us.json"
+hash = "b28ca498476f1a0bddaec6d6a9902a30e0e8da6b4c6682f84c4389b9eb9faeb3"
+
+[[files]]
+file = "kubejs/assets/kubejs/lang/ru_ru.json"
+hash = "b28ca498476f1a0bddaec6d6a9902a30e0e8da6b4c6682f84c4389b9eb9faeb3"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/item/apex_catalyst_t5.json"
@@ -302,7 +310,7 @@ hash = "f52504451e92b6b126ad506ecca4e7ef473433fc56bebd28578b636f03b4843b"
 
 [[files]]
 file = "kubejs/data/kovcheg/worldgen/structure_set/quarantine_common.json"
-hash = "ff6949ea2f950995ccaec7ccc7b2a6c9c00790809dc125d140ff34eb712b207e"
+hash = "a871f19476672b9b636cc548146ebb43e0d607bca7db90a9c9a6c4dbf478e3d9"
 
 [[files]]
 file = "kubejs/data/kovcheg/worldgen/structure_set/quarantine_major.json"
@@ -334,11 +342,11 @@ hash = "93f477ac7a668f1ccd3a6d7fff5d50671428ff1b2b821d0a07d9b1a504a2bea0"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_industry.js"
-hash = "abe602d1e07e7dcf2ca9b79456829131d20c86d0a973d3dbcb3bdc4ab0614ebf"
+hash = "6fbdccffd6a362b9d8fcf7f9cbd041825054adbe12aaec5c270160af3f7fb109"
 
 [[files]]
 file = "kubejs/server_scripts/boss_balance.js"
-hash = "715c402483fdd4b2dbf8474a749f1233d14e288f428d75d3f766ed7cb4838212"
+hash = "20df6f57c3d449cc0d1c1172ddfe94e971fa10323ceb24d27d30e24a0b2f7b43"
 
 [[files]]
 file = "kubejs/server_scripts/boss_drops.js"
@@ -346,19 +354,19 @@ hash = "991bc46b8fb14675d5b4beb369c78ae5937388586e66bf300d6aab069061f8b8"
 
 [[files]]
 file = "kubejs/server_scripts/boss_progression.js"
-hash = "cab6b1da5ca7cb2319d069d916200ad457f2498272c407a87af34abc10282669"
+hash = "a3e5b5a9d78866c61a6dce0f6acd60034ba0caedfa3edc802a80843b274ef312"
 
 [[files]]
 file = "kubejs/server_scripts/difficulty_scaling.js"
-hash = "aa7669a923d3a5d288fe735d191308bc5db69eb244e1260e6c423b53665a82b9"
+hash = "77dfd5c502c003a8262f6476e0ccc4ee861507341f9eb4d5a50beb8b6db2fa9f"
 
 [[files]]
 file = "kubejs/server_scripts/horde_director.js"
-hash = "8461ed3666bf6bee1a7c89e585bab91b5a217553c7fe11f52ff18073129c5796"
+hash = "05d1f78f604cba35b622071e09717764255cd6d97d3638a8e48e131515a4dff5"
 
 [[files]]
 file = "kubejs/server_scripts/loot_cleanup.js"
-hash = "67c8a6124740ed431fc05091bb2c374424636af7e9f18821d8c53d1b414c438a"
+hash = "b1d61b8fbd8d4492fd9615f268f0ad7b76b10506ac4e15f99911582d2ff2e337"
 
 [[files]]
 file = "kubejs/server_scripts/medblock_recipes.js"
@@ -374,19 +382,19 @@ hash = "26acd88a831cb15b0ec69a6f63b4321d49bf7aa976741102db90f7aa416414c8"
 
 [[files]]
 file = "kubejs/server_scripts/radar_system.js"
-hash = "a11915567276bb76d00428c95c949ac735c2d09ec1e3e19a1b287eea1173cc99"
+hash = "dd0524cce3928e905d05cb8f0c9137e3b167a04d628fceadf4826ea6cc32c19d"
 
 [[files]]
 file = "kubejs/server_scripts/sculk_psychosis.js"
-hash = "f82d2f8cdbd1060a458718e6e6372274f26f0c804710f0bc5c8fc95d06647047"
+hash = "55cf42307f3c7156bc78e8349328abe6fed1f85611c18eacf8a8ffbd06f78d59"
 
 [[files]]
 file = "kubejs/server_scripts/tags_and_protection.js"
-hash = "12f63146e69128b160688c6f7c162fea9955ec88543e85576abed888ba5b7535"
+hash = "4318bca19826fe707802250d954283a4742826571b8af8d96b43ec6bc309c3b6"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_protect.js"
-hash = "0b818af54a6a4c84b9bfb0e6f8ac7676daedbbe52bb02af56e15c860667943dc"
+hash = "931d95ab1af0f3f102a2ef3afad990d7f2c07ce024668ce1b7a4ffb1b31ed2d5"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_spawn.js"
@@ -394,7 +402,7 @@ hash = "7c3ea77744fd08ebe84f0264677203756d4b04ca3b6213f8bd76bce535efaa95"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_thruster_fx.js"
-hash = "811c1b2b7507791e7c0c2110abdd29609577110ad38732dc7b513e98291c66d3"
+hash = "74eeed72d68c27d53e70d47db713dc6072991851186521d35434ebcbb6284729"
 
 [[files]]
 file = "kubejs/startup_scripts/difficulty_damage_scaling.js"
@@ -414,7 +422,7 @@ hash = "3e1e253dbbdc1e5241c63071090cf2da4e9d04ca1ba6fa85e93febfa23eac36f"
 
 [[files]]
 file = "kubejs/startup_scripts/thunderhawk_piston_protect.js"
-hash = "a3874ac8b9724f1062920c8e531a1fd166152bdd619c2af49c3ffdb11378cd5a"
+hash = "0caaf63e0af55ecec4b6f7670230b670f929063f96d2c9d0b05288546c9d82a1"
 
 [[files]]
 file = "mods/3d-skin-layers.pw.toml"
@@ -808,7 +816,7 @@ metafile = true
 
 [[files]]
 file = "mods/simply-tooltips.pw.toml"
-hash = "ea509d33d41d755192ff201ccc5bd4c8e9afd9975867558aae674b7de2992568"
+hash = "58b6c58f8c7b8886048fd2028079d4a58162b4ca9bdc997882d2f8ae1be6aabb"
 metafile = true
 
 [[files]]

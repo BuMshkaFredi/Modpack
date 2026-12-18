@@ -59,7 +59,7 @@
 			dependencies: ["0000000000000013"]
 			description: [
 				"Ядро крепости (станки Thermal, склады RS, блоки SecurityCraft, узлы корабля Eureka!) защищено тегом #sculkhorde:not_infestable."
-				"Внешние стены намеренно открыты скалк-заражению и пролому Improved Mobs. Блоки SecurityCraft запрещено собирать в корабль VS2."
+				"Внешние стены намеренно открыты скалк-заражению и пролому Epic Siege Mod. Блоки SecurityCraft запрещено собирать в корабль VS2."
 			]
 			icon: "securitycraft:universal_block_reinforcer_lvl1"
 			id: "0000000000000015"

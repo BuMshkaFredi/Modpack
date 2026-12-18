@@ -51,7 +51,7 @@ d       = min(250.0, floor(dayTime / 2400) * 0.1)   // ровно +1.0 за де
 - **Исключения (`DIFF_BLACKLIST`):** перенесён полный список из `53` сущностей старого `Entity Configs` (все пассивные/нейтральные ванильные мобы, `valkyrienskies:vs_physics_entity`, а также `10` мобов *Sculk Horde*: `sculk_stinger`, `golem_of_wrath`, `sculk_salmon`, `sculk_squid`, `sculk_pufferfish`, `sculk_ghast`, `sculk_phantom`, `sculk_leech`, `infestation_purifier`, `sculk_guardian`). Приручённые `TamableAnimal` также исключены.
 - **Совместимость с [boss_balance.js](../pack/kubejs/server_scripts/boss_balance.js) и *Epic Siege Mod*:**
   - *Bosses / Angel of Reaping:* `boss_balance.js` использует свои UUID (`a1b2c3d4-...`), поэтому модификаторы перемножаются корректно, лестница прогрессии `T1 < T2 < T3 < T4 < T5` сохраняется (для `max_health` действует ванильный кап Forge/MC `1024.0`).
-  - *Epic Siege Mod:* в [epicsiegemod-common.toml](../pack/config/epicsiegemod-common.toml) параллельно продолжает работать `bossKillModifier = 0.1` (`bossModifierCap = 2.0`) за убийство боссов.
+  - *Epic Siege Mod:* в [epicsiegemod-common.toml](../pack/config/epicsiegemod-common.toml) параллельно продолжает работать `bossKillModifier = 0.1` (`bossModifierCap = 3.0`) за убийство боссов.
 
 ---
 

@@ -16,6 +16,7 @@ const DS_HP_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000001');
 const DS_DMG_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000002');
 const DS_SPD_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000003');
 const DS_KB_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000004');
+const DS_SPD_BOOST_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000005');
 
 // Полный чёрный список из старого Entity Configs (Improved Mobs), включая пассивных, нейтральных и 10 мобов Sculk Horde
 const DIFF_BLACKLIST = {
@@ -153,6 +154,7 @@ function applyDifficultyToEntity(entity, d, isInitialSpawn) {
   setAttrModifier(entity, DS_Attributes.MAX_HEALTH, DS_HP_UUID, 'kovcheg_diff_hp', m.hpMult - 1.0, DS_ModOp.MULTIPLY_TOTAL);
   setAttrModifier(entity, DS_Attributes.ATTACK_DAMAGE, DS_DMG_UUID, 'kovcheg_diff_dmg', m.dmgMult - 1.0, DS_ModOp.MULTIPLY_TOTAL);
   setAttrModifier(entity, DS_Attributes.MOVEMENT_SPEED, DS_SPD_UUID, 'kovcheg_diff_spd', m.speedAdd, DS_ModOp.ADDITION);
+  setAttrModifier(entity, DS_Attributes.MOVEMENT_SPEED, DS_SPD_BOOST_UUID, 'kovcheg_esm_spd_boost', 0.2, DS_ModOp.MULTIPLY_TOTAL);
   setAttrModifier(entity, DS_Attributes.KNOCKBACK_RESISTANCE, DS_KB_UUID, 'kovcheg_diff_kb', m.kbAdd, DS_ModOp.ADDITION);
 
   pdata.putDouble('kovcheg_diff_applied', d);
@@ -229,16 +231,19 @@ EntityEvents.spawned(event => {
   var srv = event.server;
   if (!srv || !isScalableHostile(ent)) return;
 
+  var isNewSpawn = !ent.persistentData.contains('kovcheg_diff_applied');
   var d = getWorldDifficulty(srv);
-  applyDifficultyToEntity(ent, d, true);
+  applyDifficultyToEntity(ent, d, isNewSpawn);
   tryRollArmor(ent, d);
 
   // Повторная синхронизация через 1 тик, чтобы корректно состыковаться с boss_balance.js
   srv.scheduleInTicks(1, () => {
     if (ent && ent.isAlive()) {
       var curD = getWorldDifficulty(srv);
-      applyDifficultyToEntity(ent, curD, true);
-      ent.setHealth(ent.maxHealth);
+      applyDifficultyToEntity(ent, curD, isNewSpawn);
+      if (isNewSpawn) {
+        ent.setHealth(ent.maxHealth);
+      }
     }
   });
 });

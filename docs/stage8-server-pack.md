@@ -98,7 +98,7 @@
 | 67 | **Sound Physics Remastered** | `sound-physics-remastered.pw.toml` | `client` | не задан | Только клиент | Акустика/эхо (`IGNORE_ALL_VERSION`) |
 | 68 | **spark** | `spark.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 69 | **TACZ Turrets** | `tacz-turrets.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
-| 70 | **Chisel Reborn** | `chisel.pw.toml` | `both` | не задан | Клиент + Сервер | Металлическая обшивка и декор (вместо удалённого `TenshiLib`) |
+| 70 | **Chisel Reborn** | `chisel-reborn.pw.toml` | `both` | не задан | Клиент + Сервер | Металлическая обшивка и декор (вместо удалённого `TenshiLib`) |
 | 71 | **Thermal Core** | `thermal-core.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 72 | **Thermal Dynamics** | `thermal-dynamics.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
 | 73 | **Thermal Expansion** | `thermal-expansion.pw.toml` | `both` | не задан | Клиент + Сервер | Общая логика / контент / библиотека |
@@ -258,7 +258,7 @@ New-NetFirewallRule -DisplayName "Minecraft Forge 25565" -Direction Inbound -Pro
 - **Окружение:** Windows 10, Java `17.0.21.1` (Temurin), Forge `1.20.1-47.4.0`, `-Xms8G -Xmx8G` с флагами Aikar, `64` серверных мода (все `15` клиентских исключены).
 - **Старт:** `Done (6.929s)! For help, type "help"`, `0` крашей, `0` `NoClassDefFoundError`.
 - **KubeJS:** `startup.log` — `0` ошибок (`9` строк); `server.log` — `0` ошибок (`60` строк); рецепты: `Added 25 recipes, removed 1 recipes, modified 1 recipes, with 0 failed recipes in 43.33 ms`.
-- **FTB Quests:** `Loaded 2 chapter groups, 6 chapters, 58 quests, 0 reward tables`.
+- **FTB Quests:** `Loaded 2 chapter groups, 7 chapters, 118 quests, 0 reward tables`.
 - **TaCZ:** загружен оверлей-ганпак из `tacz/zz_kovcheg_balance/` (`Prepared gun pack sync: 206532 bytes -> 27405 compressed bytes`).
 - **Simple Backups:** команда `simplebackups backup start` выполнилась за `1.066s (8,0 MB | 8,0 MB)`, создан архив `tools/stage8-server/simplebackups/world_2026-12-18_16-23-13.zip` (`8 386 423` байт).
 - **Производительность (`/spark tps`):** `20.0, *20.0, *20.0, *20.0, *20.0` TPS; корректное завершение `stop` с `exit code 0`.

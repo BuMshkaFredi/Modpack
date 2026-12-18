@@ -1,0 +1,12 @@
+{
+  "item.kubejs.bio_medkit_t1": "Био-аптечка [Тир 2]",
+  "item.kubejs.military_stim_t2": "Военный стимулятор [Тир 3]",
+  "item.kubejs.quarantine_chip_t2": "Карантинный чип [T2]",
+  "item.kubejs.containment_core_t3": "Ядро сдерживания [T3]",
+  "item.kubejs.otherside_matrix_t4": "Матрица Изнанки [T4]",
+  "item.kubejs.apex_catalyst_t5": "Апекс-катализатор [T5]",
+  "item.kubejs.radar_scanner_t1": "Полевой пеленгатор [Тир 1]",
+  "item.kubejs.radar_scanner_t2": "Военный локатор [Тир 2]",
+  "item.kubejs.radar_scanner_t3": "Глубинный сканер Изнанки [Тир 3]",
+  "item.kubejs.radar_scanner_t4": "Спектроанализатор Апекса [Тир 4]"
+}

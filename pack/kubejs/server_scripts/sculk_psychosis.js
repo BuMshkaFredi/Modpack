@@ -44,6 +44,15 @@ function isNearSculkBlocks(player) {
     var o = offsets[i];
     var blockId = String(level.getBlock(bx + o[0], by + o[1], bz + o[2]).id);
     if (blockId.indexOf('sculk') !== -1) {
+      if (
+        blockId.indexOf('infestation_ward') !== -1 ||
+        blockId.indexOf('perimeter_infestation_ward') !== -1 ||
+        blockId.indexOf('soulite') !== -1 ||
+        blockId.indexOf('golem_of_wrath') !== -1 ||
+        blockId.indexOf('purifier') !== -1
+      ) {
+        continue;
+      }
       return true;
     }
   }

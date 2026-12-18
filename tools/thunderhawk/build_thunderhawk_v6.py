@@ -210,6 +210,11 @@ def check_pure_steel(g: ShipGrid, label: str) -> None:
                 elif isinstance(obj, list):
                     for el in obj:
                         yield from _iter_ids(el)
+                elif isinstance(obj, dict):
+                    if "id" in obj and isinstance(obj["id"], str):
+                        yield obj["id"]
+                    for val in obj.values():
+                        yield from _iter_ids(val)
 
             for item_id in _iter_ids(nbt):
                 for tok in FORBIDDEN_SUBSTRINGS:

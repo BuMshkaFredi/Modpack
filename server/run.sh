@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
 set -eu
+cd "$(dirname "$0")"
 
 JAVA_BIN="${JAVA_BIN:-java}"
 UNIX_ARGS="libraries/net/minecraftforge/forge/1.20.1-47.4.0/unix_args.txt"

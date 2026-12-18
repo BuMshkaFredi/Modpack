@@ -313,7 +313,13 @@ function shouldCancelBreak(server, dimensionId, isCreative, blockId, x, y, z) {
   if (!server.persistentData.getBoolean('kovcheg_thunderhawk_placed')) return false;
   var activeId = getActiveShipId(server);
   if (activeId !== '') {
-    return isPosOnTrackedShip(server, x, y, z);
+    if (!getShipById(server, activeId)) {
+      syncThunderhawkShipTracking(server, server.overworld());
+      activeId = getActiveShipId(server);
+    }
+    if (activeId !== '') {
+      return isPosOnTrackedShip(server, x, y, z);
+    }
   }
   return isInsideProtectBox(getGroundProtectBox(server, 0), x, y, z);
 }
@@ -324,18 +330,24 @@ function shouldCancelExplosion(server, dimensionId, size, x, y, z) {
   var radius = Math.ceil(Number(size || 4)) + 2;
   var activeId = getActiveShipId(server);
   if (activeId !== '') {
-    if (isPosOnTrackedShip(server, Math.floor(x), Math.floor(y), Math.floor(z))) {
-      return true;
+    if (!getShipById(server, activeId)) {
+      syncThunderhawkShipTracking(server, server.overworld());
+      activeId = getActiveShipId(server);
     }
-    var ship = getShipById(server, activeId);
-    if (ship) {
-      var baseY = server.persistentData.contains('kovcheg_thunderhawk_y')
-        ? Number(server.persistentData.getInt('kovcheg_thunderhawk_y'))
-        : 63;
-      var sbox = expandBox(worldAABBToBox(ship.getWorldAABB(), baseY), radius);
-      return isInsideProtectBox(sbox, x, y, z);
+    if (activeId !== '') {
+      if (isPosOnTrackedShip(server, Math.floor(x), Math.floor(y), Math.floor(z))) {
+        return true;
+      }
+      var ship = getShipById(server, activeId);
+      if (ship) {
+        var baseY = server.persistentData.contains('kovcheg_thunderhawk_y')
+          ? Number(server.persistentData.getInt('kovcheg_thunderhawk_y'))
+          : 63;
+        var sbox = expandBox(worldAABBToBox(ship.getWorldAABB(), baseY), radius);
+        return isInsideProtectBox(sbox, x, y, z);
+      }
+      return false;
     }
-    return false;
   }
   return isInsideProtectBox(getGroundProtectBox(server, radius), x, y, z);
 }
@@ -384,6 +396,10 @@ LevelEvents.afterExplosion(event => {
   if (!srv.persistentData.getBoolean('kovcheg_thunderhawk_placed')) return;
 
   var activeId = getActiveShipId(srv);
+  if (activeId !== '' && !getShipById(srv, activeId)) {
+    syncThunderhawkShipTracking(srv, event.level);
+    activeId = getActiveShipId(srv);
+  }
   var gbox = activeId === '' ? getGroundProtectBox(srv, 0) : null;
   var list = event.affectedBlocks.toArray();
   var i = 0;

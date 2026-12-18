@@ -25,7 +25,7 @@ logTurretShootResults = false
 #Entities turrets never target. Accepts entity ids and #entity tags.
 targetBlacklist = []
 #Entities turrets always target. Accepts entity ids and #entity tags.
-targetWhitelist = []
+targetWhitelist = ["sculkhorde:sculk_ghast", "sculkhorde:sculk_phantom", "sculkhorde:sculk_stinger", "sculkhorde:sculk_guardian", "sculkhorde:sculk_pufferfish", "sculkhorde:sculk_squid", "sculkhorde:sculk_salmon", "sculkhorde:sculk_leech"]
 #Entities turret fire can damage, so bullets pass through bystanders. Leave empty to match what turrets target. Accepts entity ids and #entity tags.
 damageableEntities = []
 #How turret inaccuracy is calculated. DISTANCE gets less accurate the further away the target is, RANDOM is the same at any range.

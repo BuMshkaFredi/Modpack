@@ -36,69 +36,69 @@ ServerEvents.recipes(event => {
   smelterAmmo('tacz:45acp', 48, [
     { tag: 'forge:ingots/copper', count: 12 },
     { tag: 'forge:ingots/lead', count: 4 },
-    { item: 'thermal:sulfur_dust', count: 3 }
+    { tag: 'forge:dusts/sulfur', count: 3 }
   ], 5600);
 
   smelterAmmo('tacz:57x28', 48, [
     { tag: 'forge:ingots/copper', count: 14 },
     { tag: 'forge:ingots/lead', count: 4 },
-    { item: 'thermal:sulfur_dust', count: 3 }
+    { tag: 'forge:dusts/sulfur', count: 3 }
   ], 6000);
 
   // Средние винтовочные калибры
   smelterAmmo('tacz:556x45', 48, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { item: 'thermal:sulfur_dust', count: 4 }
+    { tag: 'forge:dusts/sulfur', count: 4 }
   ], 7200);
 
   smelterAmmo('tacz:762x39', 48, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { item: 'thermal:sulfur_dust', count: 4 }
+    { tag: 'forge:dusts/sulfur', count: 4 }
   ], 7200);
 
   smelterAmmo('tacz:545x39', 48, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { item: 'thermal:sulfur_dust', count: 4 }
+    { tag: 'forge:dusts/sulfur', count: 4 }
   ], 7200);
 
   // Тяжёлые винтовочные / снайперские / пулемётные калибры
   smelterAmmo('tacz:308', 32, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { item: 'thermal:sulfur_dust', count: 6 }
+    { tag: 'forge:dusts/sulfur', count: 6 }
   ], 8800);
 
   smelterAmmo('tacz:762x54', 32, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { item: 'thermal:sulfur_dust', count: 6 }
+    { tag: 'forge:dusts/sulfur', count: 6 }
   ], 8800);
 
   smelterAmmo('tacz:338', 20, [
     { tag: 'forge:ingots/copper', count: 20 },
     { tag: 'forge:ingots/lead', count: 10 },
-    { item: 'thermal:sulfur_dust', count: 6 }
+    { tag: 'forge:dusts/sulfur', count: 6 }
   ], 10400);
 
   smelterAmmo('tacz:50bmg', 16, [
     { tag: 'forge:ingots/copper', count: 24 },
     { tag: 'forge:ingots/lead', count: 12 },
-    { item: 'thermal:sulfur_dust', count: 8 }
+    { tag: 'forge:dusts/sulfur', count: 8 }
   ], 12800);
 
   // Взрывные боеприпасы
   smelterAmmo('tacz:40mm', 4, [
     { tag: 'forge:ingots/iron', count: 4 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { item: 'thermal:sulfur_dust', count: 6 }
+    { tag: 'forge:dusts/sulfur', count: 6 }
   ], 12000);
 
   smelterAmmo('tacz:rpg_rocket', 4, [
     { tag: 'forge:ingots/iron', count: 6 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { item: 'thermal:sulfur_dust', count: 8 }
+    { tag: 'forge:dusts/sulfur', count: 8 }
   ], 16000);
 });

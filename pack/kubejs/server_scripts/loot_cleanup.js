@@ -9,11 +9,13 @@ const HIGH_TIER_COMBAT_GEAR = [
   'minecraft:diamond_leggings',
   'minecraft:diamond_boots',
   'minecraft:diamond_sword',
+  'minecraft:diamond_axe',
   'minecraft:netherite_helmet',
   'minecraft:netherite_chestplate',
   'minecraft:netherite_leggings',
   'minecraft:netherite_boots',
-  'minecraft:netherite_sword'
+  'minecraft:netherite_sword',
+  'minecraft:netherite_axe'
 ];
 
 LootJS.modifiers(event => {
@@ -22,7 +24,7 @@ LootJS.modifiers(event => {
     .removeLoot('@tacz')
     .removeLoot('@simplyswords')
     .removeLoot(/^aquamirae:(abyssal|terrible)_.*/)
-    .removeLoot(/^deeperdarker:warden_.*/);
+    .removeLoot(/^deeperdarker:warden_(helmet|chestplate|leggings|boots|sword|axe|pickaxe|shovel|hoe)$/);
 
   for (var i = 0; i < HIGH_TIER_COMBAT_GEAR.length; i++) {
     mod.removeLoot(HIGH_TIER_COMBAT_GEAR[i]);
@@ -53,7 +55,11 @@ const AUDIT_CHEST_TABLES = [
   'deeperdarker:chests/ancient_temple_storage',
   'deeperdarker:chests/ancient_temple_basement',
   'aquamirae:chests/ship_1',
-  'aquamirae:chests/frozen_chest'
+  'aquamirae:chests/frozen_chest',
+  'kovcheg:chests/quarantine_medical',
+  'kovcheg:chests/quarantine_military',
+  'kovcheg:chests/quarantine_rare',
+  'kovcheg:chests/quarantine_supply'
 ];
 
 function isHighTierCombatGear(itemId) {
@@ -61,7 +67,7 @@ function isHighTierCombatGear(itemId) {
   if (itemId.indexOf('simplyswords:') === 0) return true;
   if (HIGH_TIER_COMBAT_GEAR.indexOf(itemId) !== -1) return true;
   if (itemId.indexOf('aquamirae:abyssal_') === 0 || itemId.indexOf('aquamirae:terrible_') === 0) return true;
-  if (itemId.indexOf('deeperdarker:warden_') === 0) return true;
+  if (/^deeperdarker:warden_(helmet|chestplate|leggings|boots|sword|axe|pickaxe|shovel|hoe)$/.test(itemId)) return true;
   return false;
 }
 

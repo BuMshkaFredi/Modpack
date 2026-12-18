@@ -17,6 +17,9 @@ ServerEvents.tags('block', event => {
     'apotheosis:salvaging_table',
     'apotheosis:gem_cutting_table',
     'tacz:gun_smith_table',
+    'tacz:workbench_a',
+    'tacz:workbench_b',
+    'tacz:workbench_c',
     'minecraft:obsidian',
     'minecraft:crying_obsidian',
     'minecraft:reinforced_deepslate',
@@ -36,7 +39,8 @@ ServerEvents.tags('block', event => {
   // 3. План Б для TACZ Turrets: до живого теста на борту запрещаем сборку блоков мода на корабль.
   if (!ALLOW_SHIP_TURRETS) {
     event.add('vs_eureka:assemble_blacklist', [
-      '/^tacz_turrets:.*/'
+      '/^tacz_turrets:.*/',
+      'tacz:workbench_b'
     ]);
   }
 });

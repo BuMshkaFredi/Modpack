@@ -127,7 +127,7 @@ whitelist list
 - `SERVER IS RUNNING IN OFFLINE/INSECURE MODE!` (подтверждение `online-mode=false`).
 - `Done (...)! For help, type "help"` без крашей и без `NoClassDefFoundError`.
 - KubeJS: `0` ошибок в `logs/kubejs/startup.log` и `logs/kubejs/server.log`, `0 failed recipes`.
-- FTB Quests: `Loaded 2 chapter groups, 6 chapters, 58 quests, 0 reward tables`.
+- FTB Quests: `Loaded 2 chapter groups, 7 chapters, 118 quests, 0 reward tables`.
 - `whitelist list` выводит `ViteokGGG` и `<НИК_ГЛЕБА>`; `list` показывает `max of 2 players`.
 - `/spark tps` держится на `20.0`.
 

@@ -39,9 +39,6 @@ function getTrackedFxShip(server) {
   try {
     var numId = FxJavaLong.parseLong(idStr);
     var ship = sw.getLoadedShips().getById(numId);
-    if (!ship) {
-      ship = sw.getAllShips().getById(numId);
-    }
     return ship;
   } catch (e) {
     return null;
@@ -98,23 +95,28 @@ function emitThrusterParticle(overworld, particleId, x, y, z, vx, vy, vz, speed,
 function runThrusterFxStep(server, overworld, ship, overrideSpeed, forceEmit, tickCount) {
   if (!overworld || !ship) return 0;
   var idStr = String(ship.getId());
-  if (fxCache.shipId !== idStr) {
+  if (fxCache.shipId !== idStr || (fxCache.nozzles.length === 0 && tickCount % 100 === 0)) {
     fxCache.shipId = idStr;
     fxCache.nozzles = scanShipNozzles(overworld, ship);
   }
   var nozzles = fxCache.nozzles;
   if (!nozzles || nozzles.length === 0) return 0;
 
+  var tf = ship.getTransform();
+  var mat = tf.getShipToWorld();
   var speed = 0;
   if (overrideSpeed !== null && overrideSpeed !== undefined) {
     speed = Number(overrideSpeed);
   } else {
     var vel = ship.getVelocity();
-    speed = Math.sqrt(vel.x() * vel.x() + vel.y() * vel.y() + vel.z() * vel.z());
+    var fwd = new FxVector3d(0, 0, -1);
+    tf.transformDirectionNoScalingFromShipToWorld(new FxVector3d(0, 0, -1), fwd);
+    var flen = fwd.length();
+    if (flen > 1e-6) fwd.div(flen);
+    var fwdSpeed = vel.x() * fwd.x() + vel.y() * fwd.y() + vel.z() * fwd.z();
+    speed = fwdSpeed > 0 ? fwdSpeed : 0;
   }
 
-  var tf = ship.getTransform();
-  var mat = tf.getShipToWorld();
   var emitted = 0;
   var i = 0;
   var n = null;

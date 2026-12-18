@@ -22,35 +22,35 @@ ServerEvents.recipes(event => {
   smelterBossAmmo('t3_308_darkness', 'tacz:308', 48, [
     { item: 'alexscaves:pure_darkness', count: 1 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { item: 'thermal:sulfur_dust', count: 4 }
+    { tag: 'forge:dusts/sulfur', count: 4 }
   ], 7200);
 
   // Тир 3-4: Бездный аметист (Aquamirae) даёт партию снайперских .338
   smelterBossAmmo('t3_338_abyssal', 'tacz:338', 32, [
     { item: 'aquamirae:abyssal_amethyst', count: 1 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { item: 'thermal:sulfur_dust', count: 5 }
+    { tag: 'forge:dusts/sulfur', count: 5 }
   ], 8800);
 
   // Тир 4: Уран Alex's Caves даёт x2 выход .50 BMG
   smelterBossAmmo('t4_50bmg_uranium', 'tacz:50bmg', 32, [
     { item: 'alexscaves:uranium', count: 2 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { item: 'thermal:sulfur_dust', count: 6 }
+    { tag: 'forge:dusts/sulfur', count: 6 }
   ], 9600);
 
   // Тир 4: Ядро Nucleeper даёт x3 выход гранат 40mm
   smelterBossAmmo('t4_40mm_fissile', 'tacz:40mm', 12, [
     { item: 'alexscaves:fissile_core', count: 1 },
     { tag: 'forge:ingots/iron', count: 6 },
-    { item: 'thermal:sulfur_dust', count: 6 }
+    { tag: 'forge:dusts/sulfur', count: 6 }
   ], 10000);
 
   // Тир 4: Тектонический осколок Luxtructosaurus даёт партию ракет RPG
   smelterBossAmmo('t4_rpg_tectonic', 'tacz:rpg_rocket', 10, [
     { item: 'alexscaves:tectonic_shard', count: 1 },
     { tag: 'forge:ingots/iron', count: 6 },
-    { item: 'thermal:sulfur_dust', count: 8 }
+    { tag: 'forge:dusts/sulfur', count: 8 }
   ], 12000);
 
   // Финал Этапа 5: привязка Heart of Purity к Катализатору Апекса [Тир 5]

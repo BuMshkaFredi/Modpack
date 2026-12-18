@@ -140,7 +140,8 @@ ItemEvents.rightClicked(event => {
 
   var idx = 0;
   if (item.nbt && item.nbt.contains('kovcheg_radar_idx')) {
-    idx = item.nbt.getInt('kovcheg_radar_idx') % cfg.targets.length;
+    var rawIdx = item.nbt.getInt('kovcheg_radar_idx');
+    idx = ((rawIdx % cfg.targets.length) + cfg.targets.length) % cfg.targets.length;
   }
 
   if (player.isShiftKeyDown()) {
@@ -163,17 +164,16 @@ ItemEvents.rightClicked(event => {
     return;
   }
 
-  if (!consumeRedstoneFromPlayer(player, cfg.cost)) {
-    player.tell(Text.red(`[Радар T${cfg.tier}] Недостаточно редстоуна для сканирования (нужно ${cfg.cost} шт.).`));
-    return;
-  }
-
-  player.addItemCooldown(item.item, RADAR_COOLDOWN_TICKS);
   var res = locateRadarTarget(level, player.blockPosition(), target);
   if (res.error) {
     player.tell(Text.red(`[Радар T${cfg.tier}] Ошибка: ${res.error}`));
     return;
   }
+  if (!consumeRedstoneFromPlayer(player, cfg.cost)) {
+    player.tell(Text.red(`[Радар T${cfg.tier}] Недостаточно редстоуна для сканирования (нужно ${cfg.cost} шт.).`));
+    return;
+  }
+  player.addItemCooldown(item.item, RADAR_COOLDOWN_TICKS);
   if (!res.found) {
     player.tell(Text.gold(`[Радар T${cfg.tier}] Цель «${target.name}» не обнаружена в радиусе сканирования. Смените позицию и повторите.`));
     return;
@@ -183,17 +183,14 @@ ItemEvents.rightClicked(event => {
   var dz = res.z - player.z;
   var dist = Math.round(Math.sqrt(dx * dx + dz * dz));
   var bearing = getCompassBearing(dx, dz);
-  var yInfo = target.kind === 'biome' ? ` Y=${res.y}` : '';
-  player.tell(Text.green(`[Радар T${cfg.tier}] ${target.name}: (${res.x},${yInfo} ${res.z}) | ${dist} бл. | Курс: ${bearing.dir}`));
+  var yInfo = target.kind === 'biome' ? ` Y=${res.y},` : '';
+  player.tell(Text.green(`[Радар T${cfg.tier}] ${target.name}: (${res.x},${yInfo} ${res.z}) | ${dist} бл. | Курс: ${bearing.dir} (${bearing.deg}°)`));
 });
 
 ServerEvents.commandRegistry(event => {
   var { commands: Commands } = event;
   var IntegerArgumentType = Java.loadClass('com.mojang.brigadier.arguments.IntegerArgumentType');
   var BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
-  var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
-  var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
-  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
 
   event.register(
     Commands.literal('kovcheg_radar')

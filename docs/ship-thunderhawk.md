@@ -198,7 +198,7 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 2. Исключены узорчатые варианты *Chisel* (`space/*`, `spaceblack/*`) и `gold_block`.
 3. Полностью убраны медь, бронза, латунь и оранжевое освещение (`shroomlight`, `redstone_lamp`, `campfire`, `lantern` → заменены на `aquamirae:luminescent_lamp`, `minecraft:sea_lantern`, `minecraft:soul_lantern`, `minecraft:soul_campfire`).
 
-Генератор [tools/thunderhawk/build_thunderhawk_v6.py](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/tools/thunderhawk/build_thunderhawk_v6.py) строит 2 структуры силуэта «Ночной охотник» (`21×10×25`, `852` блока, `100%` 6-соседняя BFS-связность, `0` запрещённых блоков и предметов в сундуках):
+Генератор [tools/thunderhawk/build_thunderhawk_v6.py](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/tools/thunderhawk/build_thunderhawk_v6.py) строит 2 структуры силуэта «Ночной охотник» (`21×10×25`, `884` блока, `100%` 6-соседняя BFS-связность, `0` запрещённых блоков и предметов в сундуках):
 
 | Структура | Название | Обшивка (основа / отделка / детали) | Интерьер и свет | Стёкла и подсветка |
 |---|---|---|---|---|

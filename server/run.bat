@@ -1,5 +1,6 @@
 @echo off
 setlocal
+cd /d "%~dp0"
 
 if not defined JAVA_EXE (
     if exist "..\temurin-17\jdk-17.0.21.1+2\bin\java.exe" (

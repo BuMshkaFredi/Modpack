@@ -13,19 +13,25 @@ const ANGEL_TOUGH_UUID = BB_UUID.fromString('a1b2c3d4-1111-4000-8000-00000000000
 
 function applyAngelBuff(entity) {
   if (!entity || !entity.isAlive()) return;
+  var added = false;
   var hpAttr = entity.getAttribute(BB_Attributes.MAX_HEALTH);
   if (hpAttr && hpAttr.getModifier(ANGEL_HP_UUID) === null) {
     hpAttr.addPermanentModifier(new BB_AttributeModifier(ANGEL_HP_UUID, 'kovcheg_angel_hp_buff', 0.85, BB_ModOp.MULTIPLY_TOTAL));
+    added = true;
   }
   var armAttr = entity.getAttribute(BB_Attributes.ARMOR);
   if (armAttr && armAttr.getModifier(ANGEL_ARMOR_UUID) === null) {
     armAttr.addPermanentModifier(new BB_AttributeModifier(ANGEL_ARMOR_UUID, 'kovcheg_angel_armor_buff', 7.0, BB_ModOp.ADDITION));
+    added = true;
   }
   var toughAttr = entity.getAttribute(BB_Attributes.ARMOR_TOUGHNESS);
   if (toughAttr && toughAttr.getModifier(ANGEL_TOUGH_UUID) === null) {
     toughAttr.addPermanentModifier(new BB_AttributeModifier(ANGEL_TOUGH_UUID, 'kovcheg_angel_toughness_buff', 6.0, BB_ModOp.ADDITION));
+    added = true;
   }
-  entity.setHealth(entity.maxHealth);
+  if (added) {
+    entity.setHealth(entity.maxHealth);
+  }
 }
 
 EntityEvents.spawned('sculkhorde:angel_of_reaping', event => {
