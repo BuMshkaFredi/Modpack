@@ -350,7 +350,7 @@ hash = "5fe8060f8465086aba877e36d71a85e5641528c6742fa5dfb76606c2691905d5"
 
 [[files]]
 file = "kubejs/server_scripts/horde_director.js"
-hash = "567f0a7a7518f38490857d4bdc31cba810ed8d421c19a62ef62b9920c58f7f4c"
+hash = "66f942261f0a7f69ba94b8572df18e375a349d29d476749d1dd242e386e877a0"
 
 [[files]]
 file = "kubejs/server_scripts/loot_cleanup.js"
@@ -370,7 +370,7 @@ hash = "26acd88a831cb15b0ec69a6f63b4321d49bf7aa976741102db90f7aa416414c8"
 
 [[files]]
 file = "kubejs/server_scripts/radar_system.js"
-hash = "922b293a7f2104fa7ef583961d09a049443703cdece7bfe300aba3f9eb08d5c9"
+hash = "d8249feb277d6bf51256462f060c7742c12334a3658cfef11e4a177e889ea6df"
 
 [[files]]
 file = "kubejs/server_scripts/sculk_psychosis.js"

@@ -55,9 +55,17 @@ function getDirectorState(server) {
   if (!data.contains('kovcheg_horde_phase')) data.putInt('kovcheg_horde_phase', PHASE_SLEEPING);
   if (!data.contains('kovcheg_base_notoriety')) data.putInt('kovcheg_base_notoriety', 0);
   if (!data.contains('kovcheg_phase1_day')) data.putInt('kovcheg_phase1_day', -1);
+  if (!data.contains('kovcheg_director_clock')) data.putLong('kovcheg_director_clock', 0);
   if (!data.contains('kovcheg_last_scout_tick')) data.putLong('kovcheg_last_scout_tick', -1000000);
   if (!data.contains('kovcheg_last_raid_tick')) data.putLong('kovcheg_last_raid_tick', -1000000);
   if (!data.contains('kovcheg_last_node_tick')) data.putLong('kovcheg_last_node_tick', -1000000);
+  if (!data.contains('kovcheg_last_raid_warn_clock')) data.putLong('kovcheg_last_raid_warn_clock', -1000000);
+
+  // Автомиграция старых миров, где кулдауны сохранялись от сбрасываемого server.tickCount
+  const clock = Number(data.getLong('kovcheg_director_clock'));
+  if (Number(data.getLong('kovcheg_last_scout_tick')) > clock) data.putLong('kovcheg_last_scout_tick', -1000000);
+  if (Number(data.getLong('kovcheg_last_raid_tick')) > clock) data.putLong('kovcheg_last_raid_tick', -1000000);
+  if (Number(data.getLong('kovcheg_last_node_tick')) > clock) data.putLong('kovcheg_last_node_tick', -1000000);
   return data;
 }
 
@@ -134,6 +142,11 @@ function activatePhaseTwo(server, reason) {
   // Примечание: при mass >= 5000 (gravemind_mass_goal_for_immature_stage)
   // calulateCurrentState() само переводит Gravemind в Immature и HordeState в ACTIVE.
   server.runCommandSilent(`sculkhorde mass add ${BALANCE_DEFAULTS.phase2PulseMass}`);
+  try {
+    if (HD_SculkHorde.gravemind && typeof HD_SculkHorde.gravemind.calulateCurrentState === 'function') {
+      HD_SculkHorde.gravemind.calulateCurrentState();
+    }
+  } catch (err) {}
   server.runCommandSilent('shd node activate_all');
 
   // Fallback (2026-12-18): если в мире ещё 0 узлов, сразу разворачиваем узел ровно в 200 блоках от базы
@@ -142,6 +155,7 @@ function activatePhaseTwo(server, reason) {
     if (sd && sd.getNodeEntries().size() === 0) {
       var fallbackAnchor = updateBaseAnchor(server, state) || getStoredBaseAnchor(state) || { x: 0, y: 65, z: 0 };
       deployForwardNode(server, fallbackAnchor);
+      state.putLong('kovcheg_last_node_tick', Number(state.getLong('kovcheg_director_clock')));
     }
   } catch (err) {
     console.error('[KovchegDirector] phase2 node fallback error: ' + err);
@@ -152,11 +166,16 @@ function activatePhaseTwo(server, reason) {
 }
 
 function pickOffsetPos(basePos, minDist, maxDist) {
-  const angle = Math.random() * Math.PI * 2;
-  const dist = minDist + Math.random() * (maxDist - minDist);
-  const tx = Math.floor(basePos.x + Math.cos(angle) * dist);
-  const tz = Math.floor(basePos.z + Math.sin(angle) * dist);
-  const ty = Math.max(64, basePos.y + 4);
+  var dMin = Number(minDist) || 150;
+  var dMax = Number(maxDist) || 300;
+  var angle = Math.random() * 3.141592653589793 * 2.0;
+  var dist = dMin + Math.random() * (dMax - dMin);
+  var bx = (basePos && basePos.x !== undefined) ? (Number(basePos.x) || 0) : 0;
+  var by = (basePos && basePos.y !== undefined) ? (Number(basePos.y) || 64) : 64;
+  var bz = (basePos && basePos.z !== undefined) ? (Number(basePos.z) || 0) : 0;
+  var tx = Math.floor(bx + Math.cos(angle) * dist);
+  var tz = Math.floor(bz + Math.sin(angle) * dist);
+  var ty = Math.max(64, by + 4);
   return { x: tx, y: ty, z: tz };
 }
 
@@ -173,30 +192,50 @@ function spawnScoutPatrol(server, anchor) {
   server.tell(Text.gold('[Орда знает вас] Скалк-разведчики вышли на след вашей базы...'));
 }
 
-function triggerHordeRaid(server, anchor) {
+function reportRaidSkip(server, reason, forceNotify) {
+  console.warn('[KovchegDirector] Рейд отложен: ' + reason);
+  var state = getDirectorState(server);
+  var clock = Number(state.getLong('kovcheg_director_clock'));
+  var lastWarn = Number(state.getLong('kovcheg_last_raid_warn_clock'));
+  if (forceNotify || (clock - lastWarn) >= 1200) {
+    state.putLong('kovcheg_last_raid_warn_clock', clock);
+    server.tell(Text.yellow('[KovchegDirector] Рейд отложен: ' + reason));
+  }
+}
+
+function triggerHordeRaid(server, anchor, forceNotify) {
   if (anchor && anchor.players && anchor.players.length > 0) {
     const target = anchor.players[0];
     server.runCommandSilent(`effect give ${target.username} sculkhorde:sculk_lure 180 0 true`);
   }
 
   try {
-    var sd = HD_ModSavedData.getSaveData();
-    if (!sd || sd.isHordeDefeated()) {
-      console.warn('[KovchegDirector] triggerHordeRaid skipped: Horde defeated or saveData unavailable');
+    if (!HD_ModConfig.SERVER.sculk_raid_enabled.get()) {
+      reportRaidSkip(server, 'рейды отключены в конфиге (sculk_raid_enabled=false)', forceNotify);
       return false;
     }
 
-    var activeRaid = false;
+    var sd = HD_ModSavedData.getSaveData();
+    if (!sd) {
+      reportRaidSkip(server, 'saveData Sculk Horde недоступны', forceNotify);
+      return false;
+    }
+    if (sd.isHordeDefeated()) {
+      reportRaidSkip(server, 'Орда уже повержена (isHordeDefeated=true)', forceNotify);
+      return false;
+    }
+
+    var activeRaidState = null;
     var evIt = HD_SculkHorde.eventSystem.getEvents().values().iterator();
     while (evIt.hasNext()) {
       var ev = evIt.next();
       if (ev instanceof HD_RaidEvent && ev.canContinue()) {
-        activeRaid = true;
+        activeRaidState = String(ev.getState());
         break;
       }
     }
-    if (activeRaid) {
-      console.warn('[KovchegDirector] triggerHordeRaid skipped: a RaidEvent is already active');
+    if (activeRaidState !== null) {
+      reportRaidSkip(server, 'уже активен рейд Орды (state=' + activeRaidState + ')', forceNotify);
       return false;
     }
 
@@ -209,9 +248,13 @@ function triggerHordeRaid(server, anchor) {
     // Приземляем точку интереса на твёрдый блок (BlockSearcher рейда стартует от поверхности)
     var targetPos = new HD_BlockPos(tx, ty, tz);
     var minY = -64;
-    for (var step = 0; step < 4; step++) {
+    for (var step = 0; step < 64; step++) {
       if (!ow.getBlockState(targetPos).isAir() || targetPos.getY() <= minY) break;
       targetPos = targetPos.below();
+    }
+    if (ow.getBlockState(targetPos).isAir()) {
+      var hmY = Math.max(64, Number(ow.getHeight(HD_HeightmapTypes.MOTION_BLOCKING_NO_LEAVES, tx, tz)) - 1);
+      targetPos = new HD_BlockPos(tx, hmY, tz);
     }
 
     // Аналог DevRaidWand.removeNoRaidZoneAtBlockPos: очищаем устаревшую NoRaidZone у базы
@@ -225,7 +268,7 @@ function triggerHordeRaid(server, anchor) {
     sd.getAreasOfInterestEntries().clear();
     var aoiOpt = sd.addAreaOfInterestToMemory(ow, targetPos);
     if (!aoiOpt.isPresent()) {
-      console.error('[KovchegDirector] triggerHordeRaid failed: addAreaOfInterestToMemory returned empty at (' + targetPos.getX() + ', ' + targetPos.getY() + ', ' + targetPos.getZ() + ')');
+      reportRaidSkip(server, 'нет области интереса (addAreaOfInterestToMemory вернул empty в ' + targetPos.getX() + ', ' + targetPos.getY() + ', ' + targetPos.getZ() + ')', forceNotify);
       return false;
     }
 
@@ -234,7 +277,7 @@ function triggerHordeRaid(server, anchor) {
     raid.setMaxWaves(10);
     raid.setState(HD_RaidState.EVENT_INITIALIZATION);
     var cdMin = Number(HD_ModConfig.SERVER.sculk_raid_global_cooldown_between_raids_minutes.get());
-    sd.setTicksSinceLastRaid(HD_TickUnits.convertMinutesToTicks(cdMin));
+    sd.setTicksSinceLastRaid(HD_TickUnits.convertMinutesToTicks(cdMin) + 20);
     HD_SculkHorde.eventSystem.addEvent(raid);
     DIRECTOR_TRACKED_RAIDS.push({
       raid: raid,
@@ -246,10 +289,15 @@ function triggerHordeRaid(server, anchor) {
       forcedBreach: false
     });
 
+    console.info('[KovchegDirector] Started RaidEvent at (' + targetPos.getX() + ', ' + targetPos.getY() + ', ' + targetPos.getZ() + ') state=' + raid.getState() + ' canStart=' + raid.canStart() + ' canContinue=' + raid.canContinue() + ' failure=' + raid.getFailure() + ' players=' + server.getPlayerCount() + ' raidCdOver=' + sd.isRaidCooldownOver());
     server.tell(Text.darkRed('[Орда знает вас] Зафиксирован целевой рейд Sculk Horde к координатам крепости (' + targetPos.getX() + ', ' + targetPos.getY() + ', ' + targetPos.getZ() + ')!'));
+    if (forceNotify && server.getPlayerCount() === 0) {
+      console.info('[KovchegDirector] Headless test (0 players): fast-forwarding RaidEvent to WAVE_INITIALIZATION');
+      forceDirectorRaidBreach(server, DIRECTOR_TRACKED_RAIDS[DIRECTOR_TRACKED_RAIDS.length - 1]);
+    }
     return true;
   } catch (err) {
-    console.error('[KovchegDirector] triggerHordeRaid error: ' + err);
+    reportRaidSkip(server, 'ошибка при запуске рейда: ' + err, forceNotify);
     return false;
   }
 }
@@ -273,17 +321,23 @@ function deployForwardNode(server, basePos) {
     console.error('[KovchegDirector] deployForwardNode fallback error: ' + err);
   }
 
-  const pos = pickOffsetPos(basePos, BALANCE_DEFAULTS.forwardNodeMinDist, BALANCE_DEFAULTS.forwardNodeMaxDist);
+  var pos = pickOffsetPos(basePos, BALANCE_DEFAULTS.forwardNodeMinDist, BALANCE_DEFAULTS.forwardNodeMaxDist);
   server.runCommandSilent(`execute in minecraft:overworld positioned ${pos.x} ${pos.y} ${pos.z} run shd node move_most_inactive_node_to_me`);
   server.runCommandSilent('shd node activate_most_idle_node');
-  server.tell(Text.red(`[Внимание] Передовой Sculk Node обнаружен примерно в ${Math.floor(Math.hypot(pos.x - basePos.x, pos.z - basePos.z))} блоках от крепости!`));
+  var bx = (basePos && basePos.x !== undefined) ? (Number(basePos.x) || 0) : 0;
+  var bz = (basePos && basePos.z !== undefined) ? (Number(basePos.z) || 0) : 0;
+  var dx = Number(pos.x) - bx;
+  var dz = Number(pos.z) - bz;
+  var nodeDist = Math.floor(Math.sqrt(dx * dx + dz * dz));
+  server.tell(Text.red(`[Внимание] Передовой Sculk Node обнаружен примерно в ${nodeDist} блоках от крепости!`));
 }
 
 function processDirectorTick(server) {
   const state = getDirectorState(server);
   const phase = state.getInt('kovcheg_horde_phase');
   const worldDays = getWorldDays(server);
-  const nowTick = server.tickCount;
+  const nowTick = Number(state.getLong('kovcheg_director_clock')) + BALANCE_DEFAULTS.directorTickInterval;
+  state.putLong('kovcheg_director_clock', nowTick);
 
   // Страховочный таймер Этапа 1
   if (phase === PHASE_SLEEPING && worldDays >= BALANCE_DEFAULTS.stage1FailsafeDays) {
@@ -307,19 +361,20 @@ function processDirectorTick(server) {
   state.putInt('kovcheg_base_notoriety', notoriety);
 
   if (phase === PHASE_SCOUTING) {
-    const lastScout = state.getLong('kovcheg_last_scout_tick');
+    const lastScout = Number(state.getLong('kovcheg_last_scout_tick'));
     if (notoriety >= BALANCE_DEFAULTS.phase1NotorietyThreshold && (nowTick - lastScout) >= BALANCE_DEFAULTS.scoutCooldownTicks) {
       state.putLong('kovcheg_last_scout_tick', nowTick);
       state.putInt('kovcheg_base_notoriety', 0);
       spawnScoutPatrol(server, anchor);
     }
   } else if (phase >= PHASE_BREACH) {
-    const lastRaid = state.getLong('kovcheg_last_raid_tick');
-    const lastNode = state.getLong('kovcheg_last_node_tick');
+    const lastRaid = Number(state.getLong('kovcheg_last_raid_tick'));
+    const lastNode = Number(state.getLong('kovcheg_last_node_tick'));
     if (notoriety >= BALANCE_DEFAULTS.phase2NotorietyThreshold && (nowTick - lastRaid) >= BALANCE_DEFAULTS.raidCooldownTicks) {
-      state.putLong('kovcheg_last_raid_tick', nowTick);
-      state.putInt('kovcheg_base_notoriety', 0);
-      triggerHordeRaid(server, anchor);
+      if (triggerHordeRaid(server, anchor, false)) {
+        state.putLong('kovcheg_last_raid_tick', nowTick);
+        state.putInt('kovcheg_base_notoriety', 0);
+      }
     } else if ((nowTick - lastNode) >= BALANCE_DEFAULTS.nodeCooldownTicks) {
       state.putLong('kovcheg_last_node_tick', nowTick);
       deployForwardNode(server, anchor);
@@ -450,7 +505,27 @@ ServerEvents.commandRegistry(event => {
         const phase = state.getInt('kovcheg_horde_phase');
         const notoriety = state.getInt('kovcheg_base_notoriety');
         const days = getWorldDays(server);
-        server.tell(Text.aqua(`[KovchegDirector] phase=${phase}, notoriety=${notoriety}, worldDays=${days}`));
+        const clock = Number(state.getLong('kovcheg_director_clock'));
+        const raidCdLeft = Math.max(0, BALANCE_DEFAULTS.raidCooldownTicks - (clock - Number(state.getLong('kovcheg_last_raid_tick'))));
+        const nodeCdLeft = Math.max(0, BALANCE_DEFAULTS.nodeCooldownTicks - (clock - Number(state.getLong('kovcheg_last_node_tick'))));
+        var nodesCount = -1;
+        var aoiCount = -1;
+        var defeated = false;
+        var activeRaids = 0;
+        try {
+          var sd = HD_ModSavedData.getSaveData();
+          if (sd) {
+            nodesCount = sd.getNodeEntries().size();
+            aoiCount = sd.getAreasOfInterestEntries().size();
+            defeated = sd.isHordeDefeated();
+          }
+          var evIt = HD_SculkHorde.eventSystem.getEvents().values().iterator();
+          while (evIt.hasNext()) {
+            var ev = evIt.next();
+            if (ev instanceof HD_RaidEvent && ev.canContinue()) activeRaids++;
+          }
+        } catch (err) {}
+        server.tell(Text.aqua(`[KovchegDirector] phase=${phase}, notoriety=${notoriety}, worldDays=${days}, clock=${clock}, raidCdLeft=${raidCdLeft}, nodeCdLeft=${nodeCdLeft}, nodes=${nodesCount}, activeRaids=${activeRaids}, defeated=${defeated}, aoi=${aoiCount}`));
         return 1;
       }))
       .then(Commands.literal('phase1').executes(ctx => {
@@ -491,7 +566,7 @@ ServerEvents.commandRegistry(event => {
         const server = ctx.source.server;
         const state = getDirectorState(server);
         const anchor = updateBaseAnchor(server, state) || getStoredBaseAnchor(state) || { x: 0, y: 65, z: 0, players: [] };
-        const started = triggerHordeRaid(server, anchor);
+        const started = triggerHordeRaid(server, anchor, true);
         server.tell(Text.green(`[KovchegDirector] test_raid -> ${started ? 'started' : 'skipped'}`));
         return started ? 1 : 0;
       }))
@@ -501,7 +576,26 @@ ServerEvents.commandRegistry(event => {
         state.putInt('kovcheg_horde_phase', PHASE_SLEEPING);
         state.putInt('kovcheg_base_notoriety', 0);
         state.putInt('kovcheg_phase1_day', -1);
+        state.putLong('kovcheg_director_clock', 0);
+        state.putLong('kovcheg_last_scout_tick', -1000000);
+        state.putLong('kovcheg_last_raid_tick', -1000000);
+        state.putLong('kovcheg_last_node_tick', -1000000);
+        state.putLong('kovcheg_last_raid_warn_clock', -1000000);
         server.runCommandSilent('sculkhorde mass set 0');
+        try {
+          var evMap = HD_SculkHorde.eventSystem.getEvents();
+          var evKeys = evMap.keySet().toArray();
+          for (var ki = 0; ki < evKeys.length; ki++) {
+            var evObj = evMap.get(evKeys[ki]);
+            if (evObj instanceof HD_RaidEvent) {
+              evObj.setState(HD_RaidState.FINISHED);
+              evMap.remove(evKeys[ki]);
+            }
+          }
+          DIRECTOR_TRACKED_RAIDS.length = 0;
+        } catch (err) {
+          console.error('[KovchegDirector] reset raids cleanup error: ' + err);
+        }
         server.tell(Text.yellow('[KovchegDirector] Сброс состояния директора выполнен.'));
         return 1;
       }))

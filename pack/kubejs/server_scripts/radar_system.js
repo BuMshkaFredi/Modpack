@@ -181,7 +181,7 @@ ItemEvents.rightClicked(event => {
 
   const dx = res.x - player.x;
   const dz = res.z - player.z;
-  const dist = Math.round(Math.hypot(dx, dz));
+  const dist = Math.round(Math.sqrt(dx * dx + dz * dz));
   const bearing = getCompassBearing(dx, dz);
   const yInfo = target.kind === 'biome' ? ` Y=${res.y}` : '';
   player.tell(Text.green(`[Радар T${cfg.tier}] ${target.name}: (${res.x},${yInfo} ${res.z}) | ${dist} бл. | Курс: ${bearing.dir}`));
