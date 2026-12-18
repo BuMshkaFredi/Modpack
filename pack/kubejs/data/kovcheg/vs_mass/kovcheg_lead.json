@@ -1,0 +1,7 @@
+[
+  {
+    "block": "thermal:lead_block",
+    "mass": 1500.0,
+    "priority": 100
+  }
+]

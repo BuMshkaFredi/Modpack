@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Архивный документ (исторический срез этапа разработки).** Актуальное состояние сборки (`0.7.0-stage8`, `101` мод, `7/118` квестов, `Epic Siege Mod` + `difficulty_scaling.js`) описано в [README.md](../README.md), [docs/stage8-server-pack.md](stage8-server-pack.md) и [docs/changelog.md](changelog.md).
+
 # Исследование и предложения: «живость» мира и структуры («Ковчег в карантине»)
 
 **Дата:** `2026-12-18`  

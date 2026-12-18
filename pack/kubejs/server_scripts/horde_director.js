@@ -76,6 +76,81 @@ function getWorldDays(server) {
   return Math.floor(Number(raw) / 24000) || 0;
 }
 
+function isBaseFeatureId(idStr) {
+  if (!idStr) return false;
+  if (
+    idStr.indexOf('chest') >= 0 ||
+    idStr.indexOf('barrel') >= 0 ||
+    idStr.indexOf('shulker_box') >= 0 ||
+    idStr.indexOf('furnace') >= 0 ||
+    idStr.indexOf('smoker') >= 0 ||
+    idStr.indexOf('_bed') >= 0
+  ) return true;
+  if (
+    idStr.indexOf('thermal:') === 0 ||
+    idStr.indexOf('refinedstorage:') === 0 ||
+    idStr.indexOf('sophisticatedstorage:') === 0 ||
+    idStr.indexOf('securitycraft:') === 0 ||
+    idStr.indexOf('apotheosis:') === 0 ||
+    idStr.indexOf('tacz:gun_smith_table') === 0 ||
+    idStr.indexOf('tacz:workbench_') === 0
+  ) return true;
+  return false;
+}
+
+function detectBaseClusterNear(overworld, px, py, pz) {
+  if (!overworld) return null;
+  var cx = Math.floor(px) >> 4;
+  var cz = Math.floor(pz) >> 4;
+  var sx = 0;
+  var sy = 0;
+  var sz = 0;
+  var score = 0;
+
+  try {
+    var chunkSource = overworld.getChunkSource();
+    for (var dcx = -1; dcx <= 1; dcx++) {
+      for (var dcz = -1; dcz <= 1; dcz++) {
+        var ch = chunkSource.getChunkNow(cx + dcx, cz + dcz);
+        if (!ch) continue;
+        var beMap = ch.getBlockEntities();
+        if (!beMap || beMap.isEmpty()) continue;
+        var vals = beMap.values().toArray();
+        for (var i = 0; i < vals.length; i++) {
+          var be = vals[i];
+          if (!be) continue;
+          var bp = be.getBlockPos();
+          var bx = Number(bp.getX());
+          var by = Number(bp.getY());
+          var bz = Number(bp.getZ());
+          if (Math.abs(bx - px) > 24 || Math.abs(bz - pz) > 24 || Math.abs(by - py) > 16) continue;
+          var state = be.getBlockState();
+          var bid = String(state.getBlock().getDescriptionId ? state.getBlock().getDescriptionId() : '');
+          // getDescriptionId gives block.namespace.path -> normalize to namespace:path for prefix checks
+          var parts = bid.split('.');
+          var normId = parts.length >= 3 ? (parts[1] + ':' + parts.slice(2).join('.')) : bid;
+          if (isBaseFeatureId(normId)) {
+            sx += bx;
+            sy += by;
+            sz += bz;
+            score++;
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('[KovchegDirector] detectBaseClusterNear error: ' + err);
+  }
+
+  if (score < 4) return null;
+  return {
+    x: Math.round(sx / score),
+    y: Math.max(64, Math.round(sy / score)),
+    z: Math.round(sz / score),
+    score: score
+  };
+}
+
 function updateBaseAnchor(server, state) {
   var overworldPlayers = [];
   server.players.forEach(p => {
@@ -94,17 +169,74 @@ function updateBaseAnchor(server, state) {
     return null;
   }
 
-  var sx = 0;
-  var sy = 0;
-  var sz = 0;
+  var ow = server.overworld();
+  var bestCluster = null;
   for (var i = 0; i < overworldPlayers.length; i++) {
-    sx += overworldPlayers[i].x;
-    sy += overworldPlayers[i].y;
-    sz += overworldPlayers[i].z;
+    var pl = overworldPlayers[i];
+    var cl = detectBaseClusterNear(ow, pl.x, pl.y, pl.z);
+    if (cl && (!bestCluster || cl.score > bestCluster.score)) {
+      bestCluster = cl;
+    }
+    try {
+      if (typeof pl.getRespawnPosition === 'function') {
+        var rp = pl.getRespawnPosition();
+        var rdim = typeof pl.getRespawnDimension === 'function' ? String(pl.getRespawnDimension().location()) : 'minecraft:overworld';
+        if (rp && rdim === 'minecraft:overworld') {
+          var rcl = detectBaseClusterNear(ow, Number(rp.getX()), Number(rp.getY()), Number(rp.getZ()));
+          if (rcl && (!bestCluster || rcl.score > bestCluster.score)) {
+            bestCluster = rcl;
+          }
+        }
+      }
+    } catch (eRp) {}
   }
-  var ax = Math.floor(sx / overworldPlayers.length);
-  var ay = Math.max(64, Math.floor(sy / overworldPlayers.length));
-  var az = Math.floor(sz / overworldPlayers.length);
+
+  var locked = state.getBoolean('kovcheg_base_locked');
+  var oldAnchor = getStoredBaseAnchor(state);
+  var oldScore = state.getInt('kovcheg_base_score');
+
+  if (bestCluster) {
+    var oldStillValid = false;
+    if (locked && oldAnchor) {
+      var oldCheck = detectBaseClusterNear(ow, oldAnchor.x, oldAnchor.y, oldAnchor.z);
+      oldStillValid = oldCheck !== null && oldCheck.score >= 2;
+    }
+    if (!locked || !oldStillValid || bestCluster.score >= Math.floor(oldScore * 0.75)) {
+      state.putInt('kovcheg_base_x', bestCluster.x);
+      state.putInt('kovcheg_base_y', bestCluster.y);
+      state.putInt('kovcheg_base_z', bestCluster.z);
+      state.putInt('kovcheg_base_score', bestCluster.score);
+      state.putBoolean('kovcheg_base_locked', true);
+      return { x: bestCluster.x, y: bestCluster.y, z: bestCluster.z, players: overworldPlayers };
+    }
+    return { x: oldAnchor.x, y: oldAnchor.y, z: oldAnchor.z, players: overworldPlayers };
+  }
+
+  if (locked && oldAnchor) {
+    return { x: oldAnchor.x, y: oldAnchor.y, z: oldAnchor.z, players: overworldPlayers };
+  }
+
+  // Fallback если база ещё не построена: центр если игроки рядом (< 128 бл), иначе первый игрок
+  var ax = Math.floor(overworldPlayers[0].x);
+  var ay = Math.max(64, Math.floor(overworldPlayers[0].y));
+  var az = Math.floor(overworldPlayers[0].z);
+  if (overworldPlayers.length > 1) {
+    var dxp = overworldPlayers[1].x - overworldPlayers[0].x;
+    var dzp = overworldPlayers[1].z - overworldPlayers[0].z;
+    if (Math.sqrt(dxp * dxp + dzp * dzp) <= 128) {
+      var sx2 = 0;
+      var sy2 = 0;
+      var sz2 = 0;
+      for (var k = 0; k < overworldPlayers.length; k++) {
+        sx2 += overworldPlayers[k].x;
+        sy2 += overworldPlayers[k].y;
+        sz2 += overworldPlayers[k].z;
+      }
+      ax = Math.floor(sx2 / overworldPlayers.length);
+      ay = Math.max(64, Math.floor(sy2 / overworldPlayers.length));
+      az = Math.floor(sz2 / overworldPlayers.length);
+    }
+  }
 
   state.putInt('kovcheg_base_x', ax);
   state.putInt('kovcheg_base_y', ay);
@@ -485,7 +617,7 @@ function processDirectorTick(server) {
   var phase = state.getInt('kovcheg_horde_phase');
   var worldDays = getWorldDays(server);
   var nowTick = Number(state.getLong('kovcheg_director_clock'));
-  if (server.getPlayerCount() > 0 || state.getBoolean('kovcheg_sim_anchor')) {
+  if (server.getPlayerCount() > 0 || state.getBoolean('kovcheg_sim_anchor_enabled')) {
     nowTick += BALANCE_DEFAULTS.directorTickInterval;
     state.putLong('kovcheg_director_clock', nowTick);
   }
@@ -759,6 +891,8 @@ ServerEvents.commandRegistry(event => {
           var server = ctx.source.server;
           var state = getDirectorState(server);
           state.putBoolean('kovcheg_sim_anchor_enabled', false);
+        state.putBoolean('kovcheg_base_locked', false);
+        state.putInt('kovcheg_base_score', 0);
           server.tell(Text.aqua('[KovchegDirector] sim_anchor=OFF'));
           return 1;
         }))
@@ -832,6 +966,8 @@ ServerEvents.commandRegistry(event => {
         state.putInt('kovcheg_base_notoriety', 0);
         state.putInt('kovcheg_phase1_day', -1);
         state.putBoolean('kovcheg_sim_anchor_enabled', false);
+        state.putBoolean('kovcheg_base_locked', false);
+        state.putInt('kovcheg_base_score', 0);
         state.putLong('kovcheg_director_clock', 0);
         state.putLong('kovcheg_last_scout_tick', -1000000);
         state.putLong('kovcheg_last_raid_tick', -1000000);
@@ -854,6 +990,36 @@ ServerEvents.commandRegistry(event => {
         }
         server.tell(Text.yellow('[KovchegDirector] Сброс состояния директора выполнен.'));
         return 1;
+      }))
+      .then(Commands.literal('test_base_anchor').executes(ctx => {
+        var server = ctx.source.server;
+        var ow = server.overworld();
+        ow.getChunk(200 >> 4, 200 >> 4);
+        var coords = [
+          [200, 200, 200, 'minecraft:chest'],
+          [201, 200, 200, 'minecraft:chest'],
+          [200, 200, 201, 'minecraft:barrel'],
+          [201, 200, 201, 'minecraft:barrel'],
+          [202, 200, 200, 'minecraft:furnace']
+        ];
+        var res = null;
+        try {
+          for (var ti = 0; ti < coords.length; ti++) {
+            var c = coords[ti];
+            server.runCommandSilent(`execute in minecraft:overworld run setblock ${c[0]} ${c[1]} ${c[2]} ${c[3]}`);
+          }
+          res = detectBaseClusterNear(ow, 202, 200, 202);
+        } finally {
+          for (var tj = 0; tj < coords.length; tj++) {
+            var c2 = coords[tj];
+            server.runCommandSilent(`execute in minecraft:overworld run setblock ${c2[0]} ${c2[1]} ${c2[2]} minecraft:air`);
+          }
+        }
+        var ok = res !== null && res.score >= 5 && Math.abs(res.x - 201) <= 2 && Math.abs(res.z - 200) <= 2;
+        var msg = `[KovchegDirector] test_base_anchor -> ${ok ? 'PASS' : 'FAIL'} (res=${res ? JSON.stringify(res) : 'null'})`;
+        console.info(msg);
+        server.tell(ok ? Text.green(msg) : Text.red(msg));
+        return ok ? 1 : 0;
       }))
   );
 });

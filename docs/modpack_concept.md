@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Архивный документ (исторический срез этапа разработки).** Актуальное состояние сборки (`0.7.0-stage8`, `101` мод, `7/118` квестов, `Epic Siege Mod` + `difficulty_scaling.js`) описано в [README.md](../README.md), [docs/stage8-server-pack.md](stage8-server-pack.md) и [docs/changelog.md](changelog.md).
+
 # Концепт сборки: «Ковчег в карантине» (Техно-хоррор кооп на двоих)
 
 > [!IMPORTANT]

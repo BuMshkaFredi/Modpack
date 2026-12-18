@@ -73,3 +73,6 @@ d       = min(250.0, floor(dayTime / 2400) * 0.1)   // ровно +1.0 за де
   5. Исключения (`minecraft:cow`, `sculkhorde:sculk_guardian`): не затронуты.
   6. Совместимость с `sculkhorde:angel_of_reaping`: присутствуют оба модификатора (`bossMod=true`, `diffMod=true`).
 - `/spark tps`: `*20.0, *20.0, *20.0, *20.0, *20.0`.
+
+> [!NOTE]
+> **Обновление боссов (`BH-26`, `2026-12-19`):** `alexscaves:tremorsaurus` и `alexscaves:hullbreaker` включены в `FORCE_SCALE_HOSTILES`. Для боссов, чей расчётный HP превышает ванильный потолок атрибута `1024.0`, в [difficulty_scaling.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/difficulty_scaling.js) и [difficulty_damage_scaling.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/startup_scripts/difficulty_damage_scaling.js) введена EHP-компенсация (`kovcheg_diff_ehp_ratio`), масштабирующая входящий урон пропорционально.

@@ -70,7 +70,7 @@ hash = "adc6c9c40dbcec8cb240fbec1d4bbcd3e63e21d4a808e71204f8aceefd60fcc9"
 
 [[files]]
 file = "defaultconfigs/ftbchunks/ftbchunks-world.snbt"
-hash = "a7ce331fd8fe9e4f8b537853d5966ff6968ea9c10a4377893df7e002702653e0"
+hash = "58439639f78c4f6bc05b7646c71436d0e41ab9326663ccfc41a3e89590f4652e"
 
 [[files]]
 file = "defaultconfigs/sculkhorde_config.toml"
@@ -229,46 +229,6 @@ file = "kubejs/data/kovcheg/structures/ruined_warehouse_b.nbt"
 hash = "a42dda6bde6210c14dca34534da7027e03c3de54249720e26a6e204c9e933280"
 
 [[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v3a.nbt"
-hash = "7fb3279d91aa2392b30b2fae009dd587f36648399505a8de970e972fa346cee3"
-
-[[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v3b.nbt"
-hash = "8d4cbfe900e8c047bce33ef87cf9332a06b62d210e545853e245c30648a9ad58"
-
-[[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v4b1.nbt"
-hash = "2e038c79a64a193b5755626b3eb5ca2f5c04b4fc830ea343610621929d1077b0"
-
-[[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v4b2.nbt"
-hash = "9f1d0efb2be07b497caef7c295d4dd11c3d6f75cbcfc699491ac87fd897ffe83"
-
-[[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v4b3.nbt"
-hash = "2370e164cff31fec3b9499595208757250ac15e0a6defa43ea4fbf6aebefe1c4"
-
-[[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v5b1.nbt"
-hash = "69be5b46788a925290637263e452ae16028f34975a2dc6d407bffde1e0827c1a"
-
-[[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v5b2.nbt"
-hash = "59bad22dd46d26c12c2ec511c69c5ac5e16037e330100aa59b1c7386f1f2aaa6"
-
-[[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v5b3.nbt"
-hash = "ca6740376102ffd8ab4da165b07830d91310895d402ced76f090d576b5370555"
-
-[[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v6a.nbt"
-hash = "f1cb8d0549ac1dea153ce0907996bce6f83b0ad139d26c084ef130e54dad9a1d"
-
-[[files]]
-file = "kubejs/data/kovcheg/structures/thunderhawk_v6b.nbt"
-hash = "50e057f863aa4773c5bf9e2a3f48adc17c03c62a42549646c115535057927b8e"
-
-[[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_wreck.nbt"
 hash = "50e057f863aa4773c5bf9e2a3f48adc17c03c62a42549646c115535057927b8e"
 
@@ -283,6 +243,10 @@ hash = "0175a33b0bb957c7cc896403f9c10ff62ed15d85eae585060e801e753bd8f041"
 [[files]]
 file = "kubejs/data/kovcheg/tags/worldgen/biome/has_quarantine_poi.json"
 hash = "0035bb9142d99f2aafe1f041731397891a3a4ab72580144b2f98245206251117"
+
+[[files]]
+file = "kubejs/data/kovcheg/vs_mass/kovcheg_lead.json"
+hash = "2d2b852ea39d75d412ee992e8611efd1414800b0b3a46e061e0ff9b5768bfe4f"
 
 [[files]]
 file = "kubejs/data/kovcheg/worldgen/structure/abandoned_convoy.json"
@@ -342,7 +306,7 @@ hash = "93f477ac7a668f1ccd3a6d7fff5d50671428ff1b2b821d0a07d9b1a504a2bea0"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_industry.js"
-hash = "6fbdccffd6a362b9d8fcf7f9cbd041825054adbe12aaec5c270160af3f7fb109"
+hash = "451eb92746c8dc7d82c9ef43c8f3c14eb9fef87bf8bad5bb689928eb07f65238"
 
 [[files]]
 file = "kubejs/server_scripts/boss_balance.js"
@@ -358,11 +322,11 @@ hash = "a3e5b5a9d78866c61a6dce0f6acd60034ba0caedfa3edc802a80843b274ef312"
 
 [[files]]
 file = "kubejs/server_scripts/difficulty_scaling.js"
-hash = "77dfd5c502c003a8262f6476e0ccc4ee861507341f9eb4d5a50beb8b6db2fa9f"
+hash = "3ba0139ba60664613fbf341b71c4f0e7e4c6449855d9bf0066e988def0978367"
 
 [[files]]
 file = "kubejs/server_scripts/horde_director.js"
-hash = "05d1f78f604cba35b622071e09717764255cd6d97d3638a8e48e131515a4dff5"
+hash = "7bc723a5bf42eefdb06f20d8033aa9edf0589177ed77656946c54d1a639606a1"
 
 [[files]]
 file = "kubejs/server_scripts/loot_cleanup.js"
@@ -394,7 +358,7 @@ hash = "4318bca19826fe707802250d954283a4742826571b8af8d96b43ec6bc309c3b6"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_protect.js"
-hash = "931d95ab1af0f3f102a2ef3afad990d7f2c07ce024668ce1b7a4ffb1b31ed2d5"
+hash = "53d390091bcfeeb09abce80d0908a574e987cea35146f35628cb02a715f7a1ad"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_spawn.js"
@@ -402,11 +366,11 @@ hash = "7c3ea77744fd08ebe84f0264677203756d4b04ca3b6213f8bd76bce535efaa95"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_thruster_fx.js"
-hash = "74eeed72d68c27d53e70d47db713dc6072991851186521d35434ebcbb6284729"
+hash = "5f245d248f7d3b25180b6f790777979f5ce660efc34fa0255cb19cf946540d5d"
 
 [[files]]
 file = "kubejs/startup_scripts/difficulty_damage_scaling.js"
-hash = "0859a5afffab63acbd246c0af167bd680ae947bb7ad26eb5c5621d494bd36e4f"
+hash = "9ba36e299960c64340b7f3895792de68d37020c54e7bb5b8c4aad5a2c050a571"
 
 [[files]]
 file = "kubejs/startup_scripts/medblock_items.js"
@@ -941,6 +905,10 @@ metafile = true
 [[files]]
 file = "tacz/zz_kovcheg_balance/assets/tacz/gunpack_info.json"
 hash = "5efb451adfe87644f37b66ba33899fcc1095d48bcc907db0231aa3e69f7bb666"
+
+[[files]]
+file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/aa12_data.json"
+hash = "bfe6360babc860833a72a5eb7cc7ec211875ec57ba2f9393b2ee44cd3556a784"
 
 [[files]]
 file = "tacz/zz_kovcheg_balance/data/tacz/data/guns/ai_awp_data.json"

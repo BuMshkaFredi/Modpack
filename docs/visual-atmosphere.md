@@ -122,3 +122,6 @@
   - *Не визуальные (геймплей/QoL):* `Hardcore Revival`, `Let Me Despawn`, `Stack Refill`, `Inventory Sorter`, `ClickThrough`.
   - *Несовместимый ресурспак:* `Default-Dark-Mode-1.20.2+-2024.4.0.zip` (`pack_format = 18`, сломан GUI-атлас для 1.20.1 — оставлен наш `Default-Dark-Mode-1.20-2023.7.0.zip`).
 - **Проверки:** `META-INF/mods.toml` всех 11 новых JAR (без скрытых зависимостей), `tools/sync_instance.py` (`100/100` клиентских JAR), `server/build_server.py --clean-mods` (`72` серверных мода, `29` клиентских исключены), серверный smoke-тест (`tools/server-smoke-visual-port.log`): `Done (7.088s)! For help, type "help"`, `15/15` KubeJS-скриптов (`0` ошибок), `FTB Quests` (`6 chapters, 58 quests`), `/spark tps` `20.0`.
+
+> [!NOTE]
+> **Известный upstream-нюанс (`BH-20`):** В логах клиента/сервера возможны нефатальные сообщения валидации миксинов `valkyrienskies` (`MixinVibrationSystemTicker` и `MixinEMFAnimationEntityContext` для `EMF 3.3.16`). Это upstream-особенность `Valkyrien Skies 2.4.11`, не вызывающая крашей и не влияющая на запуск.

@@ -17,6 +17,13 @@ const DS_DMG_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000002');
 const DS_SPD_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000003');
 const DS_KB_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000004');
 const DS_SPD_BOOST_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000005');
+const DS_ANGEL_HP_UUID = DS_UUID.fromString('a1b2c3d4-1111-4000-8000-000000000001');
+
+// Боссы/крупные хищники, не реализующие Enemy (DinosaurEntity / WaterAnimal), но входящие в лестницу прогрессии
+const FORCE_SCALE_HOSTILES = {
+  'alexscaves:tremorsaurus': true,
+  'alexscaves:hullbreaker': true
+};
 
 // Полный чёрный список из старого Entity Configs (Improved Mobs), включая пассивных, нейтральных и 10 мобов Sculk Horde
 const DIFF_BLACKLIST = {
@@ -119,10 +126,11 @@ function computeMultipliers(d) {
 
 function isScalableHostile(entity) {
   if (!entity || !entity.isAlive() || entity.player) return false;
-  if (!(entity instanceof DS_Mob) || !(entity instanceof DS_Enemy)) return false;
-  if (entity instanceof DS_Tamable && entity.getOwnerUUID && entity.getOwnerUUID() !== null) return false;
   var typeId = String(entity.type);
   if (DIFF_BLACKLIST[typeId]) return false;
+  if (FORCE_SCALE_HOSTILES[typeId]) return true;
+  if (!(entity instanceof DS_Mob) || !(entity instanceof DS_Enemy)) return false;
+  if (entity instanceof DS_Tamable && entity.getOwnerUUID && entity.getOwnerUUID() !== null) return false;
   return true;
 }
 
@@ -160,6 +168,13 @@ function applyDifficultyToEntity(entity, d, isInitialSpawn) {
   pdata.putDouble('kovcheg_diff_applied', d);
 
   var newMax = Number(entity.maxHealth);
+  var hpAttr = entity.getAttribute(DS_Attributes.MAX_HEALTH);
+  var baseHp = hpAttr ? Number(hpAttr.getBaseValue()) : oldMax;
+  var bossMult = (hpAttr && hpAttr.getModifier(DS_ANGEL_HP_UUID) !== null) ? 1.85 : 1.0;
+  var expectedMaxHp = baseHp * bossMult * m.hpMult;
+  var ehpRatio = (newMax > 0 && expectedMaxHp > newMax + 0.5) ? (expectedMaxHp / newMax) : 1.0;
+  pdata.putDouble('kovcheg_diff_ehp_ratio', ehpRatio);
+
   if (isInitialSpawn || !hadKey) {
     entity.setHealth(newMax);
   } else {
@@ -401,9 +416,16 @@ ServerEvents.commandRegistry(event => {
               var dsAngel = spawnAt('sculkhorde:angel_of_reaping', 18, 80, 10);
               applyDifficultyToEntity(dsAngel, dsD250, true);
               var dsAngelHpAttr = dsAngel.getAttribute(DS_Attributes.MAX_HEALTH);
-              var dsHasBossMod = dsAngelHpAttr.getModifier(DS_UUID.fromString('a1b2c3d4-1111-4000-8000-000000000001')) !== null;
+              var dsHasBossMod = dsAngelHpAttr.getModifier(DS_ANGEL_HP_UUID) !== null;
               var dsHasDiffMod = dsAngelHpAttr.getModifier(DS_HP_UUID) !== null;
-              check('Boss compatibility (angel_of_reaping has both modifiers)', dsHasBossMod && dsHasDiffMod, 'bossMod=' + dsHasBossMod + ', diffMod=' + dsHasDiffMod + ', maxHp=' + dsAngel.maxHealth);
+              var dsAngelEhp = Number(dsAngel.persistentData.getDouble('kovcheg_diff_ehp_ratio'));
+              check('Boss compatibility & EHP compensation (angel_of_reaping)', dsHasBossMod && dsHasDiffMod && dsAngelEhp > 1.7, 'bossMod=' + dsHasBossMod + ', diffMod=' + dsHasDiffMod + ', maxHp=' + dsAngel.maxHealth + ', ehpRatio=' + dsAngelEhp.toFixed(3));
+
+              // 7. Не-Enemy боссы (alexscaves:hullbreaker)
+              var dsHull = spawnAt('alexscaves:hullbreaker', 20, 80, 10);
+              applyDifficultyToEntity(dsHull, dsD250, true);
+              var dsHullEhp = Number(dsHull.persistentData.getDouble('kovcheg_diff_ehp_ratio'));
+              check('Non-Enemy boss scaling (hullbreaker)', dsHull.persistentData.contains('kovcheg_diff_applied') && dsHullEhp > 1.8, 'applied=' + dsHull.persistentData.contains('kovcheg_diff_applied') + ', maxHp=' + dsHull.maxHealth + ', ehpRatio=' + dsHullEhp.toFixed(3));
             } catch (err) {
               console.error('[KovchegDiffTest] EXCEPTION: ' + err);
               ctx.source.sendFailure(Text.of('[KovchegDiffTest] EXCEPTION: ' + err));

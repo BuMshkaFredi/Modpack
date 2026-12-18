@@ -169,3 +169,6 @@
 - **Всего в `pack/mods/`:** `101` мод (`71 both`, `29 client`, `1 server`; `Improved Mobs` + `TenshiLib` заменены на `Epic Siege Mod`, добавлено `11` клиентских визуальных модов из сборки-источника) + `1` шейдерпак (`side = "client"`).
 - **Клиент (`Kovcheg-Quarantine-slice` / `packwiz-installer-bootstrap -s client`):** `100` модов + шейдерпак *Complementary Reimagined `r5.10.1`*.
 - **Выделенный сервер (`server/build_server.py`):** `72` мода (`71 both` + `Simple Backups`). Полная таблица «мод → клиент/сервер» и правила исключения: [stage8-server-pack.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/stage8-server-pack.md).
+
+> [!NOTE]
+> **Известный upstream-нюанс (`BH-20`):** В `Valkyrien Skies 2.4.11` присутствуют нефатальные upstream-ошибки валидации миксинов `MixinVibrationSystemTicker` и `MixinEMFAnimationEntityContext` (не влияют на стабильность клиента и сервера).

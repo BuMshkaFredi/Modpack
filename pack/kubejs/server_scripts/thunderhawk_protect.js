@@ -240,7 +240,10 @@ function shipContainsMarkerBlock(overworld, ship) {
     for (y = minY; y <= maxY; y++) {
       for (z = minZ; z <= maxZ; z++) {
         checks++;
-        if (checks > 20000) return false;
+        if (checks > 100000) {
+          console.warn('[Kovcheg/Thunderhawk] shipContainsMarkerBlock reached 100000 checks limit for ship ' + ship.getId());
+          return false;
+        }
         bid = String(overworld.getBlock(x, y, z).id);
         if (MARKER_HULL_IDS[bid]) return true;
       }
@@ -432,26 +435,7 @@ ServerEvents.commandRegistry(event => {
           ctx.source.sendFailure(Text.of('[Kovcheg/Thunderhawk] test_protect: FAIL (ship not placed yet)'));
           return 0;
         }
-        // Сбрасываем старые тестовые корабли VS2 в зоне обломков для чистоты headless-теста
-        if (overworld && getShipWorld(srv)) {
-          var cleanAssembler = Java.loadClass('org.valkyrienskies.mod.common.assembly.ShipAssembler');
-          var cleanIt = getShipWorld(srv).getAllShips().iterator();
-          var toDelete = [];
-          var cs = null;
-          var cbox = null;
-          while (cleanIt.hasNext()) {
-            cs = cleanIt.next();
-            if (!cs) continue;
-            cbox = worldAABBToBox(cs.getWorldAABB(), box.baseY);
-            if (cbox && boxesIntersect(box, cbox)) {
-              toDelete.push(cs);
-            }
-          }
-          var di = 0;
-          for (di = 0; di < toDelete.length; di++) {
-            cleanAssembler.INSTANCE.deleteShip(overworld, toDelete[di], true, true);
-          }
-        }
+        // Проверяем только отсутствие постороннего активного корабля; ничего чужого не удаляем
         setActiveShipId(srv, '');
         saveGroundProtectBox(srv, {
           minX: THUNDERHAWK_PROTECT_CFG.originX - THUNDERHAWK_PROTECT_CFG.margin,
@@ -536,54 +520,66 @@ ServerEvents.commandRegistry(event => {
           }
         }
 
-        // Реальный headless-тест сборки корабля VS2
+        // Реальный headless-тест сборки корабля VS2 на свободной высоте baseY+25
         var shipTestInfo = 'skipped';
         if (overworld && getShipWorld(srv)) {
           var VSAssembler = Java.loadClass('org.valkyrienskies.mod.common.assembly.ShipAssembler');
           var HashSet = Java.loadClass('java.util.HashSet');
-          var testY = box.baseY + 10;
+          var testY = box.baseY + 25;
+          saveGroundProtectBox(srv, {
+            minX: box.minX,
+            maxX: box.maxX,
+            minY: box.minY,
+            maxY: testY + 2,
+            minZ: box.minZ,
+            maxZ: box.maxZ,
+            baseY: box.baseY
+          });
           srv.runCommandSilent('execute in minecraft:overworld run setblock 315 ' + testY + ' 240 alexscaves:scrap_metal');
           srv.runCommandSilent('execute in minecraft:overworld run setblock 316 ' + testY + ' 240 alexscaves:scrap_metal');
           var blockSet = new HashSet();
           blockSet.add(new BlockPos(315, testY, 240));
           blockSet.add(new BlockPos(316, testY, 240));
           var testShip = VSAssembler.assembleToShip(overworld, blockSet, 1.0);
-          syncThunderhawkShipTracking(srv, overworld);
+          if (!testShip) {
+            checks.push(['ship_assembled', false]);
+          } else {
+            try {
+              syncThunderhawkShipTracking(srv, overworld);
+              var boundId = getActiveShipId(srv);
+              var sa = testShip.getShipAABB();
+              var sx = sa ? Math.floor(Number(sa.minX())) : 0;
+              var sy = sa ? Math.floor(Number(sa.minY())) : 0;
+              var sz = sa ? Math.floor(Number(sa.minZ())) : 0;
+              var swa = testShip.getWorldAABB();
 
-          var boundId = getActiveShipId(srv);
-          var sa = testShip.getShipAABB();
-          var sx = Math.floor(Number(sa.minX()));
-          var sy = Math.floor(Number(sa.minY()));
-          var sz = Math.floor(Number(sa.minZ()));
-          var swa = testShip.getWorldAABB();
-
-          checks.push(['ship_bound', boundId === String(testShip.getId())]);
-          checks.push(['ship_hull_protected', shouldCancelBreak(srv, 'minecraft:overworld', false, 'alexscaves:scrap_metal', sx, sy, sz) === true]);
-          checks.push(['ship_door_protected', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:iron_door', sx, sy, sz) === true]);
-          checks.push(['ship_button_protected', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:dark_oak_button', sx, sy, sz) === true]);
-          checks.push(['ship_ladder_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:ladder', sx, sy, sz) === false]);
-          checks.push(['ship_helm_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'vs_eureka:oak_ship_helm', sx, sy, sz) === false]);
-          checks.push(['ship_chest_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:chest', sx, sy, sz) === false]);
-          checks.push(['ship_custom_block_allowed', shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:oak_planks', sx, sy, sz) === false]);
-          checks.push(['old_ground_released', shouldCancelBreak(srv, 'minecraft:overworld', false, 'thermal:lead_block', 320, box.baseY + 2, 240) === false]);
-          checks.push(['ship_explosion_blocked', shouldCancelExplosion(srv, 'minecraft:overworld', 4, Number(swa.minX()), Number(swa.minY()), Number(swa.minZ())) === true]);
-
-          VSAssembler.INSTANCE.deleteShip(overworld, testShip, true, true);
-          syncThunderhawkShipTracking(srv, overworld);
-          checks.push(['ship_disassemble_detected', getActiveShipId(srv) === '']);
-
-          // Восстанавливаем исходный наземный bbox после теста
-          setActiveShipId(srv, '');
-          saveGroundProtectBox(srv, {
-            minX: THUNDERHAWK_PROTECT_CFG.originX - THUNDERHAWK_PROTECT_CFG.margin,
-            maxX: THUNDERHAWK_PROTECT_CFG.originX + THUNDERHAWK_PROTECT_CFG.sizeX - 1 + THUNDERHAWK_PROTECT_CFG.margin,
-            minY: box.baseY - THUNDERHAWK_PROTECT_CFG.margin,
-            maxY: box.baseY + THUNDERHAWK_PROTECT_CFG.sizeY + THUNDERHAWK_PROTECT_CFG.margin,
-            minZ: THUNDERHAWK_PROTECT_CFG.originZ - THUNDERHAWK_PROTECT_CFG.margin,
-            maxZ: THUNDERHAWK_PROTECT_CFG.originZ + THUNDERHAWK_PROTECT_CFG.sizeZ - 1 + THUNDERHAWK_PROTECT_CFG.margin,
-            baseY: box.baseY
-          });
-          shipTestInfo = 'ship_id=' + testShip.getId() + ' shipyard=(' + sx + ',' + sy + ',' + sz + ')';
+              checks.push(['ship_bound', boundId === String(testShip.getId())]);
+              checks.push(['ship_hull_protected', sa !== null && shouldCancelBreak(srv, 'minecraft:overworld', false, 'alexscaves:scrap_metal', sx, sy, sz) === true]);
+              checks.push(['ship_door_protected', sa !== null && shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:iron_door', sx, sy, sz) === true]);
+              checks.push(['ship_button_protected', sa !== null && shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:dark_oak_button', sx, sy, sz) === true]);
+              checks.push(['ship_ladder_allowed', sa !== null && shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:ladder', sx, sy, sz) === false]);
+              checks.push(['ship_helm_allowed', sa !== null && shouldCancelBreak(srv, 'minecraft:overworld', false, 'vs_eureka:oak_ship_helm', sx, sy, sz) === false]);
+              checks.push(['ship_chest_allowed', sa !== null && shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:chest', sx, sy, sz) === false]);
+              checks.push(['ship_custom_block_allowed', sa !== null && shouldCancelBreak(srv, 'minecraft:overworld', false, 'minecraft:oak_planks', sx, sy, sz) === false]);
+              checks.push(['old_ground_released', shouldCancelBreak(srv, 'minecraft:overworld', false, 'thermal:lead_block', 320, box.baseY + 2, 240) === false]);
+              checks.push(['ship_explosion_blocked', shouldCancelExplosion(srv, 'minecraft:overworld', 4, Number(swa.minX()), Number(swa.minY()), Number(swa.minZ())) === true]);
+              shipTestInfo = 'ship_id=' + testShip.getId() + ' shipyard=(' + sx + ',' + sy + ',' + sz + ')';
+            } finally {
+              VSAssembler.INSTANCE.deleteShip(overworld, testShip, true, true);
+              syncThunderhawkShipTracking(srv, overworld);
+              checks.push(['ship_disassemble_detected', getActiveShipId(srv) === '']);
+              setActiveShipId(srv, '');
+              saveGroundProtectBox(srv, {
+                minX: THUNDERHAWK_PROTECT_CFG.originX - THUNDERHAWK_PROTECT_CFG.margin,
+                maxX: THUNDERHAWK_PROTECT_CFG.originX + THUNDERHAWK_PROTECT_CFG.sizeX - 1 + THUNDERHAWK_PROTECT_CFG.margin,
+                minY: box.baseY - THUNDERHAWK_PROTECT_CFG.margin,
+                maxY: box.baseY + THUNDERHAWK_PROTECT_CFG.sizeY + THUNDERHAWK_PROTECT_CFG.margin,
+                minZ: THUNDERHAWK_PROTECT_CFG.originZ - THUNDERHAWK_PROTECT_CFG.margin,
+                maxZ: THUNDERHAWK_PROTECT_CFG.originZ + THUNDERHAWK_PROTECT_CFG.sizeZ - 1 + THUNDERHAWK_PROTECT_CFG.margin,
+                baseY: box.baseY
+              });
+            }
+          }
         }
 
         var failed = checks.filter(c => !c[1]).map(c => c[0]);

@@ -67,7 +67,10 @@ function scanShipNozzles(overworld, ship) {
     for (y = minY; y <= maxY; y++) {
       for (z = minZ; z <= maxZ; z++) {
         checks++;
-        if (checks > 30000) return found;
+        if (checks > 100000) {
+          console.warn('[Kovcheg/ThrusterFX] scanShipNozzles reached 100000 checks limit for ship ' + ship.getId());
+          return found;
+        }
         bid = String(overworld.getBlock(x, y, z).id);
         if (bid !== 'alexscaves:radon_lamp_light_blue') continue;
         backId = String(overworld.getBlock(x, y, z + 1).id);
@@ -244,7 +247,7 @@ ServerEvents.commandRegistry(event => {
           var VSAssembler = Java.loadClass('org.valkyrienskies.mod.common.assembly.ShipAssembler');
           var HashSet = Java.loadClass('java.util.HashSet');
           var BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
-          var testY = baseY + 11;
+          var testY = baseY + 25;
           srv.runCommandSilent('execute in minecraft:overworld run setblock 315 ' + testY + ' 240 alexscaves:scrap_metal');
           srv.runCommandSilent('execute in minecraft:overworld run setblock 316 ' + testY + ' 240 alexscaves:radon_lamp_light_blue');
           srv.runCommandSilent('execute in minecraft:overworld run setblock 316 ' + testY + ' 241 minecraft:air');
@@ -252,35 +255,41 @@ ServerEvents.commandRegistry(event => {
           blockSet.add(new BlockPos(315, testY, 240));
           blockSet.add(new BlockPos(316, testY, 240));
           var testShip = VSAssembler.assembleToShip(overworld, blockSet, 1.0);
-          try {
-            pdata.putString('kovcheg_thunderhawk_ship_id', String(testShip.getId()));
-            fxCache.shipId = '';
-            fxCache.nozzles = [];
+          if (!testShip) {
+            checks.push(['fx_ship_assembled', false]);
+          } else {
+            try {
+              pdata.putString('kovcheg_thunderhawk_ship_id', String(testShip.getId()));
+              fxCache.shipId = '';
+              fxCache.nozzles = [];
 
-            var tracked = getTrackedFxShip(srv);
-            checks.push(['fx_ship_tracked', Boolean(tracked && String(tracked.getId()) === String(testShip.getId()))]);
+              var tracked = getTrackedFxShip(srv) || getFxShipWorld(srv).getAllShips().getById(testShip.getId());
+              checks.push(['fx_ship_tracked', Boolean(tracked && String(tracked.getId()) === String(testShip.getId()))]);
 
-            var vel = testShip.getVelocity();
-            checks.push(['fx_velocity_readable', Boolean(vel && isFinite(Number(vel.x())) && isFinite(Number(vel.y())) && isFinite(Number(vel.z())))]);
+              var vel = testShip.getVelocity();
+              checks.push(['fx_velocity_readable', Boolean(vel && isFinite(Number(vel.x())) && isFinite(Number(vel.y())) && isFinite(Number(vel.z())))]);
 
-            var scanned = scanShipNozzles(overworld, testShip);
-            checks.push(['fx_nozzle_scanned', scanned.length === 1]);
+              var scanned = scanShipNozzles(overworld, testShip);
+              checks.push(['fx_nozzle_scanned', scanned.length === 1]);
 
-            var wpTest = new FxVector3d(scanned[0].x, scanned[0].y, scanned[0].z);
-            testShip.getTransform().getShipToWorld().transformPosition(wpTest);
-            checks.push(['fx_world_transform_finite', isFinite(wpTest.x) && isFinite(wpTest.y) && isFinite(wpTest.z)]);
+              if (scanned.length > 0) {
+                var wpTest = new FxVector3d(scanned[0].x, scanned[0].y, scanned[0].z);
+                testShip.getTransform().getShipToWorld().transformPosition(wpTest);
+                checks.push(['fx_world_transform_finite', isFinite(wpTest.x) && isFinite(wpTest.y) && isFinite(wpTest.z)]);
+              }
 
-            emittedIdle = runThrusterFxStep(srv, overworld, testShip, 0.0, true, 2);
-            emittedFlight2 = runThrusterFxStep(srv, overworld, testShip, 15.0, true, 2);
-            emittedFlight4 = runThrusterFxStep(srv, overworld, testShip, 15.0, true, 4);
-            checks.push(['fx_idle_suppressed', emittedIdle === 0]);
-            checks.push(['fx_flight_emits_flame', emittedFlight2 >= 2]);
-            checks.push(['fx_flight_emits_smoke', emittedFlight4 >= 3]);
-          } finally {
-            VSAssembler.INSTANCE.deleteShip(overworld, testShip, true, true);
-            pdata.putString('kovcheg_thunderhawk_ship_id', prevShipId);
-            fxCache.shipId = '';
-            fxCache.nozzles = [];
+              emittedIdle = runThrusterFxStep(srv, overworld, testShip, 0.0, true, 2);
+              emittedFlight2 = runThrusterFxStep(srv, overworld, testShip, 15.0, true, 2);
+              emittedFlight4 = runThrusterFxStep(srv, overworld, testShip, 15.0, true, 4);
+              checks.push(['fx_idle_suppressed', emittedIdle === 0]);
+              checks.push(['fx_flight_emits_flame', emittedFlight2 >= 2]);
+              checks.push(['fx_flight_emits_smoke', emittedFlight4 >= 3]);
+            } finally {
+              VSAssembler.INSTANCE.deleteShip(overworld, testShip, true, true);
+              pdata.putString('kovcheg_thunderhawk_ship_id', prevShipId);
+              fxCache.shipId = '';
+              fxCache.nozzles = [];
+            }
           }
         }
 

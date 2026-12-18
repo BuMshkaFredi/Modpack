@@ -388,3 +388,6 @@ python tools/thunderhawk/build_thunderhawk_v5.py
   - `kovcheg_ship respawn` → `respawn=true`, `kovcheg_ship info` → `chest1=6`, `chest2=7`.
   - `kovcheg_ship_protect_test` → **`PASS checks=42/42`**.
   - `kovcheg_ship_thruster_test` → **`PASS checks=13/13 emitted_idle=0 emitted_flight2=2 emitted_flight4=3`** (проверены все `6` сопел в мире, сборка тестового корабля через `ShipAssembler`, чтение `ship.getVelocity()`, `shipToWorld.transformPosition`, подавление на `speed=0` и спавн пламени/дыма при симулированной скорости `15.0` бл/с). Живая визуальная проверка шлейфа в клиенте во время пилотирования выполняется в игре.
+
+> [!NOTE]
+> **Облегчение `thermal:lead_block` (`BH-29`, `2026-12-19`):** в [kovcheg_lead.json](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/data/kovcheg/vs_mass/kovcheg_lead.json) масса `thermal:lead_block` снижена с `11 350` до `1 500` кг (подтверждено в VS2: `mass = 1500.0`). Общая масса Thunderhawk `v6b` с узлами снизилась с `2 492 945` до **`~976 045` кг**, а запас подъёма на `4` баллонах вырос до **`+1 523 955` кг**.

@@ -52,7 +52,7 @@ ServerEvents.recipes(event => {
     { tag: 'forge:dusts/sulfur', count: 4 }
   ], 7200);
 
-  smelterAmmo('tacz:762x39', 48, [
+  smelterAmmo('tacz:762x39', 40, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 6 },
     { tag: 'forge:dusts/sulfur', count: 4 }
@@ -101,4 +101,65 @@ ServerEvents.recipes(event => {
     { tag: 'forge:ingots/lead', count: 8 },
     { tag: 'forge:dusts/sulfur', count: 8 }
   ], 16000);
+
+  // Редкие и специализированные калибры (4.0x от ручного крафта, <= 3 входа)
+  smelterAmmo('tacz:22wmr', 64, [
+    { tag: 'forge:ingots/copper', count: 10 },
+    { tag: 'forge:ingots/lead', count: 3 },
+    { tag: 'forge:dusts/sulfur', count: 2 }
+  ], 5600);
+
+  smelterAmmo('tacz:300blk', 40, [
+    { tag: 'forge:ingots/copper', count: 16 },
+    { tag: 'forge:ingots/lead', count: 6 },
+    { tag: 'forge:dusts/sulfur', count: 4 }
+  ], 7200);
+
+  smelterAmmo('tacz:30_06', 32, [
+    { tag: 'forge:ingots/copper', count: 16 },
+    { tag: 'forge:ingots/lead', count: 8 },
+    { tag: 'forge:dusts/sulfur', count: 6 }
+  ], 8800);
+
+  smelterAmmo('tacz:357mag', 40, [
+    { tag: 'forge:ingots/copper', count: 12 },
+    { tag: 'forge:ingots/lead', count: 4 },
+    { tag: 'forge:dusts/sulfur', count: 3 }
+  ], 6400);
+
+  smelterAmmo('tacz:45_70', 32, [
+    { tag: 'forge:ingots/copper', count: 14 },
+    { tag: 'forge:ingots/lead', count: 6 },
+    { tag: 'forge:dusts/sulfur', count: 4 }
+  ], 7600);
+
+  smelterAmmo('tacz:46x30', 48, [
+    { tag: 'forge:ingots/copper', count: 14 },
+    { tag: 'forge:ingots/lead', count: 4 },
+    { tag: 'forge:dusts/sulfur', count: 3 }
+  ], 6800);
+
+  smelterAmmo('tacz:500mag', 32, [
+    { tag: 'forge:ingots/copper', count: 14 },
+    { tag: 'forge:ingots/lead', count: 6 },
+    { tag: 'forge:dusts/sulfur', count: 4 }
+  ], 7600);
+
+  smelterAmmo('tacz:50ae', 32, [
+    { tag: 'forge:ingots/copper', count: 14 },
+    { tag: 'forge:ingots/lead', count: 6 },
+    { tag: 'forge:dusts/sulfur', count: 4 }
+  ], 7600);
+
+  smelterAmmo('tacz:58x42', 48, [
+    { tag: 'forge:ingots/copper', count: 16 },
+    { tag: 'forge:ingots/lead', count: 6 },
+    { tag: 'forge:dusts/sulfur', count: 4 }
+  ], 7200);
+
+  smelterAmmo('tacz:792x57', 32, [
+    { tag: 'forge:ingots/copper', count: 16 },
+    { tag: 'forge:ingots/lead', count: 8 },
+    { tag: 'forge:dusts/sulfur', count: 6 }
+  ], 8800);
 });

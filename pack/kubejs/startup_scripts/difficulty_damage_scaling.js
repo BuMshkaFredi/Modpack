@@ -8,6 +8,14 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', ev
   var victim = event.entity;
   if (!victim || !victim.level || victim.level.isClientSide()) return;
 
+  // Компенсация EHP для боссов, чей теоретический HP превышает ванильный кап 1024.0
+  if (!victim.player && victim.persistentData && victim.persistentData.contains('kovcheg_diff_ehp_ratio')) {
+    var ehpRatio = Number(victim.persistentData.getDouble('kovcheg_diff_ehp_ratio'));
+    if (ehpRatio > 1.01) {
+      event.setAmount(event.getAmount() / ehpRatio);
+    }
+  }
+
   var source = event.source;
   if (!source) return;
 
