@@ -77,6 +77,14 @@ file = "defaultconfigs/securitycraft-server.toml"
 hash = "91a9c142a5a77de6319f04df39d5f970c55a3f584ef8790902d275009168dece"
 
 [[files]]
+file = "kubejs/data/kovcheg/structures/thunderhawk_v3a.nbt"
+hash = "7fb3279d91aa2392b30b2fae009dd587f36648399505a8de970e972fa346cee3"
+
+[[files]]
+file = "kubejs/data/kovcheg/structures/thunderhawk_v3b.nbt"
+hash = "8d4cbfe900e8c047bce33ef87cf9332a06b62d210e545853e245c30648a9ad58"
+
+[[files]]
 file = "kubejs/data/kovcheg/structures/thunderhawk_wreck.nbt"
 hash = "a088df4049068ab4929797322c4436fde02de06fd4644bdcb3923c8cf384b9c0"
 

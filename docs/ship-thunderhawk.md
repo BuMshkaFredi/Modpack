@@ -96,3 +96,37 @@ python server/refresh_pack_index.py
 ```powershell
 python server/build_server.py --target tools/stage8-server --cache-dir tools/PrismLauncher/instances/Kovcheg-Quarantine-slice/.minecraft/mods
 ```
+
+---
+
+## 6. Варианты экстерьера v3 (на выбор владельца)
+
+Рядом с активной структурой по умолчанию (`kovcheg:thunderhawk_wreck`, v2) добавлены **2 альтернативных варианта экстерьера** с модовыми блоками и тем же интерьером v2 (генератор: [tools/thunderhawk/build_thunderhawk_v3.py](../tools/thunderhawk/build_thunderhawk_v3.py)):
+
+| Вариант | ID структуры | Габариты (`X×Y×Z`) | Блоков | Состояний | Модовые блоки | Характер дизайна |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| **v2 (текущий)** | `kovcheg:thunderhawk_wreck` | `19 × 9 × 22` | `698` | `71` | только ваниль | Компактный, сбалансированный |
+| **v3a («Имперский штурмовик»)** | `kovcheg:thunderhawk_v3a` | `21 × 10 × 25` | `855` | `67` | `thermal:*`, `refinedstorage:*`, `alexscaves:*` (`19` ID) | Контрастная броня (шлак/инвар/бронза/RS), жёлтые полосы, крупный горб с 3 стволами, оранжевые сопла `radon_lamp_orange` |
+| **v3b («Ночной охотник»)** | `kovcheg:thunderhawk_v3b` | `21 × 10 × 25` | `853` | `65` | `deeperdarker:*`, `alexscaves:*`, `aquamirae:*`, `thermal:*` (`27` ID) | Тёмный обтекаемый корпус (`gloomslate`/`abyssmarine`/`galena`), вытянутый хищный нос, бирюзовое свечение (`radon_lamp_cyan`, `sculk_gleam`, `luminescent_lamp`), минимум «коробочности» |
+
+### Гарантии качества v3
+- **Связность 100%:** в `build_thunderhawk_v3.py` встроен 6-соседний BFS flood-fill от пола + проверка опор для всех декоративных блоков (`*_wall_sign`, `*_button`, `*_pressure_plate`, `lever`, `campfire`, `anvil`, `lantern`, `end_rod`, `lightning_rod`, `chain`, `*_trapdoor`) — **0 парящих блоков**.
+- **Безопасность VS2/Eureka:** оба варианта проверены на существование модовых ID в JAR-ах и отсутствие блоков из `#vs_eureka:assemble_blacklist`, `securitycraft:*`, `tacz_turrets:*`.
+- **Примечание по балансу (`v3a`):** блоки `thermal:signalum_block` (1 шт.) и `thermal:enderium_block` (1 шт.) использованы как единичные акценты (при желании для строгого баланса Главы 2 их можно заменить на `bronze_block`/`invar_block`).
+
+### Как посмотреть v3a и v3b в игре
+1. Перегенерировать `.nbt` (при необходимости):
+
+```powershell
+python tools/thunderhawk/build_thunderhawk_v3.py
+```
+
+2. Разместить в мире для осмотра (в чат / консоль сервера с правами OP):
+
+```text
+/place template kovcheg:thunderhawk_v3a ~ ~ ~
+```
+
+```text
+/place template kovcheg:thunderhawk_v3b ~ ~ ~
+```
