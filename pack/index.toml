@@ -14,27 +14,27 @@ hash = "c8aaec62d634cc777e004b41d4d58f4c8ad35ef7f34d34e9c4e8aafbbf950e20"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/00_quarantine_protocol.snbt"
-hash = "437f0db0e5e908dfd88903e31c5e9bf6c45ee21d8cc9eec147ab0b00526917e8"
+hash = "492e41672eb2cda8b399ee5924d0adbb03f800e3e8f49af5d7918e47c5dee9e7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_quarantine_foundation.snbt"
-hash = "be91e38c84cef060db68142f466ac48531d7b904d90fb90f6389604b9f6576e4"
+hash = "7848436b5c25cdadce119a6066f61b6f379b7edda8a86c24a88b67b0e84b2ac2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_fortress_and_airship.snbt"
-hash = "eadc0d657bc84c3b5284d8fa17548ff28d2e9885832751ca3a2acbda933dc714"
+hash = "7c61af9757fcf1636551c879c3aeb6cc2baa4f959c10829f4de19b6a02188cdc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_escalation_and_otherside.snbt"
-hash = "ff2ca1ae41bdf96bc378e51e1f198b42ec7596cd9dba7d4d66acdb42040bc311"
+hash = "2db8df5d027425e8c668af6f43637d5cd6a112ea899a916e959f214abc8c180d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_total_war.snbt"
-hash = "1dd3b19e98a802c56c25bd2ee75aebf640b2d2a342acdb610bbaa7ba8175f3f5"
+hash = "7cd3297b5e0ac250050e6b2b3b2627cb33e079eb5ff4a75160556719dc74289c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_gravemind_finale.snbt"
-hash = "7bbd9ba9aab1aee4c3ba9d4dc0a437b73504e36758522e750b32ddd0ac771a6b"
+hash = "34a89f07ac77d1a3edb191f8475f10b70064a3af2f0242d99fe0002c92fd20ca"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
