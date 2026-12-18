@@ -233,17 +233,24 @@ python tools/thunderhawk/build_thunderhawk_v5.py
 
 В [build_thunderhawk_v6.py](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/tools/thunderhawk/build_thunderhawk_v6.py) добавлена автоматическая проверка `check_no_valuable_blocks_v6b`: гарантировано `0` блоков с `netherite`, `iron_block`, `gold`, `diamond`, `emerald`, `enderium`, `signalum`, `lumium`, `invar`, `silver`, `electrum`, `bronze`, `brass`.
 
-### Защита обломков в мире (`thunderhawk_protect.js` + `thunderhawk_piston_protect.js`)
+### Защита обломков и собранного корабля VS2 (`thunderhawk_protect.js` + `thunderhawk_piston_protect.js`)
 
-- **Ломание блоков ([thunderhawk_protect.js](../pack/kubejs/server_scripts/thunderhawk_protect.js)):** `BlockEvents.broken` в `minecraft:overworld` внутри bounding box обломков (`X=309..331`, `Y=baseY-1..baseY+11`, `Z=227..253`) отменяется для выживания с сообщением `«Борт «Ковчег-07» не поддаётся — восстановите его через штурвал Eureka!»`.
-- **Исключения:** `minecraft:chest`, `minecraft:trapped_chest`, `minecraft:barrel` можно открывать и ломать для сбора лута; креатив не блокируется.
-- **Взрывы:** `LevelEvents.beforeExplosion` отменяет взрывы в зоне обломков (с учётом радиуса взрыва).
-- **Поршни ([thunderhawk_piston_protect.js](../pack/kubejs/startup_scripts/thunderhawk_piston_protect.js)):** `ForgeEvents.onEvent('net.minecraftforge.event.level.PistonEvent$Pre', ...)` отменяет сдвиг блоков в защищённой зоне.
-- **Совместимость с VS2/Eureka:** установка блоков (`BlockEvents.placed`, штурвал/двигатель/баллоны) не блокируется; после сборки корабля и перелёта со старых координат защита не мешает.
+По анализу байткода **Valkyrien Skies 2.4.11** и **Eureka 1.6.4**:
+1. **`BlockEvents.broken` (`Forge BlockEvent.BreakEvent`):** для собранного корабля `BlockPos` приходит в **shipyard (ship-space)** координатах (область `ChunkClaim`, например `(-28661761, 128, 12290047)` в том же `ServerLevel`), а не в мировых координатах.
+2. **`LevelEvents.beforeExplosion` (`ExplosionEvent.Start`) и `LevelEvents.afterExplosion` (`ExplosionEvent.Detonate`):** первоначальный взрыв приходит в **мировых координатах**, а `MixinExplosion#afterExplode` дополнительно проецирует его в **ship-space** без повторного `beforeExplosion`, передавая в `afterExplosion` `affectedBlocks` уже в ship-space.
+3. **Поршни (`PistonEvent$Pre`):** приходят в **ship-space**, если поршень стоит на корабле, и в **world-space**, если на земле.
+4. **Сборка/разборка Eureka (`ShipAssembler.collectBlocks` / `unfillShip`):** копируют блоки напрямую и не вызывают `BlockEvent.BreakEvent`, поэтому защита не мешает сборке и расщеплению.
 
-### Проверка (`tools/server-smoke-thunderhawk-v6b-final.log`)
+Как устроена двухуровневая защита ([thunderhawk_protect.js](../pack/kubejs/server_scripts/thunderhawk_protect.js), [thunderhawk_piston_protect.js](../pack/kubejs/startup_scripts/thunderhawk_piston_protect.js)):
+- **Режим обломков на земле (`ground`):** защищены блоки корпуса `v6b` (`PROTECTED_HULL_IDS`) внутри актуального мирового bbox (`X=309..331`, `Y=baseY-1..baseY+11`, `Z=227..253`).
+- **Режим собранного корабля (`ship(id)`):** `ServerEvents.tick` (раз в 20 тиков) и `BlockEvents.broken` отслеживают появление корабля VS2 (`server.getShipObjectWorld().getAllShips()`), пересекающего наземный bbox и содержащего маркерные блоки корпуса (`scrap_metal`, `scrap_metal_plate`, `lead_block`, `rivets/iron_block`), и привязывают защиту к его `ship.id`. Пока корабль собран (в полёте или при посадке в другом месте), защищаются блоки `PROTECTED_HULL_IDS` внутри `ship.getChunkClaim()` (shipyard) и взрывы в `ship.getWorldAABB()` / `shipyard` (`beforeExplosion` + `afterExplosion`), а старая земля освобождается.
+- **При разборке (`Disassemble`):** когда `ship.id` исчезает из `getAllShips()`, наземный bbox автоматически переносится на последний кэшированный `worldAABB` корабля (`kovcheg_thunderhawk_last_*`), чтобы обломки оставались защищёнными и на новом месте.
+- **Что не блокируется:** открытие и ломание `minecraft:chest`, `trapped_chest`, `barrel`; установка и снятие любых блоков `vs_eureka:*` (штурвал, двигатель, баллоны) и любых *сторонних* блоков игроков (кровати, верстаки, факелы и т.п.); режим креатива.
 
-- `kovcheg_ship info`: `template=kovcheg:thunderhawk_wreck(v6b) placed=true center=(320, 63, 240) origin=(310, 63, 228) chest1=minecraft:chest(items=6) chest2=minecraft:chest(items=7)`.
-- `kovcheg_ship_protect_test`: `PASS checks=7/7 netherite=0 iron_block=0 box=[309..331,62..74,227..253]`.
+### Проверка (`tools/server-smoke-thunderhawk-vs2-protect.log`)
+
+- `kovcheg_ship info`: `template=kovcheg:thunderhawk_wreck(v6b) placed=true protect_mode=ground center=(320, 63, 240) origin=(310, 63, 228) chest1=minecraft:chest(items=6) chest2=minecraft:chest(items=7)`.
+- `kovcheg_ship_protect_test`: **`PASS checks=17/17 netherite=0 iron_block=0 ship_id=87 shipyard=(-28661761,128,12290047)`** — в headless-тесте реально собран тестовый корабль через `ShipAssembler.assembleToShip`, подтверждена привязка `ship_id`, защита корпуса в shipyard, разрешение `vs_eureka:*`, сундуков и сторонних блоков, освобождение старой земли, блокировка взрыва по `worldAABB` и возврат в `ground`-режим после удаления/разборки корабля.
 - Реальный тест взрыва (`summon minecraft:tnt 320 66 240 {Fuse:5}` с `forceload`): `Cancelled explosion at (320.5, 65.5, 240.5), size=4`.
 - Логи KubeJS (`client.log`, `server.log`, `startup.log`): `0` ошибок.
+- *Не проверялось headless:* живой клик игрока в GUI штурвала Eureka в клиенте и длительный полёт на 1000+ блоков с последующей посадкой и `Disassemble` (поведение при `Disassemble` проверено через `deleteShip` и смену режима трекинга).

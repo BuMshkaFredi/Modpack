@@ -94,6 +94,19 @@ function placeThunderhawkWreck(server) {
   pdata.putInt(THUNDERHAWK_CFG.xKey, THUNDERHAWK_CFG.centerX);
   pdata.putInt(THUNDERHAWK_CFG.yKey, baseY);
   pdata.putInt(THUNDERHAWK_CFG.zKey, THUNDERHAWK_CFG.centerZ);
+  pdata.putString('kovcheg_thunderhawk_ship_id', '');
+  pdata.putInt('kovcheg_thunderhawk_box_minx', ox - 1);
+  pdata.putInt('kovcheg_thunderhawk_box_maxx', maxX + 1);
+  pdata.putInt('kovcheg_thunderhawk_box_miny', baseY - 1);
+  pdata.putInt('kovcheg_thunderhawk_box_maxy', baseY + THUNDERHAWK_CFG.sizeY + 1);
+  pdata.putInt('kovcheg_thunderhawk_box_minz', oz - 1);
+  pdata.putInt('kovcheg_thunderhawk_box_maxz', maxZ + 1);
+  pdata.remove('kovcheg_thunderhawk_last_minx');
+  pdata.remove('kovcheg_thunderhawk_last_maxx');
+  pdata.remove('kovcheg_thunderhawk_last_miny');
+  pdata.remove('kovcheg_thunderhawk_last_maxy');
+  pdata.remove('kovcheg_thunderhawk_last_minz');
+  pdata.remove('kovcheg_thunderhawk_last_maxz');
 
   console.info(`[Kovcheg/Thunderhawk] Placed ${THUNDERHAWK_CFG.templateId} (${THUNDERHAWK_CFG.versionTag}) at origin=(${ox}, ${baseY}, ${oz}), center=(${THUNDERHAWK_CFG.centerX}, ${baseY}, ${THUNDERHAWK_CFG.centerZ})`);
   return true;
@@ -134,8 +147,10 @@ ServerEvents.commandRegistry(event => {
             c1Info = c1 ? `${c1.id}(items=${c1.inventory ? c1.inventory.allItems.size() : '?'})` : 'null';
             c2Info = c2 ? `${c2.id}(items=${c2.inventory ? c2.inventory.allItems.size() : '?'})` : 'null';
           }
+          const activeShipId = pdata.contains('kovcheg_thunderhawk_ship_id') ? String(pdata.getString('kovcheg_thunderhawk_ship_id') || '') : '';
+          const protectMode = activeShipId ? `ship(${activeShipId})` : 'ground';
           ctx.source.sendSuccess(
-            Text.of(`[Kovcheg/Thunderhawk] template=${THUNDERHAWK_CFG.templateId}(${THUNDERHAWK_CFG.versionTag}) placed=${placed} center=(${THUNDERHAWK_CFG.centerX}, ${baseY}, ${THUNDERHAWK_CFG.centerZ}) origin=(${THUNDERHAWK_CFG.originX}, ${baseY}, ${THUNDERHAWK_CFG.originZ}) chest1=${c1Info} chest2=${c2Info}`),
+            Text.of(`[Kovcheg/Thunderhawk] template=${THUNDERHAWK_CFG.templateId}(${THUNDERHAWK_CFG.versionTag}) placed=${placed} protect_mode=${protectMode} center=(${THUNDERHAWK_CFG.centerX}, ${baseY}, ${THUNDERHAWK_CFG.centerZ}) origin=(${THUNDERHAWK_CFG.originX}, ${baseY}, ${THUNDERHAWK_CFG.originZ}) chest1=${c1Info} chest2=${c2Info}`),
             false
           );
           return 1;
