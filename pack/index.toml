@@ -78,7 +78,7 @@ hash = "91a9c142a5a77de6319f04df39d5f970c55a3f584ef8790902d275009168dece"
 
 [[files]]
 file = "defaultconfigs/valkyrienskies/vs_eureka.toml"
-hash = "c750fe91a0d6bf849aa30bf40a9ac9c0dde7e632b31ff03c8732a8de56a0c019"
+hash = "68f9df4d45c844636a4ee41645148e486c9a1b06d17058926e614ad0359beb5d"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/item/apex_catalyst_t5.json"

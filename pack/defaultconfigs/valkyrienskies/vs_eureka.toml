@@ -44,8 +44,8 @@ engineMinCapacity = 2000
 enginePowerAngular = 1.0
 #Turning power per engine when minimal heat
 enginePowerAngularMin = 0.0
-#Movement power per engine when heated fully (tuned for ~10.9 b/s = 39.3 km/h with 1 heated engine on Thunderhawk v6b)
-enginePowerLinear = 40000000.0
+#Movement power per engine when heated fully (tuned for ~21.8 b/s = 78.5 km/h with 1 heated engine on Thunderhawk v6b)
+enginePowerLinear = 80000000.0
 #Movement power per engine with minimal heat
 enginePowerLinearMin = 10000.0
 #Pause fuel consumption and power when block is powered
@@ -54,10 +54,10 @@ engineRedstoneBehaviorPause = false
 floaterBuoyantLift = 2000.0
 #Base mass for linear acceleration in Kg.
 linearBaseMass = 50.0
-#Max unscaled speed in m/s without engines.
-linearBaseSpeed = 3.0
-#How fast a ship will stop and accelerate (tuned for ~5 s ramp-up on 2.49M kg Thunderhawk v6b)
-linearMassScaling = 2.0E-5
+#Max unscaled speed in m/s without engines (2x base cruise speed).
+linearBaseSpeed = 6.0
+#How fast a ship will stop and accelerate (tuned for ~5.2 s smooth ramp-up on 2.49M kg Thunderhawk v6b)
+linearMassScaling = 3.0E-5
 #Max mass for the linear stabilisation, will smooth out before reaching max value.
 linearMaxMass = 10000.0
 #How fast a ship will stop. 1 = fast stop, 0 = slow stop
@@ -74,8 +74,8 @@ maxReverseSpeedFromEngines = 5.0
 maxShipBlocks = 32768
 #The maximum distance from center of mass to one end of the ship considered by the turn speed. At it's default of 16, it ensures that really large ships will turn at the same speed as a ship with a center of mass only 16 blocks away from the farthest point in the ship. That way, large ships do not turn painfully slowly
 maxSizeForTurnSpeedPenalty = 16.0
-#Max speed of a ship with engines (actual max speed varies with engines and mass.)
-maxSpeedFromEngines = 12.0
+#Max speed of a ship with engines (2x speed ceiling ~30.05 b/s = 108.2 km/h)
+maxSpeedFromEngines = 24.0
 #The height where balloons effectiveness is zero on ships without a helm
 passiveBalloonMaxHeight = 400.0
 #The height where balloons starts to loose effectiveness on ships without a helm
@@ -91,9 +91,9 @@ stabilizationSpeed = 10.0
 #How much torque a ship will apply to try and keep level
 stabilizationTorqueConstant = 15.0
 #The maximum linear acceleration at any point on the ship caused by helm torque
-turnAcceleration = 10.0
+turnAcceleration = 12.0
 #The maximum linear velocity at any point on the ship caused by helm torque
-turnSpeed = 3.0
+turnSpeed = 4.0
 #Less stabilization at higher speed.
 unscaledInstability = 0.1
 #Warn admins on join when a Valkyrien Skies version with known Eureka bugs is installed
