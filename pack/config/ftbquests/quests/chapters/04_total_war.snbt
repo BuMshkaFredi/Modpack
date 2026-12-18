@@ -417,6 +417,256 @@
 			x: 6.0d
 			y: 0.0d
 		}
+		{
+			dependencies: [
+				"0000000000000403"
+			]
+			description: [
+				"Скрафтите матрицу Изнанки [T4] — основу для финальной подготовки к Гравиразуму."
+			]
+			icon: "kubejs:otherside_matrix_t4"
+			id: "000000000001008e"
+			rewards: [
+			{
+				count: 32
+				id: "000000000001008f"
+				item: "minecraft:gunpowder"
+				type: "item"
+			}
+			{
+				id: "0000000000010090"
+				type: "xp"
+				xp: 70
+			}
+			]
+			subtitle: "Синтез компонентов высоких тиров"
+			tasks: [
+			{
+				count: 1L
+				id: "0000000000010091"
+				item: "kubejs:otherside_matrix_t4"
+				type: "item"
+			}
+			]
+			title: "Инженер: матрица Изнанки [Тир 4]"
+			x: 0.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000414"
+			]
+			description: [
+				"Соберите радар четвёртого тира для отслеживания узлов Орды в масштабах всего региона."
+			]
+			icon: "kubejs:radar_scanner_t4"
+			id: "0000000000010092"
+			rewards: [
+			{
+				count: 4
+				id: "0000000000010093"
+				item: "minecraft:redstone_block"
+				type: "item"
+			}
+			{
+				id: "0000000000010094"
+				type: "xp"
+				xp: 70
+			}
+			]
+			subtitle: "Максимальная дальность пеленгации"
+			tasks: [
+			{
+				count: 1L
+				id: "0000000000010095"
+				item: "kubejs:radar_scanner_t4"
+				type: "item"
+			}
+			]
+			title: "Инженер: тактический радар [Тир 4]"
+			x: 2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000406"
+			]
+			description: [
+				"Скрафтите Soul Harvester для получения ресурсов чистоты и противодействия ядрам Орды."
+			]
+			icon: "sculkhorde:soul_harvester"
+			id: "0000000000010096"
+			rewards: [
+			{
+				count: 3
+				id: "0000000000010097"
+				item: "sculkhorde:purification_flask"
+				type: "item"
+			}
+			{
+				id: "0000000000010098"
+				type: "xp"
+				xp: 75
+			}
+			]
+			subtitle: "Инструмент извлечения чистых субстанций"
+			tasks: [
+			{
+				count: 1L
+				id: "0000000000010099"
+				item: "sculkhorde:soul_harvester"
+				type: "item"
+			}
+			]
+			title: "Инженер: жнец душ Sculk Horde"
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000416"
+			]
+			description: [
+				"Подготовьте 4 колбы очищения, чтобы сбрасывать заражение прямо во время контратак."
+			]
+			icon: "sculkhorde:purification_flask"
+			id: "000000000001009a"
+			rewards: [
+			{
+				count: 2
+				id: "000000000001009b"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				id: "000000000001009c"
+				type: "xp"
+				xp: 65
+			}
+			]
+			subtitle: "Массовая дезинфекция территории"
+			tasks: [
+			{
+				count: 4L
+				id: "000000000001009d"
+				item: "sculkhorde:purification_flask"
+				type: "item"
+			}
+			]
+			title: "Инженер: колбы очищения периметра"
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000418"
+			]
+			description: [
+				"На сложности HARD Орда разворачивает скалк-гастов. Сбейте 4 таких цели с земли или с борта Thunderhawk."
+			]
+			icon: "minecraft:ghast_tear"
+			id: "000000000001009e"
+			rewards: [
+			{
+				count: 20
+				id: "000000000001009f"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:50bmg" } }
+				type: "item"
+			}
+			{
+				id: "00000000000100a0"
+				type: "xp"
+				xp: 80
+			}
+			]
+			subtitle: "Воздушная оборона против Ghast Deployment"
+			tasks: [
+			{
+				entity: "sculkhorde:sculk_ghast"
+				id: "00000000000100a1"
+				type: "kill"
+				value: 4L
+			}
+			]
+			title: "Боец: сбитие скалк-гастов"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000409"
+			]
+			description: [
+				"Сложность HARD активирует отряды Hit Squad во главе с Angel of Reaping. Выследите и уничтожьте хотя бы одного карателя."
+			]
+			icon: "sculkhorde:eye_of_purity"
+			id: "00000000000100a2"
+			rewards: [
+			{
+				count: 20
+				id: "00000000000100a3"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:338" } }
+				type: "item"
+			}
+			{
+				count: 3
+				id: "00000000000100a4"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				id: "00000000000100a5"
+				type: "xp"
+				xp: 90
+			}
+			]
+			subtitle: "Охота на элитного карателя Hit Squad"
+			tasks: [
+			{
+				entity: "sculkhorde:angel_of_reaping"
+				id: "00000000000100a6"
+				type: "kill"
+				value: 1L
+			}
+			]
+			title: "Боец: ликвидация Ангела Жатвы"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000412"
+			]
+			description: [
+				"На 150-й день любая ошибка стоит жизни. Проверьте целостность укреплений и запас тяжёлых боеприпасов."
+			]
+			icon: "minecraft:wither_skeleton_skull"
+			id: "00000000000100a7"
+			rewards: [
+			{
+				count: 25
+				id: "00000000000100a8"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:50bmg" } }
+				type: "item"
+			}
+			{
+				id: "00000000000100a9"
+				type: "xp"
+				xp: 90
+			}
+			]
+			subtitle: "HP мобов ×3.4, урон ×2.2"
+			tasks: [
+			{
+				id: "00000000000100aa"
+				title: "Выстоять до 150-го дня"
+				type: "checkmark"
+			}
+			]
+			title: "Рубеж: День 150 (тотальная осада)"
+			x: 4.0d
+			y: 4.0d
+		}
 	]
 	title: "Глава 4. Тотальная война"
 }

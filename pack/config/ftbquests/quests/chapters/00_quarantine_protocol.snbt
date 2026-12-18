@@ -148,6 +148,155 @@
 			x: 8.0d
 			y: 0.0d
 		}
+		{
+			dependencies: [
+				"0000000000000011"
+			]
+			description: [
+				"Соберите верстак и железную кирку — без них не добыть материалы для первых стен периметра."
+			]
+			icon: "minecraft:iron_pickaxe"
+			id: "0000000000010011"
+			rewards: [
+			{
+				count: 16
+				id: "0000000000010012"
+				item: "minecraft:coal"
+				type: "item"
+			}
+			{
+				id: "0000000000010013"
+				type: "xp"
+				xp: 15
+			}
+			]
+			subtitle: "Базовый инструмент для окопов и укреплений"
+			tasks: [
+			{
+				count: 1L
+				id: "0000000000010014"
+				item: "minecraft:crafting_table"
+				type: "item"
+			}
+			{
+				count: 1L
+				id: "0000000000010015"
+				item: "minecraft:iron_pickaxe"
+				type: "item"
+			}
+			]
+			title: "Инженер: первичный верстак и кирка"
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"0000000000000013"
+			]
+			description: [
+				"Откройте JEI и найдите кастомные рецепты Ковчега: полевые медблоки, стимуляторы и радары-пеленгаторы."
+			]
+			icon: "kubejs:bio_medkit_t1"
+			id: "0000000000010016"
+			rewards: [
+			{
+				count: 4
+				id: "0000000000010017"
+				item: "minecraft:iron_ingot"
+				type: "item"
+			}
+			{
+				id: "0000000000010018"
+				type: "xp"
+				xp: 15
+			}
+			]
+			subtitle: "Изучите рецепты медблоков и радаров"
+			tasks: [
+			{
+				id: "0000000000010019"
+				title: "Изучить кастомные рецепты в JEI"
+				type: "checkmark"
+			}
+			]
+			title: "Инженер: чертежи KubeJS в JEI"
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"0000000000000013"
+			]
+			description: [
+				"Переживите первые ночи в зоне карантина и уничтожьте 10 зомби, подбирающихся к лагерю."
+			]
+			icon: "minecraft:iron_sword"
+			id: "000000000001001a"
+			rewards: [
+			{
+				count: 20
+				id: "000000000001001b"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }
+				type: "item"
+			}
+			{
+				id: "000000000001001c"
+				type: "xp"
+				xp: 20
+			}
+			]
+			subtitle: "Контроль периметра до прихода Орды"
+			tasks: [
+			{
+				entity: "minecraft:zombie"
+				id: "000000000001001d"
+				type: "kill"
+				value: 10L
+			}
+			]
+			title: "Боец: зачистка первой ночи"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"0000000000000015"
+			]
+			description: [
+				"В зоне действует Epic Siege: зомби могут прорывать мягкие блоки и подниматься по столбам. Делайте каменный фундамент, козырьки и простреливаемые бойницы."
+			]
+			icon: "minecraft:stone_bricks"
+			id: "000000000001001e"
+			rewards: [
+			{
+				count: 16
+				id: "000000000001001f"
+				item: "minecraft:torch"
+				type: "item"
+			}
+			{
+				id: "0000000000010020"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}
+			{
+				id: "0000000000010021"
+				type: "xp"
+				xp: 20
+			}
+			]
+			subtitle: "Противник копает стены и строит подкопы"
+			tasks: [
+			{
+				id: "0000000000010022"
+				title: "Понять правила осад Epic Siege"
+				type: "checkmark"
+			}
+			]
+			title: "Боец: Epic Siege — умные осады"
+			x: 6.0d
+			y: 2.0d
+		}
 	]
 	title: "Глава 0. Протокол Карантина"
 }

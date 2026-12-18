@@ -426,6 +426,297 @@
 			x: 8.0d
 			y: 0.0d
 		}
+		{
+			dependencies: [
+				"0000000000000303"
+			]
+			description: [
+				"Скрафтите радар третьего тира для уверенной навигации по секторам с активным заражением."
+			]
+			icon: "kubejs:radar_scanner_t3"
+			id: "000000000001006c"
+			rewards: [
+			{
+				count: 24
+				id: "000000000001006d"
+				item: "minecraft:redstone"
+				type: "item"
+			}
+			{
+				id: "000000000001006e"
+				type: "xp"
+				xp: 50
+			}
+			]
+			subtitle: "Дальнее обнаружение очагов Изнанки"
+			tasks: [
+			{
+				count: 1L
+				id: "000000000001006f"
+				item: "kubejs:radar_scanner_t3"
+				type: "item"
+			}
+			]
+			title: "Инженер: радар сканирования [Тир 3]"
+			x: 0.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000314"
+			]
+			description: [
+				"Соберите ядро сдерживания [T3] — без него невозможен переход к высокоуровневой защите и оружию."
+			]
+			icon: "kubejs:containment_core_t3"
+			id: "0000000000010070"
+			rewards: [
+			{
+				count: 4
+				id: "0000000000010071"
+				item: "minecraft:ender_pearl"
+				type: "item"
+			}
+			{
+				id: "0000000000010072"
+				type: "xp"
+				xp: 55
+			}
+			]
+			subtitle: "Технологический ключ третьей фазы"
+			tasks: [
+			{
+				count: 1L
+				id: "0000000000010073"
+				item: "kubejs:containment_core_t3"
+				type: "item"
+			}
+			]
+			title: "Инженер: ядро сдерживания [Тир 3]"
+			x: 2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000306"
+			]
+			description: [
+				"Наладьте выпуск военных стимуляторов [T2] для штурмов Изнанки и элитных волн."
+			]
+			icon: "kubejs:military_stim_t2"
+			id: "0000000000010074"
+			rewards: [
+			{
+				count: 2
+				id: "0000000000010075"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				id: "0000000000010076"
+				type: "xp"
+				xp: 45
+			}
+			]
+			subtitle: "Экстренная реанимация под огнём"
+			tasks: [
+			{
+				count: 2L
+				id: "0000000000010077"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			]
+			title: "Инженер: военный стимулятор [Тир 2]"
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000316"
+			]
+			description: [
+				"Скрафтите Infestation Purifier — устройство для системной зачистки заражённых блоков вокруг крепости."
+			]
+			icon: "sculkhorde:infestation_purifier"
+			id: "0000000000010078"
+			rewards: [
+			{
+				count: 2
+				id: "0000000000010079"
+				item: "sculkhorde:purification_flask"
+				type: "item"
+			}
+			{
+				id: "000000000001007a"
+				type: "xp"
+				xp: 60
+			}
+			]
+			subtitle: "Отвоевание земли у Sculk Horde"
+			tasks: [
+			{
+				count: 1L
+				id: "000000000001007b"
+				item: "sculkhorde:infestation_purifier"
+				type: "item"
+			}
+			]
+			title: "Инженер: очиститель заражения"
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000309"
+			]
+			description: [
+				"Уничтожьте 8 скалк-фантомов и 8 скалк-криперов, угрожающих стенам и воздушному пространству."
+			]
+			icon: "minecraft:gunpowder"
+			id: "000000000001007c"
+			rewards: [
+			{
+				count: 40
+				id: "000000000001007d"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:762x39" } }
+				type: "item"
+			}
+			{
+				id: "000000000001007e"
+				type: "xp"
+				xp: 55
+			}
+			]
+			subtitle: "Оборона от воздушных и взрывных атак"
+			tasks: [
+			{
+				entity: "sculkhorde:sculk_phantom"
+				id: "000000000001007f"
+				type: "kill"
+				value: 8L
+			}
+			{
+				entity: "sculkhorde:sculk_creeper"
+				id: "0000000000010080"
+				type: "kill"
+				value: 8L
+			}
+			]
+			title: "Боец: фантомы и подрывники Орды"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000318"
+			]
+			description: [
+				"Соберите или скрафтите 30 патронов .308 для уверенного пробития усиленных мобов."
+			]
+			icon: "minecraft:iron_nugget"
+			id: "0000000000010081"
+			rewards: [
+			{
+				count: 30
+				id: "0000000000010082"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:308" } }
+				type: "item"
+			}
+			{
+				id: "0000000000010083"
+				type: "xp"
+				xp: 50
+			}
+			]
+			subtitle: "Переход на бронебойный боекомплект"
+			tasks: [
+			{
+				count: 30L
+				id: "0000000000010084"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:308" } }
+				type: "item"
+			}
+			]
+			title: "Боец: винтовочный калибр .308"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"000000000000031a"
+			]
+			description: [
+				"Добудьте 16 единиц скалк-смолы для дальнейших крафтов очищения и модулей."
+			]
+			icon: "sculkhorde:sculk_resin"
+			id: "0000000000010085"
+			rewards: [
+			{
+				count: 2
+				id: "0000000000010086"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				id: "0000000000010087"
+				type: "xp"
+				xp: 50
+			}
+			]
+			subtitle: "Трофеи с элитных особей Орды"
+			tasks: [
+			{
+				count: 16L
+				id: "0000000000010088"
+				item: "sculkhorde:sculk_resin"
+				type: "item"
+			}
+			]
+			title: "Боец: сбор скалк-смолы"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"000000000000030f"
+			]
+			description: [
+				"На 100-й день шкала сложности d=100 превращает даже рядовых мобов в серьёзную угрозу. Используйте укрытия, турели/высоты и крупный калибр."
+			]
+			icon: "minecraft:compass"
+			id: "0000000000010089"
+			rewards: [
+			{
+				count: 40
+				id: "000000000001008a"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:308" } }
+				type: "item"
+			}
+			{
+				count: 2
+				id: "000000000001008b"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				id: "000000000001008c"
+				type: "xp"
+				xp: 75
+			}
+			]
+			subtitle: "Враги в 2.6 раза прочнее, урон ×1.8"
+			tasks: [
+			{
+				id: "000000000001008d"
+				title: "Достичь сотого дня карантина"
+				type: "checkmark"
+			}
+			]
+			title: "Рубеж: День 100 (эскалация d=100)"
+			x: 6.0d
+			y: 4.0d
+		}
 	]
 	title: "Глава 3. Эскалация и Изнанка"
 }

@@ -393,6 +393,369 @@
 			x: 8.0d
 			y: 0.0d
 		}
+		{
+			dependencies: [
+				"0000000000000201"
+			]
+			description: [
+				"Скрафтите корпус механизма Thermal Series для запуска полноценной мастерской и производства боеприпасов."
+			]
+			icon: "thermal:machine_frame"
+			id: "0000000000010043"
+			rewards: [
+			{
+				count: 8
+				id: "0000000000010044"
+				item: "minecraft:iron_ingot"
+				type: "item"
+			}
+			{
+				id: "0000000000010045"
+				type: "xp"
+				xp: 35
+			}
+			]
+			subtitle: "Промышленная база для переработки руд"
+			tasks: [
+			{
+				count: 1L
+				id: "0000000000010046"
+				item: "thermal:machine_frame"
+				type: "item"
+			}
+			]
+			title: "Инженер: корпус механизма Thermal"
+			x: 0.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000205"
+			]
+			description: [
+				"Соберите радар второго тира для точного отслеживания очагов заражения в радиусе 128+ блоков и дальше."
+			]
+			icon: "kubejs:radar_scanner_t2"
+			id: "0000000000010047"
+			rewards: [
+			{
+				count: 16
+				id: "0000000000010048"
+				item: "minecraft:redstone"
+				type: "item"
+			}
+			{
+				id: "0000000000010049"
+				type: "xp"
+				xp: 35
+			}
+			]
+			subtitle: "Увеличенный радиус обнаружения узлов"
+			tasks: [
+			{
+				count: 1L
+				id: "000000000001004a"
+				item: "kubejs:radar_scanner_t2"
+				type: "item"
+			}
+			]
+			title: "Инженер: пеленгатор Орды [Тир 2]"
+			x: 2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000214"
+			]
+			description: [
+				"Скрафтите карантинный чип T2 — он открывает доступ к продвинутой электронике и снаряжению."
+			]
+			icon: "kubejs:quarantine_chip_t2"
+			id: "000000000001004b"
+			rewards: [
+			{
+				count: 4
+				id: "000000000001004c"
+				item: "minecraft:gold_ingot"
+				type: "item"
+			}
+			{
+				id: "000000000001004d"
+				type: "xp"
+				xp: 40
+			}
+			]
+			subtitle: "Ключевой модуль перехода к средней стадии"
+			tasks: [
+			{
+				count: 1L
+				id: "000000000001004e"
+				item: "kubejs:quarantine_chip_t2"
+				type: "item"
+			}
+			]
+			title: "Инженер: чип карантина [Тир 2]"
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000216"
+			]
+			description: [
+				"Скрафтите ПНВ для ночных вылазок и штурма затемнённых объектов."
+			]
+			icon: "night_vision_curios:night_vision_green"
+			id: "000000000001004f"
+			rewards: [
+			{
+				count: 12
+				id: "0000000000010050"
+				item: "minecraft:glowstone_dust"
+				type: "item"
+			}
+			{
+				id: "0000000000010051"
+				type: "xp"
+				xp: 40
+			}
+			]
+			subtitle: "Видимость в полной темноте без факелов"
+			tasks: [
+			{
+				count: 1L
+				id: "0000000000010052"
+				item: "night_vision_curios:night_vision_green"
+				type: "item"
+			}
+			]
+			title: "Инженер: прибор ночного видения"
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"000000000000021c"
+			]
+			description: [
+				"На обновлённом борту «Ковчег-07» (v6b) оборудованы симметричные входы с лестницами до земли и открываемыми дверями с обоих бортов — используйте их для посадки экипажа без поломки обшивки."
+			]
+			icon: "minecraft:iron_door"
+			id: "0000000000010053"
+			rewards: [
+			{
+				count: 2
+				id: "0000000000010054"
+				item: "minecraft:iron_door"
+				type: "item"
+			}
+			{
+				count: 8
+				id: "0000000000010055"
+				item: "minecraft:ladder"
+				type: "item"
+			}
+			{
+				id: "0000000000010056"
+				type: "xp"
+				xp: 30
+			}
+			]
+			subtitle: "Лестницы и двери левого и правого бортов"
+			tasks: [
+			{
+				id: "0000000000010057"
+				title: "Осмотреть бортовые лестницы и двери Thunderhawk"
+				type: "checkmark"
+			}
+			]
+			title: "Thunderhawk: бортовые входы и палуба"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"000000000000020e"
+			]
+			description: [
+				"Для взлёта Thunderhawk (масса ~2.49М кг) достаточно 4 баллонов и 1–2 двигателей Eureka, заправленных углём. При скорости выше 1 бл/с все 6 хвостовых и гондольных сопел выбрасывают пламя и дым."
+			]
+			icon: "vs_eureka:engine"
+			id: "0000000000010002"
+			rewards: [
+			{
+				count: 64
+				id: "0000000000010058"
+				item: "minecraft:coal"
+				type: "item"
+			}
+			{
+				id: "0000000000010059"
+				type: "xp"
+				xp: 40
+			}
+			]
+			subtitle: "6 сопел и система зажигания в полёте"
+			tasks: [
+			{
+				id: "000000000001005a"
+				title: "Проверить работу двигателей и пламени сопел"
+				type: "checkmark"
+			}
+			]
+			title: "Thunderhawk: реактивные сопла и тяга"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"0000000000010002"
+			]
+			description: [
+				"Заготовьте стак угля для двигателей корабля. Прогретый двигатель разгоняет Thunderhawk до ~22 бл/с (~80 км/ч), а два двигателя — ещё быстрее."
+			]
+			icon: "minecraft:coal_block"
+			id: "0000000000010003"
+			rewards: [
+			{
+				count: 4
+				id: "000000000001005b"
+				item: "minecraft:coal_block"
+				type: "item"
+			}
+			{
+				id: "000000000001005c"
+				type: "xp"
+				xp: 35
+			}
+			]
+			subtitle: "Подготовка к дальним перелётам"
+			tasks: [
+			{
+				count: 64L
+				id: "000000000001005d"
+				item: "minecraft:coal"
+				type: "item"
+			}
+			]
+			title: "Thunderhawk: топливный запас угля"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"0000000000010003"
+			]
+			description: [
+				"Поднимите восстановленный «Громовой ястреб» в воздух и совершите перелёт между крепостью и объектами сектора."
+			]
+			icon: "vs_eureka:ship_helm"
+			id: "000000000001005e"
+			rewards: [
+			{
+				count: 30
+				id: "000000000001005f"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:556x45" } }
+				type: "item"
+			}
+			{
+				id: "0000000000010060"
+				type: "xp"
+				xp: 45
+			}
+			]
+			subtitle: "Воздушная разведка карантинной зоны"
+			tasks: [
+			{
+				id: "0000000000010061"
+				title: "Совершить перелёт на Thunderhawk"
+				type: "checkmark"
+			}
+			]
+			title: "Thunderhawk: первый боевой вылет"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"000000000000020c"
+			]
+			description: [
+				"Уничтожьте 10 скалк-плевателей, обстреливающих подступы к крепости с дистанции."
+			]
+			icon: "minecraft:bow"
+			id: "0000000000010062"
+			rewards: [
+			{
+				count: 30
+				id: "0000000000010063"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:45acp" } }
+				type: "item"
+			}
+			{
+				count: 2
+				id: "0000000000010064"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}
+			{
+				id: "0000000000010065"
+				type: "xp"
+				xp: 35
+			}
+			]
+			subtitle: "Устранение дальней артиллерии Орды"
+			tasks: [
+			{
+				entity: "sculkhorde:sculk_spitter"
+				id: "0000000000010066"
+				type: "kill"
+				value: 10L
+			}
+			]
+			title: "Боец: отстрел скалк-плевателей"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"000000000000010b"
+			]
+			description: [
+				"Каждый игровой день увеличивает сложность d (+1.0/день, до d=250). На 50-й день у врагов уже ~1.8× HP и ~1.4× урон — не затягивайте с апгрейдом брони и патронов."
+			]
+			icon: "minecraft:clock"
+			id: "0000000000010067"
+			rewards: [
+			{
+				id: "0000000000010068"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				count: 30
+				id: "0000000000010069"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:556x45" } }
+				type: "item"
+			}
+			{
+				id: "000000000001006a"
+				type: "xp"
+				xp: 50
+			}
+			]
+			subtitle: "Дневная шкала сложности набирает обороты"
+			tasks: [
+			{
+				id: "000000000001006b"
+				title: "Достичь рубежа 25–50 дня и усилить оборону"
+				type: "checkmark"
+			}
+			]
+			title: "Рубеж: Дни 25–50 (рост угрозы)"
+			x: 0.0d
+			y: 0.0d
+		}
 	]
 	title: "Глава 2. Крепость и поиск боевого корабля"
 }

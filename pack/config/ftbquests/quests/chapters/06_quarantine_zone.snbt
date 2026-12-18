@@ -1,0 +1,658 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "square"
+	filename: "06_quarantine_zone"
+	group: "0000000000000001"
+	icon: "kubejs:radar_scanner_t1"
+	id: "0000000000000600"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Найдите заброшенный карантинный КПП со шлагбаумами, баррикадами, будкой охраны и вышкой."
+			]
+			icon: "minecraft:iron_bars"
+			id: "0000000000010004"
+			rewards: [
+			{
+				count: 16
+				id: "00000000000100c1"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }
+				type: "item"
+			}
+			{
+				id: "00000000000100c2"
+				type: "xp"
+				xp: 25
+			}
+			]
+			subtitle: "Обнаружьте блокпост на дорогах сектора"
+			tasks: [
+			{
+				id: "00000000000100c3"
+				structure: "kovcheg:quarantine_checkpoint"
+				title: "Найти КПП (kovcheg:quarantine_checkpoint)"
+				type: "structure"
+			}
+			]
+			title: "Объект: карантинный КПП"
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"0000000000010004"
+			]
+			description: [
+				"Осмотрите блокпост, проверьте ящики с боеприпасами и соберите провизию."
+			]
+			icon: "minecraft:chest"
+			id: "000000000001000a"
+			rewards: [
+			{
+				count: 24
+				id: "00000000000100c4"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }
+				type: "item"
+			}
+			{
+				id: "00000000000100c5"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}
+			{
+				id: "00000000000100c6"
+				type: "xp"
+				xp: 30
+			}
+			]
+			subtitle: "Обыщите ящики и будку охраны"
+			tasks: [
+			{
+				id: "00000000000100c7"
+				title: "Обыскать карантинный КПП"
+				type: "checkmark"
+			}
+			]
+			title: "Зачистка КПП и сбор БК"
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			description: [
+				"Найдите остатки эвакуационной колонны с перевёрнутой техникой и ящиками снабжения."
+			]
+			icon: "minecraft:minecart"
+			id: "0000000000010005"
+			rewards: [
+			{
+				count: 20
+				id: "00000000000100c8"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:556x45" } }
+				type: "item"
+			}
+			{
+				id: "00000000000100c9"
+				type: "xp"
+				xp: 30
+			}
+			]
+			subtitle: "Разбитая колонна грузовиков"
+			tasks: [
+			{
+				id: "00000000000100ca"
+				structure: "kovcheg:abandoned_convoy"
+				title: "Найти брошенный конвой (kovcheg:abandoned_convoy)"
+				type: "structure"
+			}
+			]
+			title: "Объект: брошенный военный конвой"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0000000000010005"
+			]
+			description: [
+				"Зачистите место засады вокруг конвоя и заберите уцелевшие патроны и топливо."
+			]
+			icon: "minecraft:coal"
+			id: "000000000001000b"
+			rewards: [
+			{
+				count: 24
+				id: "00000000000100cb"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:556x45" } }
+				type: "item"
+			}
+			{
+				count: 16
+				id: "00000000000100cc"
+				item: "minecraft:coal"
+				type: "item"
+			}
+			{
+				id: "00000000000100cd"
+				type: "xp"
+				xp: 35
+			}
+			]
+			subtitle: "Обыск грузовиков и припасов"
+			tasks: [
+			{
+				id: "00000000000100ce"
+				title: "Обыскать брошенный конвой"
+				type: "checkmark"
+			}
+			]
+			title: "Зачистка конвоя: груз снабжения"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"Найдите высокую сторожевую вышку с прожектором, антенной и огневой позицией."
+			]
+			icon: "minecraft:lightning_rod"
+			id: "0000000000010006"
+			rewards: [
+			{
+				count: 10
+				id: "00000000000100cf"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:308" } }
+				type: "item"
+			}
+			{
+				id: "00000000000100d0"
+				type: "xp"
+				xp: 30
+			}
+			]
+			subtitle: "Высотная точка наблюдения и связи"
+			tasks: [
+			{
+				id: "00000000000100d1"
+				structure: "kovcheg:watchtower"
+				title: "Найти вышку (kovcheg:watchtower)"
+				type: "structure"
+			}
+			]
+			title: "Объект: сторожевая вышка"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"0000000000010006"
+			]
+			description: [
+				"Поднимитесь на верхнюю площадку вышки, проверьте ящики наблюдателей и осмотрите горизонт."
+			]
+			icon: "minecraft:lantern"
+			id: "000000000001000c"
+			rewards: [
+			{
+				count: 16
+				id: "00000000000100d2"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:308" } }
+				type: "item"
+			}
+			{
+				count: 8
+				id: "00000000000100d3"
+				item: "minecraft:cooked_beef"
+				type: "item"
+			}
+			{
+				id: "00000000000100d4"
+				type: "xp"
+				xp: 35
+			}
+			]
+			subtitle: "Проверка верхнего яруса"
+			tasks: [
+			{
+				id: "00000000000100d5"
+				title: "Подняться на радиоточку вышки"
+				type: "checkmark"
+			}
+			]
+			title: "Радиоузел вышки: осмотр площадки"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"000000000001000a"
+			]
+			description: [
+				"Найдите полевой лабораторный комплекс с генератором, палатками и образцами."
+			]
+			icon: "minecraft:brewing_stand"
+			id: "0000000000010007"
+			rewards: [
+			{
+				count: 12
+				id: "00000000000100d6"
+				item: "minecraft:redstone"
+				type: "item"
+			}
+			{
+				id: "00000000000100d7"
+				type: "xp"
+				xp: 35
+			}
+			]
+			subtitle: "Научные модули исследования скалка"
+			tasks: [
+			{
+				id: "00000000000100d8"
+				structure: "kovcheg:field_lab"
+				title: "Найти лабораторию (kovcheg:field_lab)"
+				type: "structure"
+			}
+			]
+			title: "Объект: полевая лаборатория"
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"0000000000010007"
+			]
+			description: [
+				"Обыщите лабораторные столы и стеллажи, забрав реагенты и стимуляторы."
+			]
+			icon: "minecraft:glass_bottle"
+			id: "000000000001000d"
+			rewards: [
+			{
+				count: 2
+				id: "00000000000100d9"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}
+			{
+				count: 8
+				id: "00000000000100da"
+				item: "minecraft:glowstone_dust"
+				type: "item"
+			}
+			{
+				id: "00000000000100db"
+				type: "xp"
+				xp: 40
+			}
+			]
+			subtitle: "Сбор уцелевших реагентов"
+			tasks: [
+			{
+				id: "00000000000100dc"
+				title: "Обыскать модули полевой лаборатории"
+				type: "checkmark"
+			}
+			]
+			title: "Образцы полевой лаборатории"
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"000000000001000b"
+			]
+			description: [
+				"Найдите разрушенный склад с рядами стеллажей, погрузочной рампой и контейнерами."
+			]
+			icon: "minecraft:barrel"
+			id: "0000000000010008"
+			rewards: [
+			{
+				count: 8
+				id: "00000000000100dd"
+				item: "minecraft:iron_ingot"
+				type: "item"
+			}
+			{
+				id: "00000000000100de"
+				type: "xp"
+				xp: 35
+			}
+			]
+			subtitle: "Крупный логистический терминал"
+			tasks: [
+			{
+				id: "00000000000100df"
+				structure: "kovcheg:ruined_warehouse"
+				title: "Найти склад (kovcheg:ruined_warehouse)"
+				type: "structure"
+			}
+			]
+			title: "Объект: руины склада припасов"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0000000000010008"
+			]
+			description: [
+				"Зачистите склад от мобов и осмотрите стеллажи с ящиками снабжения."
+			]
+			icon: "minecraft:iron_ingot"
+			id: "000000000001000e"
+			rewards: [
+			{
+				count: 30
+				id: "00000000000100e0"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:762x39" } }
+				type: "item"
+			}
+			{
+				count: 24
+				id: "00000000000100e1"
+				item: "minecraft:coal"
+				type: "item"
+			}
+			{
+				id: "00000000000100e2"
+				type: "xp"
+				xp: 45
+			}
+			]
+			subtitle: "Проверка всех ящиков терминала"
+			tasks: [
+			{
+				id: "00000000000100e3"
+				title: "Зачистить и обыскать руины склада"
+				type: "checkmark"
+			}
+			]
+			title: "Инвентаризация склада припасов"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"000000000001000c"
+			]
+			description: [
+				"Найдите палаточный госпиталь с койками, ширмами и медицинскими шкафами."
+			]
+			icon: "kubejs:bio_medkit_t1"
+			id: "0000000000010009"
+			rewards: [
+			{
+				count: 2
+				id: "00000000000100e4"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}
+			{
+				id: "00000000000100e5"
+				type: "xp"
+				xp: 35
+			}
+			]
+			subtitle: "Эвакуационный медицинский лагерь"
+			tasks: [
+			{
+				id: "00000000000100e6"
+				structure: "kovcheg:field_hospital"
+				title: "Найти госпиталь (kovcheg:field_hospital)"
+				type: "structure"
+			}
+			]
+			title: "Объект: полевой госпиталь"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"0000000000010009"
+			]
+			description: [
+				"Обыщите палаты госпиталя и заберите уцелевшие медблоки."
+			]
+			icon: "kubejs:military_stim_t2"
+			id: "000000000001000f"
+			rewards: [
+			{
+				count: 2
+				id: "00000000000100e7"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				id: "00000000000100e8"
+				type: "xp"
+				xp: 45
+			}
+			]
+			subtitle: "Поиск стимуляторов и медикаментов"
+			tasks: [
+			{
+				id: "00000000000100e9"
+				title: "Собрать медикаменты в госпитале"
+				type: "checkmark"
+			}
+			]
+			title: "Аптечный фонд госпиталя"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			description: [
+				"Исследуйте руины из мода Structory — в них встречаются полезные расходники и строительные материалы."
+			]
+			icon: "minecraft:mossy_cobblestone"
+			id: "00000000000100ea"
+			rewards: [
+			{
+				count: 8
+				id: "00000000000100eb"
+				item: "minecraft:cooked_beef"
+				type: "item"
+			}
+			{
+				id: "00000000000100ec"
+				type: "xp"
+				xp: 25
+			}
+			]
+			subtitle: "Следы старых поселений мира"
+			tasks: [
+			{
+				id: "00000000000100ed"
+				structure: "structory:ruin_grassy"
+				title: "Найти руины Structory (ruin_grassy)"
+				type: "structure"
+			}
+			]
+			title: "Structory: древние и заброшенные руины"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			description: [
+				"Найдите одну из башен Structory: Towers, например таёжный аванпост."
+			]
+			icon: "minecraft:spruce_log"
+			id: "00000000000100ee"
+			rewards: [
+			{
+				count: 24
+				id: "00000000000100ef"
+				item: "minecraft:torch"
+				type: "item"
+			}
+			{
+				id: "00000000000100f0"
+				type: "xp"
+				xp: 30
+			}
+			]
+			subtitle: "Башни наблюдения в дикой природе"
+			tasks: [
+			{
+				id: "00000000000100f1"
+				structure: "structory_towers:taiga_outpost"
+				title: "Найти башню (taiga_outpost)"
+				type: "structure"
+			}
+			]
+			title: "Structory Towers: таёжный аванпост"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			description: [
+				"Отыщите полевой лагерь Explorify — небольшие стоянки часто спасают в дороге едой и ресурсами."
+			]
+			icon: "minecraft:campfire"
+			id: "00000000000100f2"
+			rewards: [
+			{
+				count: 12
+				id: "00000000000100f3"
+				item: "minecraft:bread"
+				type: "item"
+			}
+			{
+				id: "00000000000100f4"
+				type: "xp"
+				xp: 25
+			}
+			]
+			subtitle: "Стоянки прошлых экспедиций"
+			tasks: [
+			{
+				id: "00000000000100f5"
+				structure: "explorify:campsite"
+				title: "Найти лагерь Explorify (campsite)"
+				type: "structure"
+			}
+			]
+			title: "Explorify: заброшенные лагеря"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			description: [
+				"Спуститесь в малое подземелье YUNG's Better Dungeons — берегитесь ловушек и толп нежити."
+			]
+			icon: "minecraft:mossy_stone_bricks"
+			id: "00000000000100f6"
+			rewards: [
+			{
+				count: 24
+				id: "00000000000100f7"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:12g" } }
+				type: "item"
+			}
+			{
+				id: "00000000000100f8"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}
+			{
+				id: "00000000000100f9"
+				type: "xp"
+				xp: 40
+			}
+			]
+			subtitle: "Опасные подземные катакомбы"
+			tasks: [
+			{
+				id: "00000000000100fa"
+				structure: "betterdungeons:small_dungeon"
+				title: "Найти подземелье YUNG's (small_dungeon)"
+				type: "structure"
+			}
+			]
+			title: "YUNG's: переработанные подземелья"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"000000000001000a"
+				"000000000001000b"
+				"000000000001000c"
+				"000000000001000d"
+				"000000000001000e"
+				"000000000001000f"
+			]
+			description: [
+				"Вы обследовали каждый тип карантинных объектов «Ковчега»: КПП, конвой, вышку, полевую лабораторию, склад и госпиталь."
+			]
+			icon: "minecraft:filled_map"
+			id: "0000000000010010"
+			rewards: [
+			{
+				count: 3
+				id: "00000000000100fb"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				count: 60
+				id: "00000000000100fc"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:556x45" } }
+				type: "item"
+			}
+			{
+				id: "00000000000100fd"
+				type: "xp"
+				xp: 120
+			}
+			]
+			subtitle: "Все 6 объектов сектора зачищены"
+			tasks: [
+			{
+				id: "00000000000100fe"
+				title: "Закрыть разведку всех 6 объектов Ковчега"
+				type: "checkmark"
+			}
+			]
+			title: "Вместе: полная карта карантинной зоны"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0000000000010010"
+			]
+			description: [
+				"Заберите памятный бортовой журнал о состоянии карантинного периметра."
+			]
+			icon: "minecraft:written_book"
+			id: "00000000000100ff"
+			rewards: [
+			{
+				id: "0000000000010100"
+				item: { Count: 1b, id: "minecraft:written_book", tag: { author: "Командование Ковчега", resolved: 1b, title: "Журнал карантинного периметра", pages: ['{"text":"Сводка по сектору: все 6 ключевых объектов обследованы. КПП, конвой, вышка, лаборатория, склад и госпиталь нанесены на общую карту."}', '{"text":"Напоминание экипажу: сложность мира растёт с каждым днём (до d=250). Держите Thunderhawk заправленным углём, а периметр — под прикрытием очистителей."}'] } }
+				type: "item"
+			}
+			{
+				id: "0000000000010101"
+				type: "xp"
+				xp: 80
+			}
+			]
+			subtitle: "Сводный отчёт экспедиции"
+			tasks: [
+			{
+				id: "0000000000010102"
+				title: "Получить сводный отчёт сектора"
+				type: "checkmark"
+			}
+			]
+			title: "Архив сектора: бортовой журнал"
+			x: 8.0d
+			y: 2.0d
+		}
+	]
+	title: "Глава 6. Карантинная зона и объекты"
+}

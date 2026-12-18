@@ -268,6 +268,291 @@
 			x: 8.0d
 			y: 0.0d
 		}
+		{
+			dependencies: [
+				"0000000000000101"
+			]
+			description: [
+				"Скрафтите красную катушку RF из Thermal Series — основу для будущих динамо, дробилок и печей."
+			]
+			icon: "thermal:rf_coil"
+			id: "0000000000010023"
+			rewards: [
+			{
+				count: 12
+				id: "0000000000010024"
+				item: "minecraft:redstone"
+				type: "item"
+			}
+			{
+				id: "0000000000010025"
+				type: "xp"
+				xp: 25
+			}
+			]
+			subtitle: "Подготовка базовых катушек RF"
+			tasks: [
+			{
+				count: 1L
+				id: "0000000000010026"
+				item: "thermal:rf_coil"
+				type: "item"
+			}
+			]
+			title: "Инженер: энергия и станки Thermal"
+			x: 0.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000103"
+			]
+			description: [
+				"True Darkness делает ночи непроглядными. Развесьте фонари по стенам и углам базы."
+			]
+			icon: "minecraft:lantern"
+			id: "0000000000010027"
+			rewards: [
+			{
+				count: 24
+				id: "0000000000010028"
+				item: "minecraft:coal"
+				type: "item"
+			}
+			{
+				id: "0000000000010029"
+				type: "xp"
+				xp: 20
+			}
+			]
+			subtitle: "Фонари против спавна в темноте"
+			tasks: [
+			{
+				count: 8L
+				id: "000000000001002a"
+				item: "minecraft:lantern"
+				type: "item"
+			}
+			]
+			title: "Инженер: освещение периметра"
+			x: 2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000105"
+			]
+			description: [
+				"Железные прутья позволяют вести огонь из укрытия и не дают мобам забираться в окна во время осады Epic Siege."
+			]
+			icon: "minecraft:iron_bars"
+			id: "000000000001002b"
+			rewards: [
+			{
+				count: 6
+				id: "000000000001002c"
+				item: "minecraft:iron_ingot"
+				type: "item"
+			}
+			{
+				id: "000000000001002d"
+				type: "xp"
+				xp: 25
+			}
+			]
+			subtitle: "Защита бойниц и окон крепости"
+			tasks: [
+			{
+				count: 16L
+				id: "000000000001002e"
+				item: "minecraft:iron_bars"
+				type: "item"
+			}
+			]
+			title: "Инженер: решётки против подкопов"
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000110"
+			]
+			description: [
+				"Скрафтите био-медблок [T1] — он быстро восстанавливает здоровье в бою, когда еда не справляется."
+			]
+			icon: "kubejs:bio_medkit_t1"
+			id: "000000000001002f"
+			rewards: [
+			{
+				count: 2
+				id: "0000000000010030"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}
+			{
+				id: "0000000000010031"
+				type: "xp"
+				xp: 30
+			}
+			]
+			subtitle: "Первая полевая медицина на вылазках"
+			tasks: [
+			{
+				count: 2L
+				id: "0000000000010032"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}
+			]
+			title: "Инженер: полевой медблок [Тир 1]"
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000101"
+			]
+			description: [
+				"Соберите пеленгатор первого тира — он указывает направление до ближайших передовых узлов Sculk Horde."
+			]
+			icon: "kubejs:radar_scanner_t1"
+			id: "0000000000010001"
+			rewards: [
+			{
+				count: 8
+				id: "0000000000010033"
+				item: "minecraft:cooked_beef"
+				type: "item"
+			}
+			{
+				id: "0000000000010034"
+				type: "xp"
+				xp: 25
+			}
+			]
+			subtitle: "Поиск очагов заражения вокруг базы"
+			tasks: [
+			{
+				count: 1L
+				id: "0000000000010035"
+				item: "kubejs:radar_scanner_t1"
+				type: "item"
+			}
+			]
+			title: "Вместе: полевой пеленгатор [Тир 1]"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0000000000010001"
+			]
+			description: [
+				"Заготовьте запас хлеба для базы, чтобы не остаться без еды во время затяжной осады."
+			]
+			icon: "minecraft:bread"
+			id: "0000000000010036"
+			rewards: [
+			{
+				count: 8
+				id: "0000000000010037"
+				item: "minecraft:cooked_beef"
+				type: "item"
+			}
+			{
+				id: "0000000000010038"
+				type: "xp"
+				xp: 20
+			}
+			]
+			subtitle: "Сухпаёк на длительные экспедиции"
+			tasks: [
+			{
+				count: 16L
+				id: "0000000000010039"
+				item: "minecraft:bread"
+				type: "item"
+			}
+			]
+			title: "Вместе: продовольственный резерв"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0000000000000107"
+			]
+			description: [
+				"Уничтожьте 15 скалк-клещей, прежде чем они успеют заразить окрестности вашей базы."
+			]
+			icon: "sculkhorde:sculk_resin"
+			id: "000000000001003a"
+			rewards: [
+			{
+				count: 24
+				id: "000000000001003b"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }
+				type: "item"
+			}
+			{
+				id: "000000000001003c"
+				type: "xp"
+				xp: 25
+			}
+			]
+			subtitle: "Отстрел передовых скалк-клещей"
+			tasks: [
+			{
+				entity: "sculkhorde:sculk_mite"
+				id: "000000000001003d"
+				type: "kill"
+				value: 15L
+			}
+			]
+			title: "Боец: первая кровь Орды"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000112"
+			]
+			description: [
+				"Уничтожьте 12 скалк-зомби — они быстрее обычных мертвецов и разносят споры Орды."
+			]
+			icon: "minecraft:rotten_flesh"
+			id: "000000000001003e"
+			rewards: [
+			{
+				count: 16
+				id: "000000000001003f"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:12g" } }
+				type: "item"
+			}
+			{
+				id: "0000000000010040"
+				item: "kubejs:bio_medkit_t1"
+				type: "item"
+			}
+			{
+				id: "0000000000010041"
+				type: "xp"
+				xp: 30
+			}
+			]
+			subtitle: "Сдерживание наземного авангарда"
+			tasks: [
+			{
+				entity: "sculkhorde:sculk_zombie"
+				id: "0000000000010042"
+				type: "kill"
+				value: 12L
+			}
+			]
+			title: "Боец: зачистка скалк-зомби"
+			x: 2.0d
+			y: 4.0d
+		}
 	]
 	title: "Глава 1. Карантин и закладка крепости"
 }

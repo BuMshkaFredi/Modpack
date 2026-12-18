@@ -268,6 +268,192 @@
 			x: 6.0d
 			y: 0.0d
 		}
+		{
+			dependencies: [
+				"0000000000000503"
+			]
+			description: [
+				"Скрафтите катализатор Апекса [T5] для финального рывка к сердцу Орды."
+			]
+			icon: "kubejs:apex_catalyst_t5"
+			id: "00000000000100ab"
+			rewards: [
+			{
+				count: 3
+				id: "00000000000100ac"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				id: "00000000000100ad"
+				type: "xp"
+				xp: 100
+			}
+			]
+			subtitle: "Вершина инженерной программы Ковчега"
+			tasks: [
+			{
+				count: 1L
+				id: "00000000000100ae"
+				item: "kubejs:apex_catalyst_t5"
+				type: "item"
+			}
+			]
+			title: "Инженер: катализатор Апекса [Тир 5]"
+			x: 2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000510"
+			]
+			description: [
+				"Соберите две эссенции чистоты и одно око чистоты для завершения протокола дезинфекции."
+			]
+			icon: "sculkhorde:essence_of_purity"
+			id: "00000000000100af"
+			rewards: [
+			{
+				count: 4
+				id: "00000000000100b0"
+				item: "sculkhorde:purification_flask"
+				type: "item"
+			}
+			{
+				id: "00000000000100b1"
+				type: "xp"
+				xp: 100
+			}
+			]
+			subtitle: "Антидот высшего порядка"
+			tasks: [
+			{
+				count: 2L
+				id: "00000000000100b2"
+				item: "sculkhorde:essence_of_purity"
+				type: "item"
+			}
+			{
+				count: 1L
+				id: "00000000000100b3"
+				item: "sculkhorde:eye_of_purity"
+				type: "item"
+			}
+			]
+			title: "Инженер: эссенция и око чистоты"
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000512"
+			]
+			description: [
+				"Создайте или добудьте Blade of Purity для ближнего боя в логове Гравиразума."
+			]
+			icon: "sculkhorde:blade_of_purity"
+			id: "00000000000100b4"
+			rewards: [
+			{
+				count: 30
+				id: "00000000000100b5"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:50bmg" } }
+				type: "item"
+			}
+			{
+				id: "00000000000100b6"
+				type: "xp"
+				xp: 100
+			}
+			]
+			subtitle: "Специализированное оружие против скалка"
+			tasks: [
+			{
+				count: 1L
+				id: "00000000000100b7"
+				item: "sculkhorde:blade_of_purity"
+				type: "item"
+			}
+			]
+			title: "Боец: клинок чистоты"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"0000000000000506"
+			]
+			description: [
+				"Соберите 4 единицы chunk_o_brain в зачищенных узлах и на штурме ядра."
+			]
+			icon: "sculkhorde:chunk_o_brain"
+			id: "00000000000100b8"
+			rewards: [
+			{
+				count: 30
+				id: "00000000000100b9"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:338" } }
+				type: "item"
+			}
+			{
+				count: 4
+				id: "00000000000100ba"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				id: "00000000000100bb"
+				type: "xp"
+				xp: 110
+			}
+			]
+			subtitle: "Биологические образцы высших узлов"
+			tasks: [
+			{
+				count: 4L
+				id: "00000000000100bc"
+				item: "sculkhorde:chunk_o_brain"
+				type: "item"
+			}
+			]
+			title: "Боец: фрагменты мозга Орды"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"000000000000050c"
+			]
+			description: [
+				"На 250-й день сложность достигает потолка d=250. Победа над Гравиразумом на этом рубеже — полное прохождение карантина."
+			]
+			icon: "minecraft:nether_star"
+			id: "00000000000100bd"
+			rewards: [
+			{
+				count: 5
+				id: "00000000000100be"
+				item: "kubejs:military_stim_t2"
+				type: "item"
+			}
+			{
+				id: "00000000000100bf"
+				type: "xp"
+				xp: 150
+			}
+			]
+			subtitle: "Максимум сложности: HP ×5.0, урон ×3.0"
+			tasks: [
+			{
+				id: "00000000000100c0"
+				title: "Достичь предела сложности d=250"
+				type: "checkmark"
+			}
+			]
+			title: "Рубеж: День 250 (предел шкалы d=250)"
+			x: 6.0d
+			y: 2.0d
+		}
 	]
 	title: "Глава 5. Финал: Sculk Gravemind"
 }
