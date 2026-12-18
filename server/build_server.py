@@ -159,7 +159,7 @@ def copy_server_templates(target: Path, overwrite_config: bool) -> None:
     for name in ("eula.txt", "run.bat", "run.sh"):
         shutil.copy2(SERVER_TEMPLATES_DIR / name, target / name)
 
-    for name in ("server.properties", "user_jvm_args.txt"):
+    for name in ("server.properties", "user_jvm_args.txt", "whitelist.json"):
         dst = target / name
         if overwrite_config or not dst.exists():
             shutil.copy2(SERVER_TEMPLATES_DIR / name, dst)
@@ -175,7 +175,7 @@ def main() -> int:
     parser.add_argument(
         "--overwrite-config",
         action="store_true",
-        help="Overwrite existing server.properties and user_jvm_args.txt.",
+        help="Overwrite existing server.properties, user_jvm_args.txt, and whitelist.json.",
     )
     parser.add_argument(
         "--clean-mods",

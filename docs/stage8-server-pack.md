@@ -1,5 +1,8 @@
 # Этап 8. Серверная сборка, упаковка и распространение («Ковчег в карантине», `0.7.0-stage8`)
 
+> [!NOTE]
+> **Решение D7 утверждено (`2026-12-18`):** выделенный Forge-сервер работает на **отдельном ПК-хосте** (`16 ГБ RAM`, `Ryzen 5 5600H`, headless — клиент на нём не запускается). Оба игрока (`ViteokGGG` и Глеб) подключаются с **других устройств**.
+
 ## 1. Архитектура: единый источник истины (`pack/`)
 
 Чтобы клиент и выделенный сервер **всегда** собирались из одного Git-коммита без рассинхрона скриптов `kubejs/`, квестов `config/ftbquests/`, конфигов и ганпака TaCZ:
@@ -117,13 +120,24 @@
 - `view-distance=10`
 - `simulation-distance=8`
 - `max-tick-time=120000` *(запас при генерации пещер Alex's Caves)*
-- `online-mode=true`, `gamemode=survival`, `enable-command-block=true`, `max-players=4`, `spawn-protection=0`, `motd=Kovcheg v Karantine (0.7.0-stage8)`.
+- `online-mode=true`, `gamemode=survival`, `enable-command-block=true`, `max-players=2`, `white-list=true`, `enforce-whitelist=true`, `spawn-protection=0`, `motd=Kovcheg v Karantine (0.7.0-stage8)`.
+
+### `server/whitelist.json` и добавление Глеба
+- В [server/whitelist.json](../server/whitelist.json) уже внесён владелец **`ViteokGGG`** (Mojang UUID `78abea99-527f-4945-befd-f15b69a830c6`). Пример с плейсхолдером `<НИК_ГЛЕБА>` лежит в [server/whitelist.json.example](../server/whitelist.json.example).
+- Чтобы добавить Глеба на запущенном сервере, выполните в консоли сервера:
+
+```text
+whitelist add <НИК_ГЛЕБА>
+```
+
+- Полезные команды whitelist и админки (в консоль сервера): `whitelist list`, `whitelist reload`, `whitelist on` / `whitelist off`, `op ViteokGGG`.
+- При последующих обновлениях сборки через `build_server.py` без `--overwrite-config` файл `whitelist.json` на сервере **не перезаписывается**.
 
 ### `server/eula.txt`
 Содержит `eula=true`.
 
 ### `server/user_jvm_args.txt` (Java 17, 8–9 ГБ, G1GC / флаги Aikar)
-По умолчанию настроено `-Xms8G -Xmx8G` (для **9 ГБ** замените на `-Xms9G -Xmx9G`; если сервер и клиент работают на одном ПК — используйте `-Xms4G -Xmx8G`) и полный набор флагов Aikar для G1GC (`-XX:+UseG1GC`, `-XX:MaxGCPauseMillis=200`, `-XX:G1NewSizePercent=30`, `-XX:G1MaxNewSizePercent=40`, `-XX:G1HeapRegionSize=8M`, `-XX:InitiatingHeapOccupancyPercent=15` и др.).
+Под headless ПК-хост (`16 ГБ RAM`, `Ryzen 5 5600H`, клиент на нём не запускается) по умолчанию настроено `-Xms8G -Xmx8G` (безопасный запас под Windows и off-heap память JVM/VS2). Если на хосте закрыты все лишние фоновые программы, можно поднять до `-Xms9G -Xmx9G`. Используется полный набор флагов Aikar для G1GC (`-XX:+UseG1GC`, `-XX:MaxGCPauseMillis=200`, `-XX:G1NewSizePercent=30`, `-XX:G1MaxNewSizePercent=40`, `-XX:G1HeapRegionSize=8M`, `-XX:InitiatingHeapOccupancyPercent=15` и др.).
 
 ### Бэкапы: `Simple Backups 1.20.1-3.1.24` (`server`-only)
 - Манифест: [simple-backups.pw.toml](../pack/mods/simple-backups.pw.toml) (`side = "server"`, Modrinth `fzSKSXVK` / `27zw3anx`, `displayTest="IGNORE_ALL_VERSION"`, обязательных зависимостей нет).
@@ -169,7 +183,11 @@ python server/build_server.py --target tools/stage8-server --clean-mods
 4. Запуск на **Linux / VPS** ([run.sh](../server/run.sh), при необходимости задайте `JAVA_BIN=/path/to/java17/bin/java`):
 
 ```sh
-chmod +x run.sh && ./run.sh
+chmod +x run.sh
+```
+
+```sh
+./run.sh
 ```
 
 ### Вариант Б. Прямой запуск через `packwiz-installer-bootstrap` (альтернатива без Python)
@@ -179,8 +197,50 @@ chmod +x run.sh && ./run.sh
 java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/<GITHUB_OWNER>/<GITHUB_REPO>/main/pack/pack.toml
 ```
 
-### Запасной LAN-вариант (пока решение D7 обсуждается)
-Если выделенный хостинг/VPS временно не используется, мир можно открыть с мощного клиента владельца через **Radmin VPN** (встроенная локальная сеть Minecraft по виртуальному IP) или мод **e4mc** (публичный временный прокси-домен на сессию). При этом в поздней игре (корабль VS2 + активный рейд *Sculk Horde*) возможны просадки TPS/FPS на хост-клиенте, поэтому выделенный сервер остаётся основным сценарием.
+---
+
+## 4.1. Сеть: «хост отдельно — клиенты на других ПК» (D7)
+
+### 1. Подключение владельца по LAN (в одной локальной сети с хостом)
+1. На ПК-хосте узнайте локальный IPv4-адрес (строка `IPv4-адрес` / `IPv4 Address` нужного Wi-Fi или Ethernet-адаптера):
+
+```powershell
+ipconfig
+```
+
+2. На **игровом ПК владельца** (в той же сети/роутере) в Minecraft откройте **Сетевая игра** → **Добавить сервер** и введите `<IPv4_хоста>:25565` (например, `192.168.1.50:25565`).
+3. *Совет:* в настройках роутера закрепите статический DHCP-адрес за ПК-хостом, чтобы локальный IP не менялся после перезагрузки.
+
+### 2. Подключение Глеба из другой сети (Radmin VPN / Tailscale / ZeroTier)
+Так как у хоста может не быть белого IP или проброса порта `25565` на роутере, для игры из разных сетей используется виртуальная локальная сеть (VPN-туннель без аренды VPS):
+
+- **Вариант 1 — Radmin VPN (проще всего для Windows):**
+  1. Установите **Radmin VPN** на ПК-хост и на ПК Глеба.
+  2. На ПК-хосте создайте новую сеть (имя + пароль).
+  3. На ПК Глеба нажмите **Присоединиться к сети** и введите имя и пароль.
+  4. Скопируйте виртуальный IPv4 ПК-хоста из окна Radmin VPN (обычно `26.x.x.x`) — Глеб подключается к `<IP_Radmin_хоста>:25565`.
+- **Вариант 2 — Tailscale (кроссплатформенно):**
+  1. Войдите в **Tailscale** на ПК-хосте (и на ПК Глеба, или расшарьте хост-машину на аккаунт Глеба через *Share machine* в админке Tailscale).
+  2. Глеб подключается по Tailscale IP (`100.x.x.x:25565`) или MagicDNS-имени хоста.
+- **Вариант 3 — ZeroTier:**
+  1. Создайте сеть в ZeroTier Central, подключите к ней ПК-хост и ПК Глеба по Network ID и авторизуйте оба узла в панели.
+  2. Глеб подключается по выданному ZeroTier IPv4 (`...:25565`).
+
+### 3. Windows Firewall на ПК-хосте (настраивается вручную)
+> [!NOTE]
+> В рамках настройки репозитория правила Windows Firewall **не изменялись** — разрешите порт вручную на ПК-хосте перед первой сессией.
+
+1. При **первом запуске** `run.bat` Windows обычно сама покажет окно *«Брандмауэр Защитника Windows заблокировал некоторые функции этого приложения»* для `OpenJDK Platform binary` (`java.exe`). Отметьте **Частные сети** (и **Общедоступные**, если VPN-адаптер определяется как public) и нажмите **Разрешить доступ**.
+2. Если окно не появилось или клиент не может подключиться по LAN/VPN, откройте PowerShell **от имени администратора** на ПК-хосте и выполните одну команду (откроет входящий TCP-порт `25565`):
+
+```powershell
+New-NetFirewallRule -DisplayName "Minecraft Forge 25565" -Direction Inbound -Protocol TCP -LocalPort 25565 -Action Allow
+```
+
+3. На ПК-хосте также отключите переход в спящий режим / гибернацию от сети в **Параметры Windows → Питание и спящий режим**, чтобы сервер не засыпал во время игры.
+
+### Крайний запасной вариант (без хост-ПК)
+Если ПК-хост временно недоступен, мир можно открыть с мощного игрового клиента через **e4mc** / **Radmin VPN**, но для стабильного TPS с *VS2* и *Sculk Horde* основным остаётся выделенный ПК-хост.
 
 ---
 
@@ -194,6 +254,7 @@ java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercon
 - **TaCZ:** загружен оверлей-ганпак из `tacz/zz_kovcheg_balance/` (`Prepared gun pack sync: 206532 bytes -> 27405 compressed bytes`).
 - **Simple Backups:** команда `simplebackups backup start` выполнилась за `1.066s (8,0 MB | 8,0 MB)`, создан архив `tools/stage8-server/simplebackups/world_2026-12-18_16-23-13.zip` (`8 386 423` байт).
 - **Производительность (`/spark tps`):** `20.0, *20.0, *20.0, *20.0, *20.0` TPS; корректное завершение `stop` с `exit code 0`.
+- **Дополнительная проверка D7 (`tools/server-smoke-d7.log`):** после пересборки с `--overwrite-config` подтверждены `whitelist list` (`There are 1 whitelisted player(s): ViteokGGG`), `list` (`There are 0 of a max of 2 players online:`), `spark tps` (`*20.0`), `exit code 0`.
 
 ### 5.2. Тест клиентской установки Packwiz (`Kovcheg-Test-Packwiz`)
 - **Проверка:** в тестовом инстансе `tools/PrismLauncher/instances/Kovcheg-Test-Packwiz` запущен `packwiz-installer-bootstrap.jar` (`v0.0.3` → `packwiz-installer v0.5.14`, флаг `-g -s client`) против локального HTTP/1.1-сервера из `pack/`.
@@ -211,11 +272,13 @@ java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercon
 1. **Рассинхрон коммитов:** клиент и сервер должны быть обновлены из **одного и того же Git-коммита** (`pack/pack.toml` version `0.7.0-stage8`).
 2. **Плейсхолдер GitHub URL:** пока репозиторий не запушен на GitHub, автообновление у Глеба по `raw.githubusercontent.com` не заработает (запасной план — экспорт `.mrpack` из Prism Launcher).
 3. **Сложность `hard` + `Improved Mobs` + `Sculk Horde`:** на первом часе игры при желании можно временно снизить `difficulty=normal` без перезапуска экономики.
-4. **Открытое решение D7:** выбор между локальным выделенным сервером и арендованным VPS (8–9 ГБ RAM, 2–4 быстрых vCPU).
+4. **Сон ПК-хоста / смена LAN IP:** отключайте спящий режим на хосте и используйте статический LAN IP или Radmin VPN / Tailscale / ZeroTier.
 
 ### Чек-лист перед сессией вдвоём
 - [ ] Клиент и сервер собраны из одного коммита (`git log --oneline -1`), `python server/refresh_pack_index.py` актуален.
-- [ ] На сервере стоит Forge `47.4.0` + Java 17, в `server.properties` заданы `allow-flight=true`, `difficulty=hard`, `max-tick-time=120000`.
+- [ ] На ПК-хосте стоит Forge `47.4.0` + Java 17, в `server.properties` заданы `allow-flight=true`, `difficulty=hard`, `max-tick-time=120000`, `max-players=2`, `white-list=true`, `online-mode=true`.
+- [ ] В `whitelist.json` добавлены оба игрока (`ViteokGGG` и `<НИК_ГЛЕБА>`), порт `25565` разрешён в Windows Firewall на хосте, сон ПК-хоста отключён.
+- [ ] Если Глеб играет не из локальной сети — запущен **Radmin VPN / Tailscale / ZeroTier** на хосте и у Глеба.
 - [ ] В `simplebackups/` появляются `.zip` архивы при активных игроках.
 - [ ] Оба игрока зашли на сервер с одинаковым ганпаком TaCZ и квестами (`6 chapters, 58 quests`).
 - [ ] Создана общая команда **FTB Teams** (`/ftbteams party create ...` + инвайт второго игрока) для синхронизации квестов и игнорирования союзника турелями *TACZ Turrets*.

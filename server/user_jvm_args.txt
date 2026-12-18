@@ -1,6 +1,6 @@
-# Kovcheg v Karantine — Java 17 G1GC (Aikar's Flags for 8-9 GB RAM)
-# For 9 GB RAM replace -Xms8G/-Xmx8G with -Xms9G/-Xmx9G.
-# If running server + client on the same PC, use -Xms4G -Xmx8G.
+# Kovcheg v Karantine — Java 17 G1GC (Aikar's Flags, D7 headless host: 16 GB RAM / Ryzen 5 5600H)
+# Default: 8 GB (-Xms8G -Xmx8G), safe margin for Windows + off-heap JVM/VS2 on a 16 GB host.
+# If background apps are closed, you may raise to 9 GB (-Xms9G -Xmx9G).
 -Xms8G
 -Xmx8G
 -XX:+UseG1GC
