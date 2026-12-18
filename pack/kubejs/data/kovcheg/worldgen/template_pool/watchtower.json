@@ -5,7 +5,16 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "kovcheg:watchtower",
+        "location": "kovcheg:watchtower_a",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "kovcheg:watchtower_b",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }
