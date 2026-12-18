@@ -22,11 +22,11 @@ const BOSS_DROP_ENTITIES = [
 LootJS.modifiers(event => {
   // Проверка валидности всех entity ID в BuiltInRegistries.ENTITY_TYPE
   // (защита от скрытого отката DefaultedRegistry на minecraft:pig)
-  const BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
-  const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
-  let validCount = 0;
-  for (let i = 0; i < BOSS_DROP_ENTITIES.length; i++) {
-    let eid = BOSS_DROP_ENTITIES[i];
+  var BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var validCount = 0;
+  for (var i = 0; i < BOSS_DROP_ENTITIES.length; i++) {
+    var eid = BOSS_DROP_ENTITIES[i];
     if (BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.tryParse(eid))) {
       validCount++;
     } else {

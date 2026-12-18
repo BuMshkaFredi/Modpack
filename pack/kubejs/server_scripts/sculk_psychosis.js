@@ -13,7 +13,7 @@ const PSYCHOSIS_CONFIG = {
 };
 
 function getPsychosisMap(server) {
-  const root = server.persistentData;
+  var root = server.persistentData;
   if (!root.contains('kovcheg_psychosis')) {
     root.put('kovcheg_psychosis', {});
   }
@@ -21,28 +21,28 @@ function getPsychosisMap(server) {
 }
 
 function getPlayerPsychosis(server, uuid) {
-  const map = getPsychosisMap(server);
+  var map = getPsychosisMap(server);
   return map.contains(uuid) ? map.getInt(uuid) : 0;
 }
 
 function setPlayerPsychosis(server, uuid, value) {
-  const clamped = Math.max(0, Math.min(PSYCHOSIS_CONFIG.maxLevel, value));
+  var clamped = Math.max(0, Math.min(PSYCHOSIS_CONFIG.maxLevel, value));
   getPsychosisMap(server).putInt(uuid, clamped);
   return clamped;
 }
 
 function isNearSculkBlocks(player) {
-  const level = player.level;
-  const bx = Math.floor(player.x);
-  const by = Math.floor(player.y);
-  const bz = Math.floor(player.z);
-  const offsets = [
+  var level = player.level;
+  var bx = Math.floor(player.x);
+  var by = Math.floor(player.y);
+  var bz = Math.floor(player.z);
+  var offsets = [
     [0, -1, 0], [2, -1, 0], [-2, -1, 0], [0, -1, 2], [0, -1, -2],
     [3, 0, 3], [-3, 0, -3], [3, 0, -3], [-3, 0, 3]
   ];
-  for (let i = 0; i < offsets.length; i++) {
-    const o = offsets[i];
-    const blockId = String(level.getBlock(bx + o[0], by + o[1], bz + o[2]).id);
+  for (var i = 0; i < offsets.length; i++) {
+    var o = offsets[i];
+    var blockId = String(level.getBlock(bx + o[0], by + o[1], bz + o[2]).id);
     if (blockId.indexOf('sculk') !== -1) {
       return true;
     }
@@ -61,14 +61,14 @@ function getInfectionExposure(player) {
 }
 
 ServerEvents.tick(event => {
-  const server = event.server;
+  var server = event.server;
   if (server.tickCount % PSYCHOSIS_CONFIG.checkIntervalTicks !== 0) return;
 
   server.players.forEach(player => {
     if (player.isCreative() || player.isSpectator()) return;
-    const uuid = String(player.uuid);
-    let level = getPlayerPsychosis(server, uuid);
-    const exposure = getInfectionExposure(player);
+    var uuid = String(player.uuid);
+    var level = getPlayerPsychosis(server, uuid);
+    var exposure = getInfectionExposure(player);
 
     if (exposure > 0) {
       level = setPlayerPsychosis(server, uuid, level + exposure);

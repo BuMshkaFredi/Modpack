@@ -17,14 +17,14 @@ const HIGH_TIER_COMBAT_GEAR = [
 ];
 
 LootJS.modifiers(event => {
-  const mod = event
+  var mod = event
     .addLootTypeModifier(LootType.CHEST)
     .removeLoot('@tacz')
     .removeLoot('@simplyswords')
     .removeLoot(/^aquamirae:(abyssal|terrible)_.*/)
     .removeLoot(/^deeperdarker:warden_.*/);
 
-  for (let i = 0; i < HIGH_TIER_COMBAT_GEAR.length; i++) {
+  for (var i = 0; i < HIGH_TIER_COMBAT_GEAR.length; i++) {
     mod.removeLoot(HIGH_TIER_COMBAT_GEAR[i]);
   }
 });
@@ -66,13 +66,13 @@ function isHighTierCombatGear(itemId) {
 }
 
 ServerEvents.commandRegistry(event => {
-  const { commands: Commands } = event;
-  const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
-  const LootParamsBuilder = Java.loadClass('net.minecraft.world.level.storage.loot.LootParams$Builder');
-  const LootContextParams = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParams');
-  const LootContextParamSets = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParamSets');
-  const Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3');
-  const BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+  var { commands: Commands } = event;
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var LootParamsBuilder = Java.loadClass('net.minecraft.world.level.storage.loot.LootParams$Builder');
+  var LootContextParams = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParams');
+  var LootContextParamSets = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParamSets');
+  var Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3');
+  var BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
 
   event.register(
     Commands.literal('kovcheg_loot_audit')

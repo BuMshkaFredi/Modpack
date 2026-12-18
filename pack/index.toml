@@ -334,11 +334,11 @@ hash = "abe602d1e07e7dcf2ca9b79456829131d20c86d0a973d3dbcb3bdc4ab0614ebf"
 
 [[files]]
 file = "kubejs/server_scripts/boss_balance.js"
-hash = "3ffe7a39fa861c8c0924c5a841334ee5ae3d7467c822e97a52a5cd21c6a21e54"
+hash = "715c402483fdd4b2dbf8474a749f1233d14e288f428d75d3f766ed7cb4838212"
 
 [[files]]
 file = "kubejs/server_scripts/boss_drops.js"
-hash = "7d040f1306ca9e133444f24de84833234737cfd0c705665bc0cc0918cf788ec1"
+hash = "991bc46b8fb14675d5b4beb369c78ae5937388586e66bf300d6aab069061f8b8"
 
 [[files]]
 file = "kubejs/server_scripts/boss_progression.js"
@@ -346,15 +346,15 @@ hash = "cab6b1da5ca7cb2319d069d916200ad457f2498272c407a87af34abc10282669"
 
 [[files]]
 file = "kubejs/server_scripts/difficulty_scaling.js"
-hash = "5fe8060f8465086aba877e36d71a85e5641528c6742fa5dfb76606c2691905d5"
+hash = "aa7669a923d3a5d288fe735d191308bc5db69eb244e1260e6c423b53665a82b9"
 
 [[files]]
 file = "kubejs/server_scripts/horde_director.js"
-hash = "66f942261f0a7f69ba94b8572df18e375a349d29d476749d1dd242e386e877a0"
+hash = "f57314447edfbb33a8e233d730755bfa1d508fbe2c68d9b980e82e99425e6bfe"
 
 [[files]]
 file = "kubejs/server_scripts/loot_cleanup.js"
-hash = "0e238aaf4d3a80832ca388cc67e54b1e5b1275547e24e46fec5f67fe2c7a59c7"
+hash = "67c8a6124740ed431fc05091bb2c374424636af7e9f18821d8c53d1b414c438a"
 
 [[files]]
 file = "kubejs/server_scripts/medblock_recipes.js"
@@ -362,7 +362,7 @@ hash = "be26f200130f2e5928e9a1e3aa03f39cec130d9c2cea111dc88c4fbd25bde10a"
 
 [[files]]
 file = "kubejs/server_scripts/medblock_system.js"
-hash = "bdb74e2c6e79df3ed78939a146b88876b01efb47a0fc874c1cac7b5f0b72ac24"
+hash = "930f8c5bc16daee835743214f9b75acaa723d4181d474cd7d2b16cb93e8902e3"
 
 [[files]]
 file = "kubejs/server_scripts/radar_recipes.js"
@@ -370,11 +370,11 @@ hash = "26acd88a831cb15b0ec69a6f63b4321d49bf7aa976741102db90f7aa416414c8"
 
 [[files]]
 file = "kubejs/server_scripts/radar_system.js"
-hash = "d8249feb277d6bf51256462f060c7742c12334a3658cfef11e4a177e889ea6df"
+hash = "a11915567276bb76d00428c95c949ac735c2d09ec1e3e19a1b287eea1173cc99"
 
 [[files]]
 file = "kubejs/server_scripts/sculk_psychosis.js"
-hash = "8ae683a6559ca0b8a917f40343828ce5d655bd43054cfaa3e50c7b175dbff7b2"
+hash = "f82d2f8cdbd1060a458718e6e6372274f26f0c804710f0bc5c8fc95d06647047"
 
 [[files]]
 file = "kubejs/server_scripts/tags_and_protection.js"
@@ -386,7 +386,7 @@ hash = "0b818af54a6a4c84b9bfb0e6f8ac7676daedbbe52bb02af56e15c860667943dc"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_spawn.js"
-hash = "46e2264ce3ffa3a24d9cdcb4e340c9c8eb54b6cacb798ebbab9bca7a410c026f"
+hash = "7c3ea77744fd08ebe84f0264677203756d4b04ca3b6213f8bd76bce535efaa95"
 
 [[files]]
 file = "kubejs/server_scripts/thunderhawk_thruster_fx.js"
@@ -394,7 +394,7 @@ hash = "811c1b2b7507791e7c0c2110abdd29609577110ad38732dc7b513e98291c66d3"
 
 [[files]]
 file = "kubejs/startup_scripts/difficulty_damage_scaling.js"
-hash = "a864d7793a7cbc552dc78f29a60a06b42c82328e2e03101829be64c838a683e3"
+hash = "0859a5afffab63acbd246c0af167bd680ae947bb7ad26eb5c5621d494bd36e4f"
 
 [[files]]
 file = "kubejs/startup_scripts/medblock_items.js"

@@ -60,3 +60,24 @@
 - `kovcheg_horde status`:
   - `phase=2, notoriety=0, worldDays=0, clock=200, raidCdLeft=0, nodeCdLeft=0, nodes=1, activeRaids=1, defeated=false, aoi=1`.
 - `/spark tps`: `*20.0, 20.0, *20.0, *20.0, *20.0`.
+
+---
+
+## 4. Фикс Rhino `TypeError: redeclaration of var` (все скрипты KubeJS)
+
+После деплоя у владельца всплыл стектрейс:
+`TypeError: redeclaration of var target at script.triggerHordeRaid(server_scripts:horde_director.js:178)`.
+- **Причина:** в движке Rhino 1.7 (KubeJS `2001.6.5-build.26`) `const`/`let` внутри вложенных блоков (`if`/`try`/`for`) и при повторном вызове функций с одинаковыми локальными именами (`const target` в `spawnScoutPatrol` и `triggerHordeRaid`) вызывают `TypeError: redeclaration of var ...` в общем скриптовом скоупе. В headless-прогоне без онлайн-игроков (`anchor.players.length === 0`) ветка `if (anchor.players.length > 0)` не выполнялась, поэтому ошибка проявилась только в живой игре.
+- **Что сделано:**
+  - Во всех `10` скриптах `pack/kubejs/` (`difficulty_damage_scaling.js`, `boss_balance.js`, `boss_drops.js`, `difficulty_scaling.js`, `horde_director.js`, `loot_cleanup.js`, `medblock_system.js`, `radar_system.js`, `sculk_psychosis.js`, `thunderhawk_spawn.js`) все вложенные `const`/`let` переведены на `var`; повторный аудит подтвердил `0` вложенных `const`/`let` и `0` межфайловых коллизий верхнего уровня.
+  - В `horde_director.js` переменные `target` переименованы в `scoutTarget` и `raidTarget`, добавлена команда `/kovcheg_horde selftest` для проверки веток с игроком без онлайн-клиента.
+- **Проверка** ([tools/server-smoke-rhino-const-fix.log](../tools/server-smoke-rhino-const-fix.log)): `Done (7.228s)!`, `5/5` startup + `16/16` server KubeJS (`0` ошибок), `kovcheg_horde reset → phase2 → selftest → test_scout → test_raid (skipped) → status`: `selftest -> scout_ok, raid=started`, `0` ошибок `TypeError`/`redeclaration`/`NaN`, `*20.0` TPS.
+
+---
+
+## 5. Разбор `StructureDebuggerModule | StructurePlacer | Failure, blockInfoList is Empty`
+
+По байткоду `sculkhorde-1.20.1-0.12.7.jar` (`StructureUtil$StructurePlacer` и её вызывающие классы):
+- `StructurePlacer` вызывается **только** из `StructureCoreBlockEntity` (и dev-инструментов `DevWand` / `DevStructureTesterBlockEntity`), **не из `RaidEvent`**.
+- Сообщение появляется, когда `StructureTemplate$Palette.blocks()` возвращает пустой список при попытке разместить внутреннюю структуру *Sculk Horde* — после этого `StructurePlacer` переходит в `FINISHED`.
+- **На рейды это не влияет**; отдельной настройки для отключения в конфиге *Sculk Horde* нет (особенность самой версии `0.12.7`).

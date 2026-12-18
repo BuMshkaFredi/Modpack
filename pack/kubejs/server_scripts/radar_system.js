@@ -44,7 +44,7 @@ const RADAR_TIERS = {
 };
 
 function getCompassBearing(dx, dz) {
-  const deg = ((Math.atan2(dz, dx) * 180 / Math.PI) + 360) % 360;
+  var deg = ((Math.atan2(dz, dx) * 180 / Math.PI) + 360) % 360;
   // В Minecraft: +X = Восток (0°), +Z = Юг (90°), -X = Запад (180°), -Z = Север (270°)
   if (deg >= 337.5 || deg < 22.5) return { dir: 'Восток (+X)', deg: Math.round(deg) };
   if (deg < 67.5) return { dir: 'Юго-Восток (+X,+Z)', deg: Math.round(deg) };
@@ -107,21 +107,21 @@ function locateRadarTarget(level, originPos, target) {
 
 function consumeRedstoneFromPlayer(player, amount) {
   if (player.isCreative()) return true;
-  const inv = player.inventory;
-  let total = 0;
-  for (let i = 0; i < inv.getContainerSize(); i++) {
-    let st = inv.getItem(i);
+  var inv = player.inventory;
+  var total = 0;
+  for (var i = 0; i < inv.getContainerSize(); i++) {
+    var st = inv.getItem(i);
     if (!st.isEmpty() && String(st.id) === 'minecraft:redstone') {
       total += st.count;
     }
   }
   if (total < amount) return false;
 
-  let remaining = amount;
-  for (let j = 0; j < inv.getContainerSize() && remaining > 0; j++) {
-    let st2 = inv.getItem(j);
+  var remaining = amount;
+  for (var j = 0; j < inv.getContainerSize() && remaining > 0; j++) {
+    var st2 = inv.getItem(j);
     if (!st2.isEmpty() && String(st2.id) === 'minecraft:redstone') {
-      let take = Math.min(remaining, st2.count);
+      var take = Math.min(remaining, st2.count);
       st2.shrink(take);
       remaining -= take;
     }
@@ -130,15 +130,15 @@ function consumeRedstoneFromPlayer(player, amount) {
 }
 
 ItemEvents.rightClicked(event => {
-  const item = event.item;
-  const player = event.player;
-  const level = event.level;
+  var item = event.item;
+  var player = event.player;
+  var level = event.level;
   if (level.isClientSide() || !player) return;
 
-  const cfg = RADAR_TIERS[String(item.id)];
+  var cfg = RADAR_TIERS[String(item.id)];
   if (!cfg) return;
 
-  let idx = 0;
+  var idx = 0;
   if (item.nbt && item.nbt.contains('kovcheg_radar_idx')) {
     idx = item.nbt.getInt('kovcheg_radar_idx') % cfg.targets.length;
   }
@@ -146,7 +146,7 @@ ItemEvents.rightClicked(event => {
   if (player.isShiftKeyDown()) {
     idx = (idx + 1) % cfg.targets.length;
     item.getOrCreateTag().putInt('kovcheg_radar_idx', idx);
-    const nextTarget = cfg.targets[idx];
+    var nextTarget = cfg.targets[idx];
     player.tell(Text.aqua(`[Радар T${cfg.tier}] Выбрана цель (${idx + 1}/${cfg.targets.length}): ${nextTarget.name}`));
     return;
   }
@@ -156,8 +156,8 @@ ItemEvents.rightClicked(event => {
     return;
   }
 
-  const target = cfg.targets[idx];
-  const currentDim = String(level.dimension);
+  var target = cfg.targets[idx];
+  var currentDim = String(level.dimension);
   if (currentDim !== target.dim) {
     player.tell(Text.yellow(`[Радар T${cfg.tier}] Цель «${target.name}» находится в измерении ${target.dim} (вы сейчас в ${currentDim}).`));
     return;
@@ -169,7 +169,7 @@ ItemEvents.rightClicked(event => {
   }
 
   player.addItemCooldown(item.item, RADAR_COOLDOWN_TICKS);
-  const res = locateRadarTarget(level, player.blockPosition(), target);
+  var res = locateRadarTarget(level, player.blockPosition(), target);
   if (res.error) {
     player.tell(Text.red(`[Радар T${cfg.tier}] Ошибка: ${res.error}`));
     return;
@@ -179,27 +179,27 @@ ItemEvents.rightClicked(event => {
     return;
   }
 
-  const dx = res.x - player.x;
-  const dz = res.z - player.z;
-  const dist = Math.round(Math.sqrt(dx * dx + dz * dz));
-  const bearing = getCompassBearing(dx, dz);
-  const yInfo = target.kind === 'biome' ? ` Y=${res.y}` : '';
+  var dx = res.x - player.x;
+  var dz = res.z - player.z;
+  var dist = Math.round(Math.sqrt(dx * dx + dz * dz));
+  var bearing = getCompassBearing(dx, dz);
+  var yInfo = target.kind === 'biome' ? ` Y=${res.y}` : '';
   player.tell(Text.green(`[Радар T${cfg.tier}] ${target.name}: (${res.x},${yInfo} ${res.z}) | ${dist} бл. | Курс: ${bearing.dir}`));
 });
 
 ServerEvents.commandRegistry(event => {
-  const { commands: Commands } = event;
-  const IntegerArgumentType = Java.loadClass('com.mojang.brigadier.arguments.IntegerArgumentType');
-  const BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
-  const ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
-  const Registries = Java.loadClass('net.minecraft.core.registries.Registries');
-  const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var { commands: Commands } = event;
+  var IntegerArgumentType = Java.loadClass('com.mojang.brigadier.arguments.IntegerArgumentType');
+  var BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
+  var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
+  var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
 
   event.register(
     Commands.literal('kovcheg_radar')
       .requires(src => src.hasPermission(2))
       .then(Commands.literal('status').executes(ctx => {
-        const tiersCount = Object.keys(RADAR_TIERS).length;
+        var tiersCount = Object.keys(RADAR_TIERS).length;
         ctx.source.server.tell(Text.aqua(`[KovchegRadar] Активно тиров: ${tiersCount}, КД=${RADAR_COOLDOWN_TICKS} тиков.`));
         return 1;
       }))

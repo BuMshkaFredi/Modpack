@@ -23,51 +23,51 @@ const THUNDERHAWK_CFG = {
 const HeightmapTypes = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types');
 
 function preloadThunderhawkChunks(overworld) {
-  const minCx = Math.floor((THUNDERHAWK_CFG.originX - 8) / 16);
-  const maxCx = Math.floor((THUNDERHAWK_CFG.originX + THUNDERHAWK_CFG.sizeX + 8) / 16);
-  const minCz = Math.floor((THUNDERHAWK_CFG.originZ - 8) / 16);
-  const maxCz = Math.floor((THUNDERHAWK_CFG.originZ + THUNDERHAWK_CFG.sizeZ + 12) / 16);
-  for (let cx = minCx; cx <= maxCx; cx++) {
-    for (let cz = minCz; cz <= maxCz; cz++) {
+  var minCx = Math.floor((THUNDERHAWK_CFG.originX - 8) / 16);
+  var maxCx = Math.floor((THUNDERHAWK_CFG.originX + THUNDERHAWK_CFG.sizeX + 8) / 16);
+  var minCz = Math.floor((THUNDERHAWK_CFG.originZ - 8) / 16);
+  var maxCz = Math.floor((THUNDERHAWK_CFG.originZ + THUNDERHAWK_CFG.sizeZ + 12) / 16);
+  for (var cx = minCx; cx <= maxCx; cx++) {
+    for (var cz = minCz; cz <= maxCz; cz++) {
       overworld.getChunk(cx, cz);
     }
   }
 }
 
 function computeThunderhawkBaseY(overworld) {
-  const samples = [
+  var samples = [
     [THUNDERHAWK_CFG.centerX, THUNDERHAWK_CFG.centerZ],
     [THUNDERHAWK_CFG.originX + 3, THUNDERHAWK_CFG.originZ + 3],
     [THUNDERHAWK_CFG.originX + THUNDERHAWK_CFG.sizeX - 3, THUNDERHAWK_CFG.originZ + 3],
     [THUNDERHAWK_CFG.originX + 3, THUNDERHAWK_CFG.originZ + THUNDERHAWK_CFG.sizeZ - 3],
     [THUNDERHAWK_CFG.originX + THUNDERHAWK_CFG.sizeX - 3, THUNDERHAWK_CFG.originZ + THUNDERHAWK_CFG.sizeZ - 3]
   ];
-  const heights = samples
+  var heights = samples
     .map(pt => Number(overworld.getHeight(HeightmapTypes.MOTION_BLOCKING_NO_LEAVES, pt[0], pt[1])))
     .sort((a, b) => a - b);
-  const medianY = heights[Math.floor(heights.length / 2)];
+  var medianY = heights[Math.floor(heights.length / 2)];
   return Math.max(63, Math.min(200, medianY));
 }
 
 function placeThunderhawkWreck(server) {
-  const pdata = server.persistentData;
+  var pdata = server.persistentData;
   if (pdata.getBoolean(THUNDERHAWK_CFG.flagKey)) {
     return false;
   }
 
-  const overworld = server.overworld();
+  var overworld = server.overworld();
   if (!overworld) {
     console.error('[Kovcheg/Thunderhawk] Overworld is not ready yet.');
     return false;
   }
 
   preloadThunderhawkChunks(overworld);
-  const baseY = computeThunderhawkBaseY(overworld);
-  const ox = THUNDERHAWK_CFG.originX;
-  const oz = THUNDERHAWK_CFG.originZ;
-  const maxX = ox + THUNDERHAWK_CFG.sizeX - 1;
-  const maxY = baseY + THUNDERHAWK_CFG.sizeY + 2;
-  const maxZ = oz + THUNDERHAWK_CFG.sizeZ - 1;
+  var baseY = computeThunderhawkBaseY(overworld);
+  var ox = THUNDERHAWK_CFG.originX;
+  var oz = THUNDERHAWK_CFG.originZ;
+  var maxX = ox + THUNDERHAWK_CFG.sizeX - 1;
+  var maxY = baseY + THUNDERHAWK_CFG.sizeY + 2;
+  var maxZ = oz + THUNDERHAWK_CFG.sizeZ - 1;
 
   // 1. Расчищаем коробку над площадкой и укрепляем грунт под ней (coarse_dirt входит в assemble_blacklist Eureka)
   server.runCommandSilent(`execute in minecraft:overworld run fill ${ox - 1} ${baseY} ${oz - 1} ${maxX + 1} ${maxY} ${maxZ + 1} minecraft:air`);
@@ -81,10 +81,10 @@ function placeThunderhawkWreck(server) {
   server.runCommandSilent(`execute in minecraft:overworld run place template ${THUNDERHAWK_CFG.templateId} ${ox} ${baseY} ${oz}`);
 
   // 3. Проверяем наличие ключевого сундука внутри
-  const c1x = ox + THUNDERHAWK_CFG.chest1Offset[0];
-  const c1y = baseY + THUNDERHAWK_CFG.chest1Offset[1];
-  const c1z = oz + THUNDERHAWK_CFG.chest1Offset[2];
-  const chest1 = overworld.getBlock(c1x, c1y, c1z);
+  var c1x = ox + THUNDERHAWK_CFG.chest1Offset[0];
+  var c1y = baseY + THUNDERHAWK_CFG.chest1Offset[1];
+  var c1z = oz + THUNDERHAWK_CFG.chest1Offset[2];
+  var chest1 = overworld.getBlock(c1x, c1y, c1z);
   if (!chest1 || chest1.id !== 'minecraft:chest') {
     console.error(`[Kovcheg/Thunderhawk] Placement check failed at (${c1x}, ${c1y}, ${c1z}), got ${chest1 ? chest1.id : 'null'}`);
     return false;
@@ -113,33 +113,33 @@ function placeThunderhawkWreck(server) {
 }
 
 ServerEvents.loaded(event => {
-  const server = event.server;
+  var server = event.server;
   server.scheduleInTicks(40, () => {
     placeThunderhawkWreck(server);
   });
 });
 
 ServerEvents.commandRegistry(event => {
-  const { commands: Commands } = event;
+  var { commands: Commands } = event;
   event.register(
     Commands.literal('kovcheg_ship')
       .requires(src => src.hasPermission(2))
       .then(
         Commands.literal('info').executes(ctx => {
-          const server = ctx.source.server;
-          const pdata = server.persistentData;
-          const placed = pdata.getBoolean(THUNDERHAWK_CFG.flagKey);
-          const baseY = pdata.contains(THUNDERHAWK_CFG.yKey) ? pdata.getInt(THUNDERHAWK_CFG.yKey) : -1;
-          const overworld = server.overworld();
-          let c1Info = 'none';
-          let c2Info = 'none';
+          var server = ctx.source.server;
+          var pdata = server.persistentData;
+          var placed = pdata.getBoolean(THUNDERHAWK_CFG.flagKey);
+          var baseY = pdata.contains(THUNDERHAWK_CFG.yKey) ? pdata.getInt(THUNDERHAWK_CFG.yKey) : -1;
+          var overworld = server.overworld();
+          var c1Info = 'none';
+          var c2Info = 'none';
           if (placed && baseY >= 0 && overworld) {
-            const c1 = overworld.getBlock(
+            var c1 = overworld.getBlock(
               THUNDERHAWK_CFG.originX + THUNDERHAWK_CFG.chest1Offset[0],
               baseY + THUNDERHAWK_CFG.chest1Offset[1],
               THUNDERHAWK_CFG.originZ + THUNDERHAWK_CFG.chest1Offset[2]
             );
-            const c2 = overworld.getBlock(
+            var c2 = overworld.getBlock(
               THUNDERHAWK_CFG.originX + THUNDERHAWK_CFG.chest2Offset[0],
               baseY + THUNDERHAWK_CFG.chest2Offset[1],
               THUNDERHAWK_CFG.originZ + THUNDERHAWK_CFG.chest2Offset[2]
@@ -147,8 +147,8 @@ ServerEvents.commandRegistry(event => {
             c1Info = c1 ? `${c1.id}(items=${c1.inventory ? c1.inventory.allItems.size() : '?'})` : 'null';
             c2Info = c2 ? `${c2.id}(items=${c2.inventory ? c2.inventory.allItems.size() : '?'})` : 'null';
           }
-          const activeShipId = pdata.contains('kovcheg_thunderhawk_ship_id') ? String(pdata.getString('kovcheg_thunderhawk_ship_id') || '') : '';
-          const protectMode = activeShipId ? `ship(${activeShipId})` : 'ground';
+          var activeShipId = pdata.contains('kovcheg_thunderhawk_ship_id') ? String(pdata.getString('kovcheg_thunderhawk_ship_id') || '') : '';
+          var protectMode = activeShipId ? `ship(${activeShipId})` : 'ground';
           ctx.source.sendSuccess(
             Text.of(`[Kovcheg/Thunderhawk] template=${THUNDERHAWK_CFG.templateId}(${THUNDERHAWK_CFG.versionTag}) placed=${placed} protect_mode=${protectMode} center=(${THUNDERHAWK_CFG.centerX}, ${baseY}, ${THUNDERHAWK_CFG.centerZ}) origin=(${THUNDERHAWK_CFG.originX}, ${baseY}, ${THUNDERHAWK_CFG.originZ}) chest1=${c1Info} chest2=${c2Info}`),
             false
@@ -158,19 +158,19 @@ ServerEvents.commandRegistry(event => {
       )
       .then(
         Commands.literal('respawn').executes(ctx => {
-          const server = ctx.source.server;
-          const pdata = server.persistentData;
-          const overworld = server.overworld();
+          var server = ctx.source.server;
+          var pdata = server.persistentData;
+          var overworld = server.overworld();
           if (overworld) {
             preloadThunderhawkChunks(overworld);
-            const clearY = pdata.contains(THUNDERHAWK_CFG.yKey)
+            var clearY = pdata.contains(THUNDERHAWK_CFG.yKey)
               ? pdata.getInt(THUNDERHAWK_CFG.yKey)
               : computeThunderhawkBaseY(overworld);
             // Зачищаем старую область с запасом под v1 (27x12x32 с origin 307, 224)
             server.runCommandSilent(`execute in minecraft:overworld run fill 306 ${clearY} 223 334 ${clearY + 14} 256 minecraft:air`);
           }
           pdata.putBoolean(THUNDERHAWK_CFG.flagKey, false);
-          const ok = placeThunderhawkWreck(server);
+          var ok = placeThunderhawkWreck(server);
           ctx.source.sendSuccess(
             Text.of(`[Kovcheg/Thunderhawk] respawn=${ok} center=(${THUNDERHAWK_CFG.centerX}, ${pdata.getInt(THUNDERHAWK_CFG.yKey)}, ${THUNDERHAWK_CFG.centerZ})`),
             true

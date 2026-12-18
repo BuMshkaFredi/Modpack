@@ -92,15 +92,15 @@ const ARMOR_SLOTS = [
 ];
 
 function getWorldDayTime(server) {
-  const ow = server.overworld();
-  const raw = (typeof ow.dayTime === 'function') ? ow.dayTime() : Number(ow.dayTime);
+  var ow = server.overworld();
+  var raw = (typeof ow.dayTime === 'function') ? ow.dayTime() : Number(ow.dayTime);
   return Math.max(0, Number(raw) || 0);
 }
 
 function getWorldDifficulty(server) {
-  const dayTime = getWorldDayTime(server);
-  const steps = Math.floor(dayTime / 2400);
-  const d = Math.min(250.0, Math.round(steps) * 0.1);
+  var dayTime = getWorldDayTime(server);
+  var steps = Math.floor(dayTime / 2400);
+  var d = Math.min(250.0, Math.round(steps) * 0.1);
   return Math.round(d * 10) / 10;
 }
 
@@ -120,13 +120,13 @@ function isScalableHostile(entity) {
   if (!entity || !entity.isAlive() || entity.player) return false;
   if (!(entity instanceof DS_Mob) || !(entity instanceof DS_Enemy)) return false;
   if (entity instanceof DS_Tamable && entity.getOwnerUUID && entity.getOwnerUUID() !== null) return false;
-  const typeId = String(entity.type);
+  var typeId = String(entity.type);
   if (DIFF_BLACKLIST[typeId]) return false;
   return true;
 }
 
 function setAttrModifier(entity, attrKey, uuid, name, value, op) {
-  const attr = entity.getAttribute(attrKey);
+  var attr = entity.getAttribute(attrKey);
   if (!attr) return;
   if (attr.getModifier(uuid) !== null) {
     attr.removeModifier(uuid);
@@ -138,17 +138,17 @@ function setAttrModifier(entity, attrKey, uuid, name, value, op) {
 
 function applyDifficultyToEntity(entity, d, isInitialSpawn) {
   if (!isScalableHostile(entity)) return false;
-  const pdata = entity.persistentData;
-  const hadKey = pdata.contains('kovcheg_diff_applied');
+  var pdata = entity.persistentData;
+  var hadKey = pdata.contains('kovcheg_diff_applied');
   if (hadKey) {
-    const prev = Number(pdata.getDouble('kovcheg_diff_applied'));
+    var prev = Number(pdata.getDouble('kovcheg_diff_applied'));
     if (Math.abs(prev - d) < 0.001) return false;
   }
 
-  const m = computeMultipliers(d);
-  const oldMax = Number(entity.maxHealth);
-  const oldHp = Number(entity.health);
-  const ratio = oldMax > 0 ? Math.min(1.0, Math.max(0.01, oldHp / oldMax)) : 1.0;
+  var m = computeMultipliers(d);
+  var oldMax = Number(entity.maxHealth);
+  var oldHp = Number(entity.health);
+  var ratio = oldMax > 0 ? Math.min(1.0, Math.max(0.01, oldHp / oldMax)) : 1.0;
 
   setAttrModifier(entity, DS_Attributes.MAX_HEALTH, DS_HP_UUID, 'kovcheg_diff_hp', m.hpMult - 1.0, DS_ModOp.MULTIPLY_TOTAL);
   setAttrModifier(entity, DS_Attributes.ATTACK_DAMAGE, DS_DMG_UUID, 'kovcheg_diff_dmg', m.dmgMult - 1.0, DS_ModOp.MULTIPLY_TOTAL);
@@ -157,7 +157,7 @@ function applyDifficultyToEntity(entity, d, isInitialSpawn) {
 
   pdata.putDouble('kovcheg_diff_applied', d);
 
-  const newMax = Number(entity.maxHealth);
+  var newMax = Number(entity.maxHealth);
   if (isInitialSpawn || !hadKey) {
     entity.setHealth(newMax);
   } else {
@@ -168,20 +168,20 @@ function applyDifficultyToEntity(entity, d, isInitialSpawn) {
 
 function tryRollArmor(entity, d) {
   if (d < 10.0) return;
-  const typeId = String(entity.type);
+  var typeId = String(entity.type);
   if (!ARMOR_ELIGIBLE[typeId]) return;
-  const pdata = entity.persistentData;
+  var pdata = entity.persistentData;
   if (pdata.getBoolean('kovcheg_diff_armor_rolled')) return;
   pdata.putBoolean('kovcheg_diff_armor_rolled', true);
 
-  const baseChance = Math.min(0.75, 0.10 + d * 0.003);
+  var baseChance = Math.min(0.75, 0.10 + d * 0.003);
   if (Math.random() > baseChance) return;
 
-  const addChance = 0.30;
-  const enchantChance = Math.min(0.70, 0.20 + d * 0.002);
-  const protLvl = d >= 200 ? 3 : (d >= 100 ? 2 : 1);
+  var addChance = 0.30;
+  var enchantChance = Math.min(0.70, 0.20 + d * 0.002);
+  var protLvl = d >= 200 ? 3 : (d >= 100 ? 2 : 1);
 
-  let mat = 'leather';
+  var mat = 'leather';
   if (d >= 160) {
     mat = (Math.random() < 0.35) ? 'diamond' : 'iron';
   } else if (d >= 80) {
@@ -190,14 +190,14 @@ function tryRollArmor(entity, d) {
     mat = (Math.random() < 0.5) ? 'chainmail' : 'golden';
   }
 
-  for (let i = 0; i < ARMOR_SLOTS.length; i++) {
+  for (var i = 0; i < ARMOR_SLOTS.length; i++) {
     if (i > 0 && Math.random() > addChance) continue;
-    const entry = ARMOR_SLOTS[i];
+    var entry = ARMOR_SLOTS[i];
     try {
-      const cur = entity.getItemBySlot(entry.slot);
+      var cur = entity.getItemBySlot(entry.slot);
       if (!cur || cur.isEmpty()) {
-        const pieceMat = (mat === 'diamond' && i > 1) ? 'iron' : mat;
-        const stack = Item.of(`minecraft:${pieceMat}_${entry.suffix}`);
+        var pieceMat = (mat === 'diamond' && i > 1) ? 'iron' : mat;
+        var stack = Item.of(`minecraft:${pieceMat}_${entry.suffix}`);
         if (Math.random() < enchantChance) {
           stack.enchant('minecraft:protection', protLvl);
         }
@@ -211,7 +211,7 @@ function tryRollArmor(entity, d) {
 }
 
 function syncAllLoadedEntities(server, d) {
-  let updated = 0;
+  var updated = 0;
   server.allLevels.forEach(lvl => {
     lvl.entities.forEach(ent => {
       if (isScalableHostile(ent)) {
@@ -225,18 +225,18 @@ function syncAllLoadedEntities(server, d) {
 }
 
 EntityEvents.spawned(event => {
-  const ent = event.entity;
-  const srv = event.server;
+  var ent = event.entity;
+  var srv = event.server;
   if (!srv || !isScalableHostile(ent)) return;
 
-  const d = getWorldDifficulty(srv);
+  var d = getWorldDifficulty(srv);
   applyDifficultyToEntity(ent, d, true);
   tryRollArmor(ent, d);
 
   // Повторная синхронизация через 1 тик, чтобы корректно состыковаться с boss_balance.js
   srv.scheduleInTicks(1, () => {
     if (ent && ent.isAlive()) {
-      const curD = getWorldDifficulty(srv);
+      var curD = getWorldDifficulty(srv);
       applyDifficultyToEntity(ent, curD, true);
       ent.setHealth(ent.maxHealth);
     }
@@ -244,12 +244,12 @@ EntityEvents.spawned(event => {
 });
 
 ServerEvents.tick(event => {
-  const srv = event.server;
+  var srv = event.server;
   if (!srv || srv.tickCount % 200 !== 0) return;
 
-  const d = getWorldDifficulty(srv);
-  const sdata = srv.persistentData;
-  const prevD = sdata.contains('kovcheg_difficulty') ? Number(sdata.getDouble('kovcheg_difficulty')) : -1.0;
+  var d = getWorldDifficulty(srv);
+  var sdata = srv.persistentData;
+  var prevD = sdata.contains('kovcheg_difficulty') ? Number(sdata.getDouble('kovcheg_difficulty')) : -1.0;
 
   if (Math.abs(prevD - d) >= 0.05) {
     sdata.putDouble('kovcheg_difficulty', d);
@@ -258,16 +258,16 @@ ServerEvents.tick(event => {
 });
 
 ServerEvents.commandRegistry(event => {
-  const { commands: Commands } = event;
+  var { commands: Commands } = event;
   event.register(
     Commands.literal('kovcheg_diff')
       .then(
         Commands.literal('info').executes(ctx => {
-          const srv = ctx.source.server;
-          const dayTime = getWorldDayTime(srv);
-          const day = (dayTime / 24000).toFixed(2);
-          const d = getWorldDifficulty(srv);
-          const m = computeMultipliers(d);
+          var srv = ctx.source.server;
+          var dayTime = getWorldDayTime(srv);
+          var day = (dayTime / 24000).toFixed(2);
+          var d = getWorldDifficulty(srv);
+          var m = computeMultipliers(d);
           ctx.source.sendSuccess(
             Text.of(
               `[KovchegDiff] day=${day} (dayTime=${dayTime}) d=${d.toFixed(1)}/250.0 | ` +
@@ -284,10 +284,10 @@ ServerEvents.commandRegistry(event => {
         Commands.literal('sync')
           .requires(src => src.hasPermission(2))
           .executes(ctx => {
-            const srv = ctx.source.server;
-            const d = getWorldDifficulty(srv);
+            var srv = ctx.source.server;
+            var d = getWorldDifficulty(srv);
             srv.persistentData.putDouble('kovcheg_difficulty', d);
-            const cnt = syncAllLoadedEntities(srv, d);
+            var cnt = syncAllLoadedEntities(srv, d);
             ctx.source.sendSuccess(
               Text.of(`[KovchegDiff] Synced d=${d.toFixed(1)} across ${cnt} loaded hostile entities.`),
               true
@@ -403,13 +403,13 @@ ServerEvents.commandRegistry(event => {
               console.error('[KovchegDiffTest] EXCEPTION: ' + err);
               ctx.source.sendFailure(Text.of('[KovchegDiffTest] EXCEPTION: ' + err));
             } finally {
-              for (let i = 0; i < spawned.length; i++) {
+              for (var i = 0; i < spawned.length; i++) {
                 try { spawned[i].discard(); } catch (e) {}
               }
               setDayTimeSafe(origTime);
             }
 
-            const summary = `[KovchegDiffTest] PASS ${passed}/${total}`;
+            var summary = `[KovchegDiffTest] PASS ${passed}/${total}`;
             console.info(summary);
             ctx.source.sendSuccess(Text.of(summary), false);
             return (passed === total) ? 1 : 0;

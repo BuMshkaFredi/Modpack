@@ -26,7 +26,7 @@ const MedblockModOp = Java.loadClass('net.minecraft.world.entity.ai.attributes.A
 const MEDBLOCK_UUID = MedblockUUID.fromString(MEDBLOCK_CONFIG.modifierUuidStr);
 
 function getMedblockRoot(server) {
-  const root = server.persistentData;
+  var root = server.persistentData;
   if (!root.contains('kovcheg_medblock')) {
     root.put('kovcheg_medblock', {});
   }
@@ -34,13 +34,13 @@ function getMedblockRoot(server) {
 }
 
 function getPlayerMedState(server, uuidStr) {
-  const map = getMedblockRoot(server);
+  var map = getMedblockRoot(server);
   if (!map.contains(uuidStr)) {
     map.put(uuidStr, { trauma_hp: 0, survived_ticks: 0 });
   }
-  const entry = map.getCompound(uuidStr);
-  const trauma = entry.contains('trauma_hp') ? entry.getInt('trauma_hp') : 0;
-  const survived = entry.contains('survived_ticks') ? Number(entry.getLong('survived_ticks')) : 0;
+  var entry = map.getCompound(uuidStr);
+  var trauma = entry.contains('trauma_hp') ? entry.getInt('trauma_hp') : 0;
+  var survived = entry.contains('survived_ticks') ? Number(entry.getLong('survived_ticks')) : 0;
   return {
     trauma_hp: Math.max(0, Math.min(MEDBLOCK_CONFIG.maxTraumaHp, trauma)),
     survived_ticks: Math.max(0, survived)
@@ -48,9 +48,9 @@ function getPlayerMedState(server, uuidStr) {
 }
 
 function setPlayerMedState(server, uuidStr, traumaHp, survivedTicks) {
-  const clampedTrauma = Math.max(0, Math.min(MEDBLOCK_CONFIG.maxTraumaHp, Math.round(traumaHp)));
-  const clampedTicks = Math.max(0, Math.round(survivedTicks));
-  const map = getMedblockRoot(server);
+  var clampedTrauma = Math.max(0, Math.min(MEDBLOCK_CONFIG.maxTraumaHp, Math.round(traumaHp)));
+  var clampedTicks = Math.max(0, Math.round(survivedTicks));
+  var map = getMedblockRoot(server);
   map.put(uuidStr, {
     trauma_hp: clampedTrauma,
     survived_ticks: clampedTicks
@@ -69,7 +69,7 @@ function buildTraumaModifier(traumaHp) {
 
 function applyMedblockModifier(player, traumaHp) {
   if (!player) return false;
-  const attr = player.getAttribute(MedblockAttributes.MAX_HEALTH);
+  var attr = player.getAttribute(MedblockAttributes.MAX_HEALTH);
   if (!attr) return false;
 
   attr.removeModifier(MEDBLOCK_UUID);
@@ -83,10 +83,10 @@ function applyMedblockModifier(player, traumaHp) {
 }
 
 function syncPlayerModifierIfNeeded(player, traumaHp) {
-  const attr = player.getAttribute(MedblockAttributes.MAX_HEALTH);
+  var attr = player.getAttribute(MedblockAttributes.MAX_HEALTH);
   if (!attr) return;
-  const existing = attr.getModifier(MEDBLOCK_UUID);
-  const expectedAmount = -traumaHp;
+  var existing = attr.getModifier(MEDBLOCK_UUID);
+  var expectedAmount = -traumaHp;
   if (traumaHp <= 0) {
     if (existing !== null) {
       applyMedblockModifier(player, 0);
@@ -99,18 +99,18 @@ function syncPlayerModifierIfNeeded(player, traumaHp) {
 }
 
 EntityEvents.death(event => {
-  const entity = event.entity;
+  var entity = event.entity;
   if (!entity || !entity.isPlayer()) return;
   if (entity.isCreative() || entity.isSpectator()) return;
 
-  const server = event.server;
-  const uuidStr = String(entity.uuid);
-  const prev = getPlayerMedState(server, uuidStr);
-  const nextTrauma = Math.min(MEDBLOCK_CONFIG.maxTraumaHp, prev.trauma_hp + MEDBLOCK_CONFIG.traumaPerDeath);
+  var server = event.server;
+  var uuidStr = String(entity.uuid);
+  var prev = getPlayerMedState(server, uuidStr);
+  var nextTrauma = Math.min(MEDBLOCK_CONFIG.maxTraumaHp, prev.trauma_hp + MEDBLOCK_CONFIG.traumaPerDeath);
   setPlayerMedState(server, uuidStr, nextTrauma, 0);
 
-  const lostHearts = Math.floor(nextTrauma / 2);
-  const maxLostHearts = Math.floor(MEDBLOCK_CONFIG.maxTraumaHp / 2);
+  var lostHearts = Math.floor(nextTrauma / 2);
+  var maxLostHearts = Math.floor(MEDBLOCK_CONFIG.maxTraumaHp / 2);
   if (nextTrauma > prev.trauma_hp) {
     entity.tell(Text.red(`[Медблок] Травма от смерти: −1 макс. сердце (всего −${lostHearts}/${maxLostHearts} сер.).`));
   } else {
@@ -119,8 +119,8 @@ EntityEvents.death(event => {
 });
 
 function scheduleSyncForPlayer(server, uuidStr) {
-  const state = getPlayerMedState(server, uuidStr);
-  const p0 = server.getPlayer(MedblockUUID.fromString(uuidStr));
+  var state = getPlayerMedState(server, uuidStr);
+  var p0 = server.getPlayer(MedblockUUID.fromString(uuidStr));
   if (p0) applyMedblockModifier(p0, state.trauma_hp);
 
   server.scheduleInTicks(5, () => {
@@ -133,23 +133,23 @@ function scheduleSyncForPlayer(server, uuidStr) {
 }
 
 PlayerEvents.loggedIn(event => {
-  const player = event.player;
+  var player = event.player;
   scheduleSyncForPlayer(event.server, String(player.uuid));
 });
 
 PlayerEvents.respawned(event => {
-  const player = event.player;
+  var player = event.player;
   scheduleSyncForPlayer(event.server, String(player.uuid));
 });
 
 ServerEvents.tick(event => {
-  const server = event.server;
+  var server = event.server;
   if (server.tickCount % MEDBLOCK_CONFIG.tickInterval !== 0) return;
 
   server.players.forEach(player => {
     if (player.isCreative() || player.isSpectator()) return;
-    const uuidStr = String(player.uuid);
-    let state = getPlayerMedState(server, uuidStr);
+    var uuidStr = String(player.uuid);
+    var state = getPlayerMedState(server, uuidStr);
 
     // Заодно гарантирует сохранение штрафа при смене измерений (Nether/End/Otherside/Maelstrom)
     syncPlayerModifierIfNeeded(player, state.trauma_hp);
@@ -161,9 +161,9 @@ ServerEvents.tick(event => {
       return;
     }
 
-    let nextTicks = state.survived_ticks + MEDBLOCK_CONFIG.tickInterval;
-    let nextTrauma = state.trauma_hp;
-    let recoveredHearts = 0;
+    var nextTicks = state.survived_ticks + MEDBLOCK_CONFIG.tickInterval;
+    var nextTrauma = state.trauma_hp;
+    var recoveredHearts = 0;
 
     while (nextTicks >= MEDBLOCK_CONFIG.recoveryTicks && nextTrauma > 0) {
       nextTicks -= MEDBLOCK_CONFIG.recoveryTicks;
@@ -185,20 +185,20 @@ ServerEvents.tick(event => {
 });
 
 ItemEvents.rightClicked('kubejs:bio_medkit_t1', event => {
-  const player = event.player;
-  const item = event.item;
+  var player = event.player;
+  var item = event.item;
   if (event.hand !== 'main_hand' && event.hand !== 'MAIN_HAND') return;
   if (player.cooldowns.isOnCooldown(item.item)) return;
 
-  const server = event.server;
-  const uuidStr = String(player.uuid);
-  const state = getPlayerMedState(server, uuidStr);
+  var server = event.server;
+  var uuidStr = String(player.uuid);
+  var state = getPlayerMedState(server, uuidStr);
   if (state.trauma_hp <= 0) {
     player.tell(Text.gray('[Медблок] Потерянных макс. сердец нет — Био-аптечка не требуется.'));
     return;
   }
 
-  const nextTrauma = Math.max(0, state.trauma_hp - 2);
+  var nextTrauma = Math.max(0, state.trauma_hp - 2);
   setPlayerMedState(server, uuidStr, nextTrauma, state.survived_ticks);
   applyMedblockModifier(player, nextTrauma);
   player.heal(4);
@@ -212,20 +212,20 @@ ItemEvents.rightClicked('kubejs:bio_medkit_t1', event => {
 });
 
 ItemEvents.rightClicked('kubejs:military_stim_t2', event => {
-  const player = event.player;
-  const item = event.item;
+  var player = event.player;
+  var item = event.item;
   if (event.hand !== 'main_hand' && event.hand !== 'MAIN_HAND') return;
   if (player.cooldowns.isOnCooldown(item.item)) return;
 
-  const server = event.server;
-  const uuidStr = String(player.uuid);
-  const state = getPlayerMedState(server, uuidStr);
+  var server = event.server;
+  var uuidStr = String(player.uuid);
+  var state = getPlayerMedState(server, uuidStr);
   if (state.trauma_hp <= 0) {
     player.tell(Text.gray('[Медблок] Потерянных макс. сердец нет — стимулятор сохранён.'));
     return;
   }
 
-  const nextTrauma = Math.max(0, state.trauma_hp - 6);
+  var nextTrauma = Math.max(0, state.trauma_hp - 6);
   setPlayerMedState(server, uuidStr, nextTrauma, state.survived_ticks);
   applyMedblockModifier(player, nextTrauma);
   player.heal(10);
@@ -240,9 +240,9 @@ ItemEvents.rightClicked('kubejs:military_stim_t2', event => {
 });
 
 ServerEvents.commandRegistry(event => {
-  const { commands: Commands } = event;
-  const BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
-  const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var { commands: Commands } = event;
+  var BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
 
   event.register(
     Commands.literal('kovcheg_medblock')
