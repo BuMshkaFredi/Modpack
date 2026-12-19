@@ -1,0 +1,10 @@
+{
+  "whitelist": [
+    "^.*$"
+  ],
+  "blacklist": [
+    "tacz:test",
+    "tacz:ammo/68x51fury",
+    "tacz:ammo/762x25"
+  ]
+}

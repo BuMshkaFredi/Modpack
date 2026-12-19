@@ -3,18 +3,34 @@
 
 const DDS_Projectile = Java.loadClass('net.minecraft.world.entity.projectile.Projectile');
 const DDS_PrimedTnt = Java.loadClass('net.minecraft.world.entity.item.PrimedTnt');
+const DDS_EventPriority = Java.loadClass('net.minecraftforge.eventbus.api.EventPriority');
+const DDS_LivingDamageEvent = Java.loadClass('net.minecraftforge.event.entity.living.LivingDamageEvent');
+const DDS_Consumer = Java.loadClass('java.util.function.Consumer');
+
+// Компенсация EHP для боссов (кап MAX_HEALTH = 1024.0) строго ПОСЛЕ расчёта брони ALCombatRules и lifeStealOverheal.
+if (!global.__kovchegEhpDamageRegistered) {
+  global.__kovchegEhpDamageRegistered = true;
+  ForgeEvents.eventBus().addListener(
+    DDS_EventPriority.LOWEST,
+    false,
+    DDS_LivingDamageEvent,
+    new DDS_Consumer({
+      accept: function (event) {
+        var victim = event.entity;
+        if (!victim || !victim.level || victim.level.isClientSide() || victim.player) return;
+        if (!victim.persistentData || !victim.persistentData.contains('kovcheg_diff_ehp_ratio')) return;
+        var ehpRatio = Number(victim.persistentData.getDouble('kovcheg_diff_ehp_ratio'));
+        if (ehpRatio > 1.01) {
+          event.setAmount(event.getAmount() / ehpRatio);
+        }
+      }
+    })
+  );
+}
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', event => {
   var victim = event.entity;
   if (!victim || !victim.level || victim.level.isClientSide()) return;
-
-  // Компенсация EHP для боссов, чей теоретический HP превышает ванильный кап 1024.0
-  if (!victim.player && victim.persistentData && victim.persistentData.contains('kovcheg_diff_ehp_ratio')) {
-    var ehpRatio = Number(victim.persistentData.getDouble('kovcheg_diff_ehp_ratio'));
-    if (ehpRatio > 1.01) {
-      event.setAmount(event.getAmount() / ehpRatio);
-    }
-  }
 
   var source = event.source;
   if (!source) return;

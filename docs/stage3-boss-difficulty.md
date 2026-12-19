@@ -20,9 +20,9 @@
 | `alexscaves:forsaken` | Alex's Caves | **`250 HP`** | `0` | `10` + крик | Быстрые прыжки, звуковой крик, полная тьма *Forlorn Hollows* | **7.0** | **Босс гейта Тира 2→3** | `ForsakenEntity` (`javap`) |
 | `deeperdarker:stalker` | Deeper & Darker | **`200 HP`** | `4` | **`22`** | Очень высокий разовый урон (`22`), вход через *Ancient City* (*The Otherside*) | **7.5** | **Босс Тира 3→4** | `Stalker` (`javap`) |
 | `alexscaves:hullbreaker` | Alex's Caves | **`400 HP`** | `0` | `16` | Подводный бой в кромешной тьме *Abyssal Chasm* | **7.8** | **Босс Тира 3→4** | `HullbreakerEntity` (`javap`) |
-| `sculkhorde:angel_of_reaping` | Sculk Horde | `200 HP` *(500–800+ со скейлингом IM)* | `5` | `20` | Летающий рейдовый босс Орды; растёт вместе с днём *Improved Mobs* | **7.5–8.5** | Альт. **Тир 4→5** | `AngelOfReapingEntity` (`javap`) |
-| `aquamirae:captain_cornelia` | Aquamirae | **`300 HP × 3 фазы` (~`900` эфф. HP)** | **`16`** | Фазовые клинки | Призыв `Shell Horn` в *Ice Maze*; 2 полных регена, крутящиеся клинки, иммунитет к ванильным `AbstractArrow` *(пули TaCZ проходят!)* | **8.5** | **Босс Тира 4→5** | `CaptainCorneliaBoss` (`javap`) + вики |
-| `alexscaves:luxtructosaurus` | Alex's Caves | **`600 HP`** | **`20`** | `12` + AoE | Лавовые гейзеры, метеориты, огромная броня `20` в *Primordial Caves* | **9.2** | **Босс Тира 4→5** | `LuxtructosaurusEntity` (`javap`) |
+| `sculkhorde:angel_of_reaping` | Sculk Horde | `200 HP` база (`×29.0` в `boss_balance.js` → `5800 HP` на Д0; `1288–15080 expHP` на Д100 через `ehpRatio`) | `5` → `14` (`+6 tgh`) | `20` | Летающий рейдовый босс Орды; растёт по `difficulty_scaling.js` | **8.5** | **Тир 4** | `AngelOfReapingEntity` (`javap`) + `boss_balance.js` |
+| `aquamirae:captain_cornelia` | Aquamirae | **`300 HP` база (`×1.85` → `555` + `1× rage() +400 HP` фикс.; `DEPTHS_FURY 0.2×` = `×5` EHP)** | **`16`** (`+4 tgh`) | Фазовые клинки | Призыв `Shell Horn` в *Ice Maze*; 2 фазы (1× реген `400 HP`), крутящиеся клинки, иммунитет к ванильным `AbstractArrow` *(пули TaCZ проходят!)* | **8.0** | **Тир 3 (эталон ≈120 с дуо)** | `CaptainCorneliaBoss` (`javap`) + `boss_balance.js` |
+| `alexscaves:luxtructosaurus` | Alex's Caves | **`600 HP` база (`×4.4` → `2640 HP` на Д0; `reducedDamageTicks 0.35×` при частых ударах)** | **`20`** (`+6 tgh`) | `12` + AoE | Лавовые гейзеры, метеориты, `0.35×` окно на 0.5 с в *Primordial Caves* | **9.5** | **Тир 5 (финал ветки AC)** | `LuxtructosaurusEntity` (`javap`) + `boss_balance.js` |
 | **Sculk Gravemind** | Sculk Horde | Осада узла | — | Волны Орды | Штурм *Sculk Tomb* + очищение *Ancient Node* через `Heart of Purity` | **9.8** | **Финал Тира 5** | `sculkhorde` (`0.12.7`) |
 
 *(Примечание: `alexscaves:tremorzilla` — `500 HP / 10 Armor / 30 ATK` — является приручаемым/искусственно призываемым гигантом, поэтому в обязательную сюжетную лестницу не включается.)*
@@ -37,7 +37,11 @@
 
 ---
 
-## 3. Скейлинг сложности Improved Mobs (байткод-аудит `1.13.7`)
+## 3. Актуальный скейлинг (`difficulty_scaling.js` + `boss_balance.js`)
+
+После замены *Improved Mobs* на связку [difficulty_scaling.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/difficulty_scaling.js) + [difficulty_damage_scaling.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/startup_scripts/difficulty_damage_scaling.js) + [boss_balance.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/boss_balance.js) все 8 сюжетных боссов (`magnetron`, `maze_mother`, `forsaken`, `stalker`, `hullbreaker`, `captain_cornelia`, `angel_of_reaping`, `luxtructosaurus`) откалиброваны под **строго монотонную лестницу реального EHP `T1 < T2 < T3 < T4 < T5`**, а потолок `MAX_HEALTH = 1024.0` точно компенсируется через `kovcheg_diff_ehp_ratio` на `LivingDamageEvent (EventPriority.LOWEST)` строго после брони `ALCombatRules`.
+
+Актуальные числа `EHP (D0 / D100 / D250)` и TTK дуо «До → После» см. в [balance-stage-matrix.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/balance-stage-matrix.md#10-внедрённые-правки-до--после).
 
 По запросу владельца проведён прямой байткод-аудит `improvedmobs-1.20.1-1.13.7-forge.jar` (`EventHandler`, `EventCalls`, `Utils`, `EntityModifyFlagConfig`) и [config/improvedmobs/common.toml](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/config/improvedmobs/common.toml).
 

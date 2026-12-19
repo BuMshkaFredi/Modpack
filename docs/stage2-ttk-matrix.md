@@ -1,7 +1,7 @@
 # Матрица TTK (Time-to-Kill) для баланса TaCZ (`docs/stage2-ttk-matrix.md`)
 
 > [!IMPORTANT]
-> **Статус (`2026-12-18`, `0.5.1-stage5-tuning`):** ✅ финальные значения применены в оверлее [zz_kovcheg_balance](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/tacz/zz_kovcheg_balance/data/tacz/data/guns/) (вкл. Раунд 2 бафф снайперок `ai_awp` `36→44` и `m95` `50→62`, перез. `4.93→3.5с`, а также бафф `Angel of Reaping` в `boss_balance.js` до `962 HP / 12 Armor` на Дне 100). Кап HP *Improved Mobs* `5.0×` оставлен без изменений.
+> **Статус (`2026-12-19`, аудит и ребаланс):** актуальные значения применены в оверлее [zz_kovcheg_balance](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/tacz/zz_kovcheg_balance/data/tacz/data/guns/) (`aa12`: 16×8, 300 RPM, AP 20%; `minigun`: 6.5, 1000 RPM, AP 40%; `ai_awp`: 44; `m95`: 62, `bolt_action_time 0.85 с`; `m107`/`m249`: синхронизированы `damage_adjust[0]`), а также в [boss_balance.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/boss_balance.js) (строгая лестница T1–T5, `Angel of Reaping` HP ×29.0 + 9 брони + 6 toughness) и [difficulty_scaling.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/difficulty_scaling.js). Подробная матрица до/после — в [balance-stage-matrix.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/balance-stage-matrix.md).
 
 ---
 
@@ -11,7 +11,7 @@
 - **Режим расчёта матриц:** стрельба **в корпус** (100% попаданий, для дробовиков — в упор без разлёта дроби; без учёта падения урона на дальней дистанции). *Хедшоты (`×1.25–2.5`) показаны отдельно в §2.*
 - **Урон дроби и брони:** `TaCZ` сбрасывает `invulnerableTime` перед каждым выстрелом. При `bullet_amount > 1` урон делится по дробинкам: `D_pellet = damage / bullet_amount`. Часть `D_pellet × (1 - armor_ignore)` режется бронёй по ванильной формуле MC `1.20.1` (`CombatRules`), а часть `D_pellet × armor_ignore` проходит **сквозь броню**.
 - **TTK (секунды):** `shots = ceil(HP / E_dmg)`, `reloads = floor((shots - 1) / mag_size)`, `TTK = (shots - 1) × (60 / RPM) + reloads × reload_sec`.
-- **Скейлинг Improved Mobs по дням `N`:** `HP(N) = base_HP × min(5.0, 1 + 0.016 × N)` (`×1.0` на День 0 → `×1.16` на 10 → `×1.48` на 30 → `×1.96` на 60 → `×2.60` на 100 → `×5.00` на 250). Исключение: `Sculk Phantom` и `Sculk Ghast` находятся в `Entity Configs` blacklist и **не скейлятся**.
+- **Скейлинг сложности по дням `N` (`difficulty_scaling.js`):** `HP(N) = base_HP × min(5.0, 1 + 0.016 × N)` (`×1.0` на День 0 → `×1.16` на 10 → `×1.48` на 30 → `×1.96` на 60 → `×2.60` на 100 → `×5.00` на 250). Прежние исключения `Improved Mobs` (`Sculk Phantom`, `Sculk Ghast` и ещё 6 мобов *Sculk Horde*) **скейлятся** через `FORCE_SCALE_HOSTILES`, а `sculkhorde:golem_of_wrath` и `sculkhorde:infestation_purifier` находятся в `DIFF_BLACKLIST` (`45` записей). Примечание: в этой исторической таблице ниже приведены ранние расчёты до ребаланса `2026-12-19` (`CombatRules`), актуальные формулы `ALCombatRules` и TTK см. в [balance-stage-matrix.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/balance-stage-matrix.md).
 
 ### Легенда зон TTK (ячейка: `Зона попаданий/TTK`)
 - 🔵 **Оверкилл / тривиально:** рядовые `< 0.25с` (для T2+), элита `< 1.0с`, боссы `< 4.0с` (слишком легко для текущего этапа).
@@ -280,13 +280,13 @@
 
 | Тир | Ствол | Калибр | Проблема |
 | :---: | :--- | :--- | :--- |
-| **T2** | `aa12` | `12g` | Урон 30 — слишком высокий разовый урон для T2 |
-| **T2** | `m1014` | `12g` | Урон 30 — слишком высокий разовый урон для T2 |
-| **T2** | `spas_12` | `12g` | Урон 32 — слишком высокий разовый урон для T2 |
-| **T4** | `fn_evolys` | `308` | Angel of Reaping Д100 (520 HP): всего 3.5с! |
-| **T4** | `m249` | `556x45` | Angel of Reaping Д100 (520 HP): всего 3.9с! |
-| **T4** | `minigun` | `308` | Angel of Reaping Д100 (520 HP): всего 2.9с! |
-| **T4** | `pkm` | `762x54` | Angel of Reaping Д100 (520 HP): всего 3.8с! |
+| **T2** | `aa12` | `12g` | Было `19×10` (`350 RPM`, `AP 0%`) → исправлено на `16×8`, `300 RPM`, `AP 20%` |
+| **T2** | `m1014` | `12g` | Урон 30 — высокий разовый урон для T2 |
+| **T2** | `spas_12` | `12g` | Урон 32 — высокий разовый урон для T2 |
+| **T4** | `fn_evolys` | `308` | Высокий урон против старого HP боссов (компенсировано лестницей `boss_balance.js`) |
+| **T4** | `m249` | `556x45` | `damage_adjust[0]` синхронизирован с `11.0` |
+| **T4** | `minigun` | `308` | Было `9.5` @ `1200 RPM` → ослаблено до `6.5` @ `1000 RPM`, `AP 40%`, `heat.per_shot 3` |
+| **T4** | `pkm` | `762x54` | Сбалансирован под новую лестницу боссов `boss_balance.js` |
 
 ### 5.2. Слишком слабые для своего тира (🔴 провал по TTK/броне)
 
@@ -315,6 +315,6 @@
 
 - **Перенос и нерф выбросов T1/T2:** `taurus500` и `springfield1873` перенесены в **T2** (`damage = 24.0`); дробовики **T1** снижены до `22–24`, **T2** — до `30–32`.
 - **Штурмовые и боевые винтовки T3:** `5.56`/`5.45`/`5.8` подняты до `10.0–10.5` (`AP 30–35%`), `ak47` → `11.5` (`AP 35%`), `.308` (`hk_g3`/`fn_fal`/`scar_h`) → `15.0–16.0` (`AP 50%`).
-- **Пулемёты T4:** `m249` → `11.0` (`AP 40%`), `rpk` → `13.0` (`AP 40%`), `minigun` → `9.5`.
-- **Снайперские и `.50 BMG`:** `mrad` перенесён в **T4** (`42.0`, `75 RPM`), `ai_awp` → `36.0` (`90 RPM`), `m107` → `45.0` (`80 RPM`), `hm50b` → `46.0` (`65 RPM`), `m95` → `50.0` (`70 RPM`).
-- **Скейлинг Improved Mobs:** кап HP **`5.0×`** сохранён осознанно по решению владельца.
+- **Пулемёты T4:** `m249` → `11.0` (`AP 40%`, `damage_adjust` синхр.), `rpk` → `13.0` (`AP 40%`), `minigun` → `6.5` (`1000 RPM`, `AP 40%`).
+- **Снайперские и `.50 BMG`:** `mrad` перенесён в **T4** (`42.0`, `75 RPM`), `ai_awp` → `44.0` (`90 RPM`), `m107` → `45.0` (`80 RPM`, `damage_adjust` синхр.), `hm50b` → `46.0` (`65 RPM`), `m95` → `62.0` (`70 RPM`, `bolt_action_time 0.85 с`).
+- **Скейлинг сложности (`difficulty_scaling.js`):** кап HP **`5.0×`** на Дне 250 сохранён; подробности скейлинга боссов и `ehpRatio` — в [balance-stage-matrix.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/balance-stage-matrix.md).

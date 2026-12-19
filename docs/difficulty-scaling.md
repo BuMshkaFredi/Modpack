@@ -3,7 +3,7 @@
 **Дата:** `2026-12-19`  
 **Реализация:** чистый **KubeJS** (без добавления новых модов и зависимостей):
 - [difficulty_scaling.js](../pack/kubejs/server_scripts/difficulty_scaling.js) (`server_scripts`, `// priority: 5`) — расчёт глобальной сложности `d`, скейлинг атрибутов, броня/чары, живой пересчёт и команда `/kovcheg_diff`.
-- [difficulty_damage_scaling.js](../pack/kubejs/startup_scripts/difficulty_damage_scaling.js) (`startup_scripts`, `ForgeEvents.onEvent('LivingHurtEvent')`) — скейлинг урона снарядов и взрывов.
+- [difficulty_damage_scaling.js](../pack/kubejs/startup_scripts/difficulty_damage_scaling.js) (`startup_scripts`): `LivingHurtEvent` для скейлинга урона снарядов/взрывов мобов и `LivingDamageEvent (EventPriority.LOWEST)` для точной пост-броневой компенсации `kovcheg_diff_ehp_ratio`.
 
 ---
 
@@ -78,4 +78,7 @@ d       = min(250.0, floor(dayTime / 2400) * 0.1)   // ровно +1.0 за де
 > **Обновление боссов (`BH-26`, `2026-12-19`):** `alexscaves:tremorsaurus` и `alexscaves:hullbreaker` включены в `FORCE_SCALE_HOSTILES`. Для боссов, чей расчётный HP превышает ванильный потолок атрибута `1024.0`, в [difficulty_scaling.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/server_scripts/difficulty_scaling.js) и [difficulty_damage_scaling.js](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/pack/kubejs/startup_scripts/difficulty_damage_scaling.js) введена EHP-компенсация (`kovcheg_diff_ehp_ratio`), масштабирующая входящий урон пропорционально.
 
 > [!NOTE]
-> **Включение 10 сущностей *Sculk Horde* в скейлинг (`2026-12-19`):** все 10 ранее исключённых сущностей (`sculk_stinger`, `golem_of_wrath`, `sculk_salmon`, `sculk_squid`, `sculk_pufferfish`, `sculk_ghast`, `sculk_phantom`, `sculk_leech`, `infestation_purifier`, `sculk_guardian`) удалены из `DIFF_BLACKLIST` (осталось 43 исключения: пассивные, жители, питомцы, `vs_physics_entity`) и добавлены в `FORCE_SCALE_HOSTILES` (чтобы скейлились независимо от интерфейса `Enemy`). Проверены в `/kovcheg_diff test` (День 0 → День 250: `HP ×5`, `DMG ×3`, `10/10` + `PASS 8/8`).
+> **Обновление (`2026-12-19`):** по итогам аудита баланса [balance-stage-matrix.md](file:///C:/Users/Viteok/Documents/Kovcheg-Quarantine/docs/balance-stage-matrix.md):
+> 1. Деление урона на `kovcheg_diff_ehp_ratio` перенесено из `LivingHurtEvent` в `LivingDamageEvent` (`EventPriority.LOWEST`) строго **после** расчёта брони `ALCombatRules` и `lifeStealOverheal`.
+> 2. `sculkhorde:golem_of_wrath` (союзник) и `sculkhorde:infestation_purifier` (устройство игрока) убраны из `FORCE_SCALE_HOSTILES` и возвращены в `DIFF_BLACKLIST` (`45` записей). Остальные **8** сущностей *Sculk Horde* (`sculk_stinger`, `sculk_salmon`, `sculk_squid`, `sculk_pufferfish`, `sculk_ghast`, `sculk_phantom`, `sculk_leech`, `sculk_guardian`) остаются в `FORCE_SCALE_HOSTILES`.
+> 3. Проверка приручённых `TamableAnimal` перенесена выше `FORCE_SCALE_HOSTILES` (приручённый `tremorsaurus` не скейлится), а `/kovcheg_diff test` расширен до 10 проверок (включая точность EHP после брони).

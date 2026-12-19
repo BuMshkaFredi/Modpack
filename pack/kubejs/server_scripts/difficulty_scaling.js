@@ -19,24 +19,24 @@ const DS_KB_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000004');
 const DS_SPD_BOOST_UUID = DS_UUID.fromString('d1ff5c01-2026-4000-8000-000000000005');
 const DS_ANGEL_HP_UUID = DS_UUID.fromString('a1b2c3d4-1111-4000-8000-000000000001');
 
-// Боссы/крупные хищники и 10 мобов Sculk Horde, не реализующие Enemy (FlyingMob / WaterAnimal / PathfinderMob / DinosaurEntity)
+// Боссы/крупные хищники и 8 мобов Sculk Horde, не реализующие Enemy (FlyingMob / WaterAnimal / PathfinderMob / DinosaurEntity)
 const FORCE_SCALE_HOSTILES = {
   'alexscaves:tremorsaurus': true,
   'alexscaves:hullbreaker': true,
   'sculkhorde:sculk_stinger': true,
-  'sculkhorde:golem_of_wrath': true,
   'sculkhorde:sculk_salmon': true,
   'sculkhorde:sculk_squid': true,
   'sculkhorde:sculk_pufferfish': true,
   'sculkhorde:sculk_ghast': true,
   'sculkhorde:sculk_phantom': true,
   'sculkhorde:sculk_leech': true,
-  'sculkhorde:infestation_purifier': true,
   'sculkhorde:sculk_guardian': true
 };
 
-// Полный чёрный список из старого Entity Configs (Improved Mobs): пассивные, нейтральные и физика VS2
+// Полный чёрный список из старого Entity Configs (Improved Mobs) + союзные/сервисные сущности Sculk Horde
 const DIFF_BLACKLIST = {
+  'sculkhorde:golem_of_wrath': true,
+  'sculkhorde:infestation_purifier': true,
   'valkyrienskies:vs_physics_entity': true,
   'minecraft:glow_squid': true,
   'minecraft:strider': true,
@@ -129,10 +129,25 @@ function isScalableHostile(entity) {
   if (typeof entity.getAttribute !== 'function') return false;
   var typeId = String(entity.type);
   if (DIFF_BLACKLIST[typeId]) return false;
+  if (entity instanceof DS_Tamable && entity.getOwnerUUID && entity.getOwnerUUID() !== null) return false;
   if (FORCE_SCALE_HOSTILES[typeId]) return true;
   if (!(entity instanceof DS_Mob) || !(entity instanceof DS_Enemy)) return false;
-  if (entity instanceof DS_Tamable && entity.getOwnerUUID && entity.getOwnerUUID() !== null) return false;
   return true;
+}
+
+function recalcEhpRatio(entity) {
+  var hpAttr = entity.getAttribute(DS_Attributes.MAX_HEALTH);
+  if (!hpAttr) return 1.0;
+  var uncapped = Number(hpAttr.getBaseValue());
+  hpAttr.getModifiers(DS_ModOp.ADDITION).forEach(mod => { uncapped += Number(mod.getAmount()); });
+  var multBase = 1.0;
+  hpAttr.getModifiers(DS_ModOp.MULTIPLY_BASE).forEach(mod => { multBase += Number(mod.getAmount()); });
+  uncapped *= multBase;
+  hpAttr.getModifiers(DS_ModOp.MULTIPLY_TOTAL).forEach(mod => { uncapped *= (1.0 + Number(mod.getAmount())); });
+  var newMax = Number(entity.maxHealth);
+  var ehpRatio = (newMax > 0 && uncapped > newMax + 0.5) ? (uncapped / newMax) : 1.0;
+  entity.persistentData.putDouble('kovcheg_diff_ehp_ratio', ehpRatio);
+  return ehpRatio;
 }
 
 function setAttrModifier(entity, attrKey, uuid, name, value, op) {
@@ -169,12 +184,7 @@ function applyDifficultyToEntity(entity, d, isInitialSpawn) {
   pdata.putDouble('kovcheg_diff_applied', d);
 
   var newMax = Number(entity.maxHealth);
-  var hpAttr = entity.getAttribute(DS_Attributes.MAX_HEALTH);
-  var baseHp = hpAttr ? Number(hpAttr.getBaseValue()) : oldMax;
-  var bossMult = (hpAttr && hpAttr.getModifier(DS_ANGEL_HP_UUID) !== null) ? 1.85 : 1.0;
-  var expectedMaxHp = baseHp * bossMult * m.hpMult;
-  var ehpRatio = (newMax > 0 && expectedMaxHp > newMax + 0.5) ? (expectedMaxHp / newMax) : 1.0;
-  pdata.putDouble('kovcheg_diff_ehp_ratio', ehpRatio);
+  recalcEhpRatio(entity);
 
   if (isInitialSpawn || !hadKey) {
     entity.setHealth(newMax);
@@ -257,6 +267,7 @@ EntityEvents.spawned(event => {
     if (ent && ent.isAlive()) {
       var curD = getWorldDifficulty(srv);
       applyDifficultyToEntity(ent, curD, isNewSpawn);
+      recalcEhpRatio(ent);
       if (isNewSpawn) {
         ent.setHealth(ent.maxHealth);
       }
@@ -428,17 +439,15 @@ ServerEvents.commandRegistry(event => {
               var dsHullEhp = Number(dsHull.persistentData.getDouble('kovcheg_diff_ehp_ratio'));
               check('Non-Enemy boss scaling (hullbreaker)', dsHull.persistentData.contains('kovcheg_diff_applied') && dsHullEhp > 1.8, 'applied=' + dsHull.persistentData.contains('kovcheg_diff_applied') + ', maxHp=' + dsHull.maxHealth + ', ehpRatio=' + dsHullEhp.toFixed(3));
 
-              // 8. Все 10 сущностей Sculk Horde (День 0 -> День 250)
+              // 8. Оставшиеся 8 сущностей Sculk Horde (День 0 -> День 250)
               var sculkIds = [
                 'sculkhorde:sculk_stinger',
-                'sculkhorde:golem_of_wrath',
                 'sculkhorde:sculk_salmon',
                 'sculkhorde:sculk_squid',
                 'sculkhorde:sculk_pufferfish',
                 'sculkhorde:sculk_ghast',
                 'sculkhorde:sculk_phantom',
                 'sculkhorde:sculk_leech',
-                'sculkhorde:infestation_purifier',
                 'sculkhorde:sculk_guardian'
               ];
               var sculkFail = [];
@@ -469,8 +478,58 @@ ServerEvents.commandRegistry(event => {
                 }
                 sculkReport.push(`${sid}: d0(${bHp},${bDmg})->d250(${nHp},${nDmg},ehp=${ehpR.toFixed(2)})`);
               }
-              console.info('[KovchegDiffTest] Sculk10: ' + sculkReport.join(' | '));
-              check('All 10 Sculk Horde mobs scale Day 0 -> Day 250', sculkFail.length === 0, sculkFail.length === 0 ? '10/10 ok' : 'failed=' + sculkFail.join(','));
+              console.info('[KovchegDiffTest] Sculk8: ' + sculkReport.join(' | '));
+              check('All 8 Sculk Horde mobs scale Day 0 -> Day 250', sculkFail.length === 0, sculkFail.length === 0 ? '8/8 ok' : 'failed=' + sculkFail.join(','));
+
+              // 9. Исключённые golem_of_wrath и infestation_purifier НЕ скейлятся
+              var dsGolem = spawnAt('sculkhorde:golem_of_wrath', 40, 80, 10);
+              var dsPurifier = spawnAt('sculkhorde:infestation_purifier', 42, 80, 10);
+              applyDifficultyToEntity(dsGolem, dsD250, true);
+              applyDifficultyToEntity(dsPurifier, dsD250, true);
+              check(
+                'Blacklisted golem_of_wrath & infestation_purifier untouched',
+                !dsGolem.persistentData.contains('kovcheg_diff_applied') && !dsPurifier.persistentData.contains('kovcheg_diff_applied'),
+                'golem=' + dsGolem.persistentData.contains('kovcheg_diff_applied') + ', purifier=' + dsPurifier.persistentData.contains('kovcheg_diff_applied')
+              );
+
+              // 10. Точность EHP после брони (LivingDamageEvent LOWEST) на Angel, Hullbreaker, Luxtructosaurus, Forsaken (День 250)
+              setDayTimeSafe(6000000);
+              var ehpCheckTargets = [
+                { id: 'sculkhorde:angel_of_reaping', testArmor: true },
+                { id: 'alexscaves:luxtructosaurus', testArmor: true },
+                { id: 'alexscaves:hullbreaker', testArmor: false },
+                { id: 'alexscaves:forsaken', testArmor: false }
+              ];
+              var ehpFail = [];
+              var ehpDetails = [];
+              for (var ei = 0; ei < ehpCheckTargets.length; ei++) {
+                var et = ehpCheckTargets[ei];
+                var eent = spawnAt(et.id, 46 + ei * 3, 80, 10);
+                if (global.__kovchegApplyBossBalance) {
+                  global.__kovchegApplyBossBalance(eent);
+                }
+                applyDifficultyToEntity(eent, 250.0, true);
+                var rVal = recalcEhpRatio(eent);
+                var armVal = Number(eent.getAttributeValue(DS_Attributes.ARMOR));
+                var okItem = rVal > 1.2;
+                if (et.testArmor) {
+                  eent.setHealth(eent.maxHealth);
+                  var hpBefore = Number(eent.health);
+                  eent.attack(ow.damageSources().mobAttack(dsZ0), 100.0);
+                  var hpAfter = Number(eent.health);
+                  var actualDelta = hpBefore - hpAfter;
+                  // ALCombatRules для 100.0 урона: a = 10 + (100 - 20)/2 = 50.0
+                  var afterArmor = 100.0 * (50.0 / (50.0 + armVal));
+                  var expectedDelta = afterArmor / rVal;
+                  var diff = Math.abs(actualDelta - expectedDelta);
+                  if (diff >= 0.25) okItem = false;
+                  ehpDetails.push(`${et.id}(arm=${armVal},ehpR=${rVal.toFixed(3)},actual=${actualDelta.toFixed(2)},exp=${expectedDelta.toFixed(2)})`);
+                } else {
+                  ehpDetails.push(`${et.id}(arm=${armVal},ehpR=${rVal.toFixed(3)})`);
+                }
+                if (!okItem) ehpFail.push(et.id);
+              }
+              check('Post-armor EHP accuracy (LivingDamageEvent LOWEST)', ehpFail.length === 0, ehpDetails.join(' | '));
             } catch (err) {
               console.error('[KovchegDiffTest] EXCEPTION: ' + err);
               ctx.source.sendFailure(Text.of('[KovchegDiffTest] EXCEPTION: ' + err));

@@ -22,15 +22,15 @@
       "damage_adjust": [
         {
           "distance": 35,
-          "damage": 10.5
+          "damage": 11
         },
         {
           "distance": 80,
-          "damage": 8
+          "damage": 8.5
         },
         {
           "distance": "infinite",
-          "damage": 6.5
+          "damage": 7.0
         }
       ]
     },

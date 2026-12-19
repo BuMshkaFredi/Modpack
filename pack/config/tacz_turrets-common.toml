@@ -80,7 +80,7 @@ passiveHealInterval = 100
 #Items that can repair turrets. Accepts item ids and #item tags.
 repairItems = ["minecraft:iron_bars"]
 #Turrets use their type's fireRate stat. If false, turrets fire at their gun's normal speed.
-fireRateStats = false
+fireRateStats = true
 #Turrets lock on for a second before firing.
 lockOnDelay = true
 #How many blocks away the turret lock on sound can be heard.
@@ -179,10 +179,10 @@ identicalTurrets = false
 	requirePower = false
 	#Health of the turret.
 	#Range: 10 ~ 1000
-	health = 200
+	health = 240
 	#Armor points of the turret.
 	#Range: 0.0 ~ 1000.0
-	armor = 6.0
+	armor = 8.0
 	#Detection and engagement range in blocks.
 	#Range: 8 ~ 1000
 	range = 64
@@ -197,7 +197,7 @@ identicalTurrets = false
 	randomInaccuracy = 1.0
 	#Reload speed multiplier. 1.0 is the gun's normal speed.
 	#Range: 1.0 ~ 10.0
-	reloadSpeed = 1.0
+	reloadSpeed = 1.15
 	#Fire rate multiplier. 1.0 is the gun's normal speed. Needs fireRateStats.
 	#Range: 0.1 ~ 10.0
 	fireRate = 1.0
@@ -233,10 +233,10 @@ identicalTurrets = false
 	requirePower = false
 	#Health of the turret.
 	#Range: 10 ~ 1000
-	health = 300
+	health = 180
 	#Armor points of the turret.
 	#Range: 0.0 ~ 1000.0
-	armor = 10.0
+	armor = 5.0
 	#Detection and engagement range in blocks.
 	#Range: 8 ~ 1000
 	range = 56
@@ -251,7 +251,7 @@ identicalTurrets = false
 	randomInaccuracy = 1.5
 	#Reload speed multiplier. 1.0 is the gun's normal speed.
 	#Range: 1.0 ~ 10.0
-	reloadSpeed = 1.1
+	reloadSpeed = 1.05
 	#Fire rate multiplier. 1.0 is the gun's normal speed. Needs fireRateStats.
 	#Range: 0.1 ~ 10.0
 	fireRate = 0.9
@@ -341,10 +341,10 @@ identicalTurrets = false
 	requirePower = false
 	#Health of the turret.
 	#Range: 10 ~ 1000
-	health = 220
+	health = 300
 	#Armor points of the turret.
 	#Range: 0.0 ~ 1000.0
-	armor = 8.0
+	armor = 10.0
 	#Detection and engagement range in blocks.
 	#Range: 8 ~ 1000
 	range = 72

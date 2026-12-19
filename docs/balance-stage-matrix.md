@@ -175,3 +175,41 @@
 - **KubeJS-предметы радаров и медблока (`radar_scanner_t1..t4`, `bio_medkit_t1`, `military_stim_t2`):** не имеют скрытого урона атаки (`1.0` урон руки).
 - **Анти-сыр `loot_cleanup.js`:** корректно фильтрует имбовый лут (`@simplyswords` из сундуков, `^aquamirae:(abyssal|terrible)_.*`).
 - **Разделение по урону игроков/турелей:** `Proj mult` и `Expl mult` из `difficulty_damage_scaling.js` не усиливают выстрелы игроков и турелей.
+
+---
+
+## 10. Внедрённые правки (До → После)
+
+По решениям владельца (`2026-12-19`) выполнены следующие изменения:
+
+### 10.1. Боевой движок и скейлинг (`difficulty_damage_scaling.js`, `difficulty_scaling.js`)
+- **Пост-броневой `ehpRatio`:** деление урона на `kovcheg_diff_ehp_ratio` перенесено из `LivingHurtEvent` в `LivingDamageEvent` с приоритетом `EventPriority.LOWEST` (строго после `ALCombatRules` и `lifeStealOverheal`). Отклонение урона по бронированным боссам до `−43.6%` устранено.
+- **Чёрный список Sculk Horde:** `sculkhorde:golem_of_wrath` (союзник) и `sculkhorde:infestation_purifier` (устройство игрока) возвращены в `DIFF_BLACKLIST` (`45` записей). Остальные **8** сущностей *Sculk Horde* продолжают скейлиться через `FORCE_SCALE_HOSTILES`.
+- **Защита питомцев:** проверка `TamableAnimal.getOwnerUUID()` перенесена выше `FORCE_SCALE_HOSTILES` (приручённый `tremorsaurus` не скейлится).
+- **Ваншоты боссов/ESM по игроку:** оставлены без изменений по решению владельца.
+
+### 10.2. Лестница боссов `T1 < T2 < T3 < T4 < T5` (`boss_balance.js`)
+
+Эталон: T3 (`hullbreaker`, `captain_cornelia`) ≈ `120 с` в бою на двоих игроков (`T2–T3`, День 50–100; ~100–101 с чистого sustained DPS `AK47 + SCAR-H` + уклонение/позиционирование). В таблице указан реальный EHP с учётом брони (`ALCombatRules` против эталона `13 dmg / 40% AP`), скрытых множителей (`DEPTHS_FURY 0.2×`, `reducedDamageTicks ~2.5×`, `rage() +400 HP` с масштабом `ehpRatio`) и фикса баг-спавна `captain_cornelia` (`minBaseHp=300, minBaseArm=16`) / `maze_mother` (`100/10`).
+
+| Тир | Босс (`entity ID`) | Этап / Оружие дуо | EHP До (Д100) | EHP После: Д0 / Д100 / Д250 | Доля от T3 (Д100) | TTK дуо (До → После) | TTK соло (После) |
+|---|---|---|---:|---:|---:|---:|---:|
+| **T1** | `aquamirae:maze_mother` | Д25 (`AK47 + M4A1`) | `1 857` | `2 571` / `6 686` / `12 857` | `0.42×` | `8 с` → **`30 с`** | `59 с` |
+| **T1** | `alexscaves:magnetron` | Д25 (`MP5A5 + AK47`) | `268` | `2 618` / `6 807` / `13 091` | `0.43×` | `2 с` → **`39 с`** | `78 с` |
+| **T1** | `alexscaves:forsaken` | Д35 (`AK47 + M4A1`) | `650` | `2 776` / `7 217` / `13 879` | `0.45×` | `3 с` → **`34 с`** | `69 с` |
+| **T2** | `deeperdarker:stalker` | Д50 (`AK47 + SCAR-H`) | `628` | `4 429` / `11 514` / `22 143` | `0.72×` | `3 с` → **`60 с`** | `120 с` |
+| **T3** | `alexscaves:hullbreaker` | Д75 (`AK47 + SCAR-H`) | `1 040` | `6 109` / `15 884` / `30 545` | `1.00×` | `7 с` → **`101 с`** | `202 с` |
+| **T3** | `aquamirae:captain_cornelia` | Д75 (`AK47 + SCAR-H`) | `9 354` | `7 570` / `15 907` / `30 590` | `1.00×` | `63 с` → **`100 с`** | `200 с` |
+| **T4** | `sculkhorde:angel_of_reaping` | Д100 (`SCAR-H + Minigun`) | `1 430` | `8 923` / `23 200` / `44 615` | `1.46×` | `9 с` → **`139 с`** | `277 с` |
+| **T5** | `alexscaves:luxtructosaurus` | Д150 (`M249 + Minigun`) | `6 500` | `11 000` / `28 600` / `55 000` | `1.80×` | `56 с` → **`245 с`** | `489 с` |
+
+### 10.3. Оружие TaCZ, турели, взрывчатка, прогрессия и экономика
+- **Турели (`tacz_turrets-common.toml`):** включён `fireRateStats = true`, выровнена лестница `scrap (120 HP / 2 arm / 0.8 FR / 1.0 rel)` < `industrial (180 / 5 / 0.9 / 1.05)` < `modern (240 / 8 / 1.0 / 1.15)` < `tactical (300 / 10 / 1.15 / 1.25)`.
+- **TaCZ (`zz_kovcheg_balance`):**
+  - `m95`: `bolt_action_time` `1.43 → 0.85 с`; `m107` и `m249`: синхронизированы `damage_adjust[0]` (`45` и `11`);
+  - `minigun`: `1200 → 1000 RPM`, `damage 9.5 → 6.5`, `AP 0.5 → 0.4`, `heat.per_shot 2 → 3`, `max_rpm_mod 1.2 → 1.0`;
+  - `aa12`: `350 → 300 RPM`, `10 → 8` дробинок, `19 → 16` урона, `AP 0.0 → 0.2`;
+  - `m320` / `rpg7`: радиусы выровнены до `5.0` / `4.5` бл., у `rpg7` отключено разрушение блоков (`destroy_block: false`), чтобы не ломать базу.
+- **`sculkhorde:blade_of_purity`:** в квесте `00000000000100b4` (`05_gravemind_finale.snbt`) и документации явно закреплён как утилити-инструмент очищения от скалка (не против боссов).
+- **Глава 6 (`06_quarantine_zone.snbt`):** добавлены пререквизиты от Глав 1–2 (`0000000000000112`, `0000000000000114`, `000000000000021e`), закрыта ранняя утечка `.308` и `military_stim_t2`.
+- **Экономика (`ammo_industry.js`, `boss_progression.js`, `recipe_filters/default.json`):** в `thermal:smelter` возвращён `forge:gunpowder` и скорректирован выход до `~2.5×` (`40mm`/`rpg_rocket` `2×`); `t4_50bmg_uranium` изменён с `2 uranium → 32` на `6 uranium + 12 lead + 10 sulfur → 8` (убрана 32×-дешевизна); удалены мёртвые рецепты `68x51fury` и `762x25` (и добавлены в blacklist `recipe_filters/default.json`).

@@ -32,12 +32,12 @@ ServerEvents.recipes(event => {
     { tag: 'forge:dusts/sulfur', count: 5 }
   ], 8800);
 
-  // Тир 4: Уран Alex's Caves даёт x2 выход .50 BMG
-  smelterBossAmmo('t4_50bmg_uranium', 'tacz:50bmg', 32, [
-    { item: 'alexscaves:uranium', count: 2 },
-    { tag: 'forge:ingots/lead', count: 8 },
-    { tag: 'forge:dusts/sulfur', count: 6 }
-  ], 9600);
+  // Тир 4: Уран Alex's Caves даёт 2x выход .50 BMG без меди и пороха (убрана 32x-дешевизна)
+  smelterBossAmmo('t4_50bmg_uranium', 'tacz:50bmg', 8, [
+    { item: 'alexscaves:uranium', count: 6 },
+    { tag: 'forge:ingots/lead', count: 12 },
+    { tag: 'forge:dusts/sulfur', count: 10 }
+  ], 12000);
 
   // Тир 4: Ядро Nucleeper даёт x3 выход гранат 40mm
   smelterBossAmmo('t4_40mm_fissile', 'tacz:40mm', 12, [

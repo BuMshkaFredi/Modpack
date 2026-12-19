@@ -1,27 +1,27 @@
 {
   "allow_ammo_unload": true,
   "ammo": "tacz:12g",
-  "rpm": 350,
+  "rpm": 300,
   "bullet": {
     "life": 0.6,
-    "bullet_amount": 10,
-    "damage": 19.0,
+    "bullet_amount": 8,
+    "damage": 16.0,
     "tracer_count_interval": 0,
     "extra_damage": {
-      "armor_ignore": 0.0,
+      "armor_ignore": 0.2,
       "head_shot_multiplier": 1.33,
       "damage_adjust": [
         {
           "distance": 15,
-          "damage": 19.0
+          "damage": 16.0
         },
         {
           "distance": 30,
-          "damage": 15.0
+          "damage": 12.5
         },
         {
           "distance": "infinite",
-          "damage": 9.5
+          "damage": 8.0
         }
       ]
     },

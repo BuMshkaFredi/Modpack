@@ -3,27 +3,27 @@
   "ammo": "tacz:308",
   "can_crawl": false,
   "bolt": "open_bolt",
-  "rpm": 1200,
+  "rpm": 1000,
   "bullet": {
     "life": 0.8,
     "bullet_amount": 1,
-    "damage": 9.5,
+    "damage": 6.5,
     "tracer_count_interval": 0,
     "extra_damage": {
-      "armor_ignore": 0.5,
+      "armor_ignore": 0.4,
       "head_shot_multiplier": 1.5,
       "damage_adjust": [
         {
           "distance": 50,
-          "damage": 9.5
+          "damage": 6.5
         },
         {
           "distance": 95,
-          "damage": 8.5
+          "damage": 5.5
         },
         {
           "distance": "infinite",
-          "damage": 7
+          "damage": 4.5
         }
       ]
     },
@@ -35,7 +35,7 @@
   },
   "heat": {
     "max": 500,
-    "per_shot": 2,
+    "per_shot": 3,
     "cooling_multiplier": 15,
     "inventory_cooling_per_tick": 3.25,
     "cooling_delay": 5,
@@ -43,7 +43,7 @@
     "min_inaccuracy": 1,
     "max_inaccuracy": 1.2,
     "min_rpm_mod": 1,
-    "max_rpm_mod": 1.2
+    "max_rpm_mod": 1.0
   },
   "reload": {
     "type": "inventory",
@@ -73,7 +73,7 @@
   "burst_data": {
     "continuous_shoot": true,
     "count": 6,
-    "bpm": 1200,
+    "bpm": 1000,
     "min_interval": 0.5
   },
   "crawl_recoil_multiplier": 0.75,

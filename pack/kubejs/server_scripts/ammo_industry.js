@@ -1,9 +1,12 @@
 // priority: 10
-// Вариант А1 (жёсткий дефицит): промышленное производство патронов TaCZ в Thermal Expansion (Induction Smelter)
-// Выгоднее ручного крафта на Gun Smith Table в 3–4 раза.
-// Правило калибров: 9mm и 12g — без свинца/серы Thermal; средние/тяжёлые калибры — со свинцом и серой.
+// Промышленное производство патронов TaCZ в Thermal Expansion (Induction Smelter).
+// Выход ~2.5x от ручного крафта на Gun Smith Table (взрывчатка ~2x-4x) при обязательном расходе пороха (forge:gunpowder),
+// чтобы станок не делал боеприпасы в 4.8-5.1x дешевле. Удалены мёртвые калибры 68x51fury и 762x25.
 
 ServerEvents.recipes(event => {
+  event.remove({ id: 'tacz:ammo/68x51fury' });
+  event.remove({ id: 'tacz:ammo/762x25' });
+
   function smelterAmmo(ammoId, count, ingredients, energy) {
     event.custom({
       type: 'thermal:smelter',
@@ -19,147 +22,147 @@ ServerEvents.recipes(event => {
     }).id(`kovcheg:smelter_ammo_${ammoId.replace('tacz:', '')}`);
   }
 
-  // Стартовые калибры (ванильные ресурсы, без свинца/серы)
-  smelterAmmo('tacz:9mm', 48, [
+  // Стартовые калибры (ванильные ресурсы, 2.5x от ручного крафта)
+  smelterAmmo('tacz:9mm', 30, [
     { tag: 'forge:ingots/copper', count: 12 },
     { tag: 'forge:gunpowder', count: 4 },
     { tag: 'forge:ingots/iron', count: 2 }
   ], 4800);
 
-  smelterAmmo('tacz:12g', 24, [
+  smelterAmmo('tacz:12g', 15, [
     { tag: 'forge:ingots/copper', count: 12 },
     { tag: 'forge:gunpowder', count: 6 },
     { tag: 'forge:ingots/iron', count: 4 }
   ], 4800);
 
-  // Пистолетные / ПП калибры (со свинцом и серой)
-  smelterAmmo('tacz:45acp', 48, [
+  // Пистолетные / ПП калибры (медь + свинец + порох, 2.5x)
+  smelterAmmo('tacz:45acp', 30, [
     { tag: 'forge:ingots/copper', count: 12 },
     { tag: 'forge:ingots/lead', count: 4 },
-    { tag: 'forge:dusts/sulfur', count: 3 }
+    { tag: 'forge:gunpowder', count: 4 }
   ], 5600);
 
-  smelterAmmo('tacz:57x28', 48, [
+  smelterAmmo('tacz:57x28', 30, [
     { tag: 'forge:ingots/copper', count: 14 },
     { tag: 'forge:ingots/lead', count: 4 },
-    { tag: 'forge:dusts/sulfur', count: 3 }
+    { tag: 'forge:gunpowder', count: 5 }
   ], 6000);
 
-  // Средние винтовочные калибры
-  smelterAmmo('tacz:556x45', 48, [
+  // Средние винтовочные калибры (2.5x)
+  smelterAmmo('tacz:556x45', 30, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { tag: 'forge:dusts/sulfur', count: 4 }
+    { tag: 'forge:gunpowder', count: 6 }
   ], 7200);
 
-  smelterAmmo('tacz:762x39', 40, [
+  smelterAmmo('tacz:762x39', 25, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { tag: 'forge:dusts/sulfur', count: 4 }
+    { tag: 'forge:gunpowder', count: 6 }
   ], 7200);
 
-  smelterAmmo('tacz:545x39', 48, [
+  smelterAmmo('tacz:545x39', 30, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { tag: 'forge:dusts/sulfur', count: 4 }
+    { tag: 'forge:gunpowder', count: 6 }
   ], 7200);
 
-  // Тяжёлые винтовочные / снайперские / пулемётные калибры
-  smelterAmmo('tacz:308', 32, [
+  // Тяжёлые винтовочные / снайперские / пулемётные калибры (2.5x)
+  smelterAmmo('tacz:308', 20, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { tag: 'forge:dusts/sulfur', count: 6 }
+    { tag: 'forge:gunpowder', count: 8 }
   ], 8800);
 
-  smelterAmmo('tacz:762x54', 32, [
+  smelterAmmo('tacz:762x54', 20, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { tag: 'forge:dusts/sulfur', count: 6 }
+    { tag: 'forge:gunpowder', count: 8 }
   ], 8800);
 
-  smelterAmmo('tacz:338', 20, [
+  smelterAmmo('tacz:338', 12, [
     { tag: 'forge:ingots/copper', count: 20 },
     { tag: 'forge:ingots/lead', count: 10 },
-    { tag: 'forge:dusts/sulfur', count: 6 }
+    { tag: 'forge:gunpowder', count: 10 }
   ], 10400);
 
-  smelterAmmo('tacz:50bmg', 16, [
+  smelterAmmo('tacz:50bmg', 10, [
     { tag: 'forge:ingots/copper', count: 24 },
     { tag: 'forge:ingots/lead', count: 12 },
-    { tag: 'forge:dusts/sulfur', count: 8 }
+    { tag: 'forge:gunpowder', count: 12 }
   ], 12800);
 
-  // Взрывные боеприпасы
-  smelterAmmo('tacz:40mm', 4, [
+  // Взрывные боеприпасы (2.0x от ручного, с полным расходом пороха и без 16-24 меди)
+  smelterAmmo('tacz:40mm', 2, [
     { tag: 'forge:ingots/iron', count: 4 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { tag: 'forge:dusts/sulfur', count: 6 }
+    { tag: 'forge:gunpowder', count: 12 }
   ], 12000);
 
-  smelterAmmo('tacz:rpg_rocket', 4, [
+  smelterAmmo('tacz:rpg_rocket', 2, [
     { tag: 'forge:ingots/iron', count: 6 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { tag: 'forge:dusts/sulfur', count: 8 }
+    { tag: 'forge:gunpowder', count: 16 }
   ], 16000);
 
-  // Редкие и специализированные калибры (4.0x от ручного крафта, <= 3 входа)
-  smelterAmmo('tacz:22wmr', 64, [
+  // Редкие и специализированные калибры (2.5x от ручного крафта, с порохом)
+  smelterAmmo('tacz:22wmr', 40, [
     { tag: 'forge:ingots/copper', count: 10 },
     { tag: 'forge:ingots/lead', count: 3 },
-    { tag: 'forge:dusts/sulfur', count: 2 }
+    { tag: 'forge:gunpowder', count: 3 }
   ], 5600);
 
-  smelterAmmo('tacz:300blk', 40, [
+  smelterAmmo('tacz:300blk', 25, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { tag: 'forge:dusts/sulfur', count: 4 }
+    { tag: 'forge:gunpowder', count: 6 }
   ], 7200);
 
-  smelterAmmo('tacz:30_06', 32, [
+  smelterAmmo('tacz:30_06', 20, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { tag: 'forge:dusts/sulfur', count: 6 }
+    { tag: 'forge:gunpowder', count: 8 }
   ], 8800);
 
-  smelterAmmo('tacz:357mag', 40, [
+  smelterAmmo('tacz:357mag', 25, [
     { tag: 'forge:ingots/copper', count: 12 },
     { tag: 'forge:ingots/lead', count: 4 },
-    { tag: 'forge:dusts/sulfur', count: 3 }
+    { tag: 'forge:gunpowder', count: 4 }
   ], 6400);
 
-  smelterAmmo('tacz:45_70', 32, [
+  smelterAmmo('tacz:45_70', 20, [
     { tag: 'forge:ingots/copper', count: 14 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { tag: 'forge:dusts/sulfur', count: 4 }
+    { tag: 'forge:gunpowder', count: 6 }
   ], 7600);
 
-  smelterAmmo('tacz:46x30', 48, [
+  smelterAmmo('tacz:46x30', 30, [
     { tag: 'forge:ingots/copper', count: 14 },
     { tag: 'forge:ingots/lead', count: 4 },
-    { tag: 'forge:dusts/sulfur', count: 3 }
+    { tag: 'forge:gunpowder', count: 5 }
   ], 6800);
 
-  smelterAmmo('tacz:500mag', 32, [
+  smelterAmmo('tacz:500mag', 20, [
     { tag: 'forge:ingots/copper', count: 14 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { tag: 'forge:dusts/sulfur', count: 4 }
+    { tag: 'forge:gunpowder', count: 6 }
   ], 7600);
 
-  smelterAmmo('tacz:50ae', 32, [
+  smelterAmmo('tacz:50ae', 20, [
     { tag: 'forge:ingots/copper', count: 14 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { tag: 'forge:dusts/sulfur', count: 4 }
+    { tag: 'forge:gunpowder', count: 6 }
   ], 7600);
 
-  smelterAmmo('tacz:58x42', 48, [
+  smelterAmmo('tacz:58x42', 30, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 6 },
-    { tag: 'forge:dusts/sulfur', count: 4 }
+    { tag: 'forge:gunpowder', count: 6 }
   ], 7200);
 
-  smelterAmmo('tacz:792x57', 32, [
+  smelterAmmo('tacz:792x57', 20, [
     { tag: 'forge:ingots/copper', count: 16 },
     { tag: 'forge:ingots/lead', count: 8 },
-    { tag: 'forge:dusts/sulfur', count: 6 }
+    { tag: 'forge:gunpowder', count: 8 }
   ], 8800);
 });
